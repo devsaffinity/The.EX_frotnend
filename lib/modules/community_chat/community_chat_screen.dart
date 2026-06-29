@@ -31,7 +31,9 @@ class CommunityChatScreen extends GetView<CommunityChatController> {
                       onTap: controller.openGroupDetail,
                       borderRadius: BorderRadius.circular(12),
                       child: Padding(
-                        padding: EdgeInsets.symmetric(vertical: context.hp(0.004)),
+                        padding: EdgeInsets.symmetric(
+                          vertical: context.hp(0.004),
+                        ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: <Widget>[
@@ -59,95 +61,95 @@ class CommunityChatScreen extends GetView<CommunityChatController> {
                       borderRadius: BorderRadius.circular(14),
                     ),
                     offset: Offset(-context.wp(0.03), context.hp(0.055)),
-                    itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
-                      PopupMenuItem<String>(
-                        value: AppStrings.communityInfo,
-                        child: AppTextWidget(
-                          AppStrings.communityInfo,
-                          fontSize: context.sp(0.031),
-                          color: AppColors.textPrimary,
-                        ),
-                      ),
-                      PopupMenuItem<String>(
-                        value: AppStrings.search,
-                        child: AppTextWidget(
-                          AppStrings.search,
-                          fontSize: context.sp(0.031),
-                          color: AppColors.textPrimary,
-                        ),
-                      ),
-                      PopupMenuItem<String>(
-                        value: AppStrings.muteNotifications,
-                        child: AppTextWidget(
-                          AppStrings.muteNotifications,
-                          fontSize: context.sp(0.031),
-                          color: AppColors.textPrimary,
-                        ),
-                      ),
-                      PopupMenuItem<String>(
-                        value: AppStrings.exitGroup,
-                        child: AppTextWidget(
-                          AppStrings.exitGroup,
-                          fontSize: context.sp(0.031),
-                          color: AppColors.textPrimary,
-                        ),
-                      ),
-                    ],
+                    itemBuilder: (BuildContext context) =>
+                        <PopupMenuEntry<String>>[
+                          PopupMenuItem<String>(
+                            value: AppStrings.communityInfo,
+                            child: AppTextWidget(
+                              AppStrings.communityInfo,
+                              fontSize: context.sp(0.031),
+                              color: AppColors.textPrimary,
+                            ),
+                          ),
+                          PopupMenuItem<String>(
+                            value: AppStrings.search,
+                            child: AppTextWidget(
+                              AppStrings.search,
+                              fontSize: context.sp(0.031),
+                              color: AppColors.textPrimary,
+                            ),
+                          ),
+                          PopupMenuItem<String>(
+                            value: AppStrings.muteNotifications,
+                            child: AppTextWidget(
+                              AppStrings.muteNotifications,
+                              fontSize: context.sp(0.031),
+                              color: AppColors.textPrimary,
+                            ),
+                          ),
+                          PopupMenuItem<String>(
+                            value: AppStrings.exitGroup,
+                            child: AppTextWidget(
+                              AppStrings.exitGroup,
+                              fontSize: context.sp(0.031),
+                              color: AppColors.textPrimary,
+                            ),
+                          ),
+                        ],
                     child: _MenuCircleButton(size: context.wp(0.1)),
                   ),
                 ],
               ),
               SizedBox(height: context.hp(0.02)),
-              Obx(
-                () {
-                  final CommunityMessageModel? pinned = controller.pinnedMessage;
-                  if (pinned == null) {
-                    return const SizedBox.shrink();
-                  }
-                  return Padding(
-                    padding: EdgeInsets.only(bottom: context.hp(0.014)),
-                    child: Container(
-                      width: double.infinity,
-                      padding: EdgeInsets.symmetric(
-                        horizontal: context.wp(0.032),
-                        vertical: context.hp(0.012),
-                      ),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFFCEAEA),
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: Row(
-                        children: <Widget>[
-                          Icon(
-                            Icons.push_pin_rounded,
-                            size: context.wp(0.034),
-                            color: const Color(0xFFE38B8B),
-                          ),
-                          SizedBox(width: context.wp(0.018)),
-                          Expanded(
-                            child: AppTextWidget(
-                              '${pinned.sender}: ${pinned.body}',
-                              fontSize: context.sp(0.025),
-                              color: AppColors.textPrimary,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                          SizedBox(width: context.wp(0.018)),
-                          InkWell(
-                            onTap: () => controller.pinnedMessageIndex.value = null,
-                            child: Icon(
-                              Icons.close_rounded,
-                              size: context.wp(0.04),
-                              color: AppColors.textSecondary,
-                            ),
-                          ),
-                        ],
-                      ),
+              Obx(() {
+                final CommunityMessageModel? pinned =
+                    controller.pinnedMessage.value;
+                if (pinned == null) {
+                  return const SizedBox.shrink();
+                }
+                return Padding(
+                  padding: EdgeInsets.only(bottom: context.hp(0.014)),
+                  child: Container(
+                    width: double.infinity,
+                    padding: EdgeInsets.symmetric(
+                      horizontal: context.wp(0.032),
+                      vertical: context.hp(0.012),
                     ),
-                  );
-                },
-              ),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFFCEAEA),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Row(
+                      children: <Widget>[
+                        Icon(
+                          Icons.push_pin_rounded,
+                          size: context.wp(0.034),
+                          color: const Color(0xFFE38B8B),
+                        ),
+                        SizedBox(width: context.wp(0.018)),
+                        Expanded(
+                          child: AppTextWidget(
+                            '${pinned.sender}: ${pinned.body}',
+                            fontSize: context.sp(0.025),
+                            color: AppColors.textPrimary,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        SizedBox(width: context.wp(0.018)),
+                        InkWell(
+                          onTap: controller.clearPin,
+                          child: Icon(
+                            Icons.close_rounded,
+                            size: context.wp(0.04),
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              }),
               Row(
                 children: <Widget>[
                   const Expanded(child: Divider(color: AppColors.border)),
@@ -164,11 +166,28 @@ class CommunityChatScreen extends GetView<CommunityChatController> {
               ),
               SizedBox(height: context.hp(0.016)),
               Expanded(
-                child: Obx(
-                  () => ListView.builder(
+                child: Obx(() {
+                  if (controller.isLoading.value) {
+                    return const Center(
+                      child: CircularProgressIndicator(
+                        color: AppColors.actionNavy,
+                      ),
+                    );
+                  }
+                  if (controller.messages.isEmpty) {
+                    return Center(
+                      child: AppTextWidget(
+                        AppStrings.noMessagesYet,
+                        fontSize: context.sp(0.03),
+                        color: AppColors.textSecondary,
+                      ),
+                    );
+                  }
+                  return ListView.builder(
                     itemCount: controller.messages.length,
                     itemBuilder: (BuildContext context, int index) {
-                      final CommunityMessageModel message = controller.messages[index];
+                      final CommunityMessageModel message =
+                          controller.messages[index];
                       return CommunityMessageBubble(
                         sender: message.sender,
                         initials: message.initials,
@@ -179,11 +198,11 @@ class CommunityChatScreen extends GetView<CommunityChatController> {
                         avatarBackgroundColor: message.avatarBackgroundColor,
                         avatarTextColor: message.avatarTextColor,
                         reactions: message.reactions,
-                        onLongPress: () => controller.togglePinMessage(index),
+                        onLongPress: () => controller.togglePinMessage(message),
                       );
                     },
-                  ),
-                ),
+                  );
+                }),
               ),
               SizedBox(height: context.hp(0.012)),
               Row(
@@ -196,10 +215,14 @@ class CommunityChatScreen extends GetView<CommunityChatController> {
                   Expanded(
                     child: Container(
                       height: context.hp(0.062),
-                      padding: EdgeInsets.symmetric(horizontal: context.wp(0.04)),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: context.wp(0.04),
+                      ),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(30),
-                        border: Border.all(color: AppColors.actionNavy.withOpacity(0.5)),
+                        border: Border.all(
+                          color: AppColors.actionNavy.withOpacity(0.5),
+                        ),
                       ),
                       child: Align(
                         alignment: Alignment.centerLeft,
@@ -296,11 +319,11 @@ class _MenuCircleButton extends StatelessWidget {
     return Container(
       width: size,
       height: size,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: AppColors.white,
-          border: Border.all(color: AppColors.actionNavy),
-        ),
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: AppColors.white,
+        border: Border.all(color: AppColors.actionNavy),
+      ),
       child: Icon(
         Icons.menu_rounded,
         size: size * 0.52,
@@ -314,26 +337,19 @@ class _ActionCircleButton extends StatelessWidget {
   final IconData icon;
   final double size;
 
-  const _ActionCircleButton({
-    required this.icon,
-    required this.size,
-  });
+  const _ActionCircleButton({required this.icon, required this.size});
 
   @override
   Widget build(BuildContext context) {
     return Container(
       width: size,
       height: size,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: AppColors.white,
-          border: Border.all(color: AppColors.actionNavy.withOpacity(0.6)),
-        ),
-      child: Icon(
-        icon,
-        size: size * 0.5,
-        color: AppColors.actionNavy,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: AppColors.white,
+        border: Border.all(color: AppColors.actionNavy.withOpacity(0.6)),
       ),
+      child: Icon(icon, size: size * 0.5, color: AppColors.actionNavy),
     );
   }
 }

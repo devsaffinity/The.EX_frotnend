@@ -1,10 +1,27 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:gathera/constants/app_strings.dart';
+import 'package:gathera/data/firestore_service.dart';
+import 'package:gathera/data/models/app_user.dart';
 import 'package:gathera/modules/group_detail/group_detail_model.dart';
 
 class GroupDetailController extends GetxController {
   late final String groupTitle;
+
+  /// Members loaded from the `users` collection (the invited cohort).
+  final RxList<GroupMemberModel> onlineMembers = <GroupMemberModel>[].obs;
+  StreamSubscription<List<AppUser>>? _usersSub;
+
+  /// Avatar palette cycled per member.
+  static const List<List<Color>> _palette = <List<Color>>[
+    <Color>[Color(0xFFDDEBFF), Color(0xFF5B8EEA)],
+    <Color>[Color(0xFFDDF5E1), Color(0xFF56B66A)],
+    <Color>[Color(0xFFFFEDC7), Color(0xFFC5932A)],
+    <Color>[Color(0xFFFADDF6), Color(0xFFE065C2)],
+    <Color>[Color(0xFFFFE3E4), Color(0xFFE4787D)],
+  ];
 
   final List<GroupMemberModel> adminMembers = const <GroupMemberModel>[
     GroupMemberModel(
@@ -23,54 +40,32 @@ class GroupDetailController extends GetxController {
     ),
   ];
 
-  final List<GroupMemberModel> onlineMembers = const <GroupMemberModel>[
-    GroupMemberModel(
-      initials: 'AK',
-      name: AppStrings.amiraKhalil,
-      role: AppStrings.sectionView3,
-      avatarColor: Color(0xFFDDEBFF),
-      avatarTextColor: Color(0xFF5B8EEA),
-    ),
-    GroupMemberModel(
-      initials: 'JT',
-      name: AppStrings.jacobTorres,
-      role: AppStrings.sectionView5,
-      avatarColor: Color(0xFFDDF5E1),
-      avatarTextColor: Color(0xFF56B66A),
-    ),
-    GroupMemberModel(
-      initials: 'NS',
-      name: AppStrings.nuhaSaeid,
-      role: AppStrings.sectionView3,
-      avatarColor: Color(0xFFFFEDC7),
-      avatarTextColor: Color(0xFFC5932A),
-    ),
-    GroupMemberModel(
-      initials: 'FA',
-      name: AppStrings.fatimaAlAmin,
-      role: AppStrings.sectionView3,
-      avatarColor: Color(0xFFFADDF6),
-      avatarTextColor: Color(0xFFE065C2),
-    ),
-    GroupMemberModel(
-      initials: 'SR',
-      name: AppStrings.sarahRahmanAlt,
-      role: AppStrings.sectionView3,
-      avatarColor: Color(0xFFFFE3E4),
-      avatarTextColor: Color(0xFFE4787D),
-    ),
-    GroupMemberModel(
-      initials: 'MH',
-      name: AppStrings.mikeHassanAlt,
-      role: AppStrings.sectionView3,
-      avatarColor: Color(0xFFDCEBFF),
-      avatarTextColor: Color(0xFF6896F0),
-    ),
-  ];
-
   @override
   void onInit() {
     super.onInit();
     groupTitle = (Get.arguments as String?) ?? AppStrings.generalChannel;
+    _usersSub = FirestoreService.to.users().listen((List<AppUser> users) {
+      onlineMembers.assignAll(
+        users.asMap().entries.map((MapEntry<int, AppUser> e) {
+          final List<Color> colors = _palette[e.key % _palette.length];
+          final AppUser u = e.value;
+          return GroupMemberModel(
+            initials: u.initials,
+            name: u.name.isEmpty ? AppStrings.communityMember : u.name,
+            role: u.selectedEventName.isEmpty
+                ? AppStrings.communityMember
+                : u.selectedEventName,
+            avatarColor: colors[0],
+            avatarTextColor: colors[1],
+          );
+        }).toList(),
+      );
+    });
+  }
+
+  @override
+  void onClose() {
+    _usersSub?.cancel();
+    super.onClose();
   }
 }

@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:gathera/data/models/app_user.dart';
+import 'package:gathera/data/models/chat_message.dart';
 import 'package:gathera/data/models/event_doc.dart';
 import 'package:gathera/data/models/session_doc.dart';
 import 'package:gathera/data/models/speaker_doc.dart';
@@ -126,5 +127,48 @@ class FirestoreService extends GetxService {
       ...data,
       'updatedAt': FieldValue.serverTimestamp(),
     }, SetOptions(merge: true));
+  }
+
+  // ---- Community chat ----------------------------------------------------
+
+  CollectionReference<Map<String, dynamic>> _channelMessages(String channelId) {
+    return _db.collection('communities').doc(channelId).collection('messages');
+  }
+
+  /// Streams a channel's messages oldest-first for chat display.
+  Stream<List<ChatMessage>> channelMessages(String channelId) {
+    return _channelMessages(channelId)
+        .orderBy('createdAt', descending: false)
+        .snapshots()
+        .map(
+          (QuerySnapshot<Map<String, dynamic>> q) =>
+              q.docs.map(ChatMessage.fromSnap).toList(),
+        );
+  }
+
+  /// Appends a message to [channelId] authored by the signed-in user.
+  Future<void> sendChannelMessage({
+    required String channelId,
+    required String text,
+    required String senderName,
+  }) async {
+    final String? uid = currentUid;
+    if (uid == null || text.trim().isEmpty) {
+      return;
+    }
+    await _channelMessages(channelId).add(<String, dynamic>{
+      'senderId': uid,
+      'senderName': senderName,
+      'text': text.trim(),
+      'createdAt': FieldValue.serverTimestamp(),
+    });
+  }
+
+  /// All invited users — used to populate community member lists.
+  Stream<List<AppUser>> users() {
+    return _users.snapshots().map(
+      (QuerySnapshot<Map<String, dynamic>> q) =>
+          q.docs.map(AppUser.fromSnap).toList(),
+    );
   }
 }

@@ -45,24 +45,25 @@ class GroupDetailScreen extends GetView<GroupDetailController> {
                       borderRadius: BorderRadius.circular(14),
                     ),
                     offset: Offset(-context.wp(0.03), context.hp(0.055)),
-                    itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
-                      PopupMenuItem<String>(
-                        value: AppStrings.addMembers,
-                        child: AppTextWidget(
-                          AppStrings.addMembers,
-                          fontSize: context.sp(0.031),
-                          color: AppColors.textPrimary,
-                        ),
-                      ),
-                      PopupMenuItem<String>(
-                        value: AppStrings.changeName,
-                        child: AppTextWidget(
-                          AppStrings.changeName,
-                          fontSize: context.sp(0.031),
-                          color: AppColors.textPrimary,
-                        ),
-                      ),
-                    ],
+                    itemBuilder: (BuildContext context) =>
+                        <PopupMenuEntry<String>>[
+                          PopupMenuItem<String>(
+                            value: AppStrings.addMembers,
+                            child: AppTextWidget(
+                              AppStrings.addMembers,
+                              fontSize: context.sp(0.031),
+                              color: AppColors.textPrimary,
+                            ),
+                          ),
+                          PopupMenuItem<String>(
+                            value: AppStrings.changeName,
+                            child: AppTextWidget(
+                              AppStrings.changeName,
+                              fontSize: context.sp(0.031),
+                              color: AppColors.textPrimary,
+                            ),
+                          ),
+                        ],
                     child: _CircleIconButton(
                       onTap: null,
                       child: Icon(
@@ -133,42 +134,44 @@ class GroupDetailScreen extends GetView<GroupDetailController> {
               ),
               SizedBox(height: context.hp(0.022)),
               Expanded(
-                child: ListView(
-                  children: <Widget>[
-                    _SectionTitle(title: AppStrings.adminsModerators),
-                    SizedBox(height: context.hp(0.012)),
-                    ...controller.adminMembers.map(
-                      (GroupMemberModel member) => GroupMemberTile(
-                        initials: member.initials,
-                        name: member.name,
-                        role: member.role,
-                        avatarColor: member.avatarColor,
-                        avatarTextColor: member.avatarTextColor,
+                child: Obx(
+                  () => ListView(
+                    children: <Widget>[
+                      _SectionTitle(title: AppStrings.adminsModerators),
+                      SizedBox(height: context.hp(0.012)),
+                      ...controller.adminMembers.map(
+                        (GroupMemberModel member) => GroupMemberTile(
+                          initials: member.initials,
+                          name: member.name,
+                          role: member.role,
+                          avatarColor: member.avatarColor,
+                          avatarTextColor: member.avatarTextColor,
+                        ),
                       ),
-                    ),
-                    SizedBox(height: context.hp(0.01)),
-                    _SectionTitle(title: AppStrings.onlineCount),
-                    SizedBox(height: context.hp(0.012)),
-                    ...controller.onlineMembers.map(
-                      (GroupMemberModel member) => GroupMemberTile(
-                        initials: member.initials,
-                        name: member.name,
-                        role: member.role,
-                        avatarColor: member.avatarColor,
-                        avatarTextColor: member.avatarTextColor,
+                      SizedBox(height: context.hp(0.01)),
+                      _SectionTitle(title: AppStrings.onlineCount),
+                      SizedBox(height: context.hp(0.012)),
+                      ...controller.onlineMembers.map(
+                        (GroupMemberModel member) => GroupMemberTile(
+                          initials: member.initials,
+                          name: member.name,
+                          role: member.role,
+                          avatarColor: member.avatarColor,
+                          avatarTextColor: member.avatarTextColor,
+                        ),
                       ),
-                    ),
-                    SizedBox(height: context.hp(0.008)),
-                    Center(
-                      child: AppTextWidget(
-                        AppStrings.viewMoreMembers,
-                        fontSize: context.sp(0.031),
-                        color: AppColors.primary,
-                        fontWeight: FontWeight.w600,
+                      SizedBox(height: context.hp(0.008)),
+                      Center(
+                        child: AppTextWidget(
+                          AppStrings.viewMoreMembers,
+                          fontSize: context.sp(0.031),
+                          color: AppColors.primary,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
-                    ),
-                    SizedBox(height: context.hp(0.02)),
-                  ],
+                      SizedBox(height: context.hp(0.02)),
+                    ],
+                  ),
                 ),
               ),
             ],
@@ -183,10 +186,7 @@ class _CircleIconButton extends StatelessWidget {
   final VoidCallback? onTap;
   final Widget child;
 
-  const _CircleIconButton({
-    required this.onTap,
-    required this.child,
-  });
+  const _CircleIconButton({required this.onTap, required this.child});
 
   @override
   Widget build(BuildContext context) {

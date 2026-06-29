@@ -28,18 +28,14 @@ class CommunityMessageModel {
     if (_avatarBackgroundColor != null) {
       return _avatarBackgroundColor!;
     }
-    return isCurrentUser
-        ? AppColors.dustyRose
-        : const Color(0xFFEAF3FF);
+    return isCurrentUser ? AppColors.dustyRose : const Color(0xFFEAF3FF);
   }
 
   Color get avatarTextColor {
     if (_avatarTextColor != null) {
       return _avatarTextColor!;
     }
-    return isCurrentUser
-        ? AppColors.white
-        : const Color(0xFF5F91D7);
+    return isCurrentUser ? AppColors.white : const Color(0xFF5F91D7);
   }
 
   List<CommunityMessageReactionModel> get reactions =>
@@ -55,7 +51,7 @@ class CommunityMessageModel {
     Color? avatarTextColor,
     List<CommunityMessageReactionModel>? reactions,
     this.badge,
-  })  : _avatarBackgroundColor = avatarBackgroundColor,
-        _avatarTextColor = avatarTextColor,
-        _reactions = reactions;
+  }) : _avatarBackgroundColor = avatarBackgroundColor,
+       _avatarTextColor = avatarTextColor,
+       _reactions = reactions;
 }
