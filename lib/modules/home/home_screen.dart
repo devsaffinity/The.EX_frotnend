@@ -8,7 +8,8 @@ import 'package:gathera/modules/home/home_controller.dart';
 import 'package:gathera/modules/home/home_model.dart';
 import 'package:gathera/widgets/app_text_widget.dart';
 import 'package:gathera/widgets/home_bottom_nav.dart';
-import 'package:gathera/widgets/home_quick_action_card.dart';
+// Quick-action cards (Buy Ticket / Book Hotel) hidden.
+// import 'package:gathera/widgets/home_quick_action_card.dart';
 import 'package:gathera/widgets/home_schedule_card.dart';
 import 'package:gathera/widgets/home_search_bar.dart';
 import 'package:gathera/widgets/home_section_header.dart';
@@ -93,34 +94,35 @@ class HomeScreen extends GetView<HomeController> {
                   ? const _NewUserEventCard()
                   : _HomeCountdownCard(daysLeft: model.daysLeft),
               SizedBox(height: context.hp(0.012)),
-              Row(
-                children: List<Widget>.generate(
-                  model.quickActions.length,
-                  (int index) {
-                    final HomeQuickActionModel action = model.quickActions[index];
-                    return Expanded(
-                      child: Padding(
-                        padding: EdgeInsets.only(
-                          right: index == 0 ? 6 : 0,
-                          left: index == model.quickActions.length - 1 ? 6 : 0,
-                        ),
-                        child: SizedBox(
-                          height: context.hp(0.132),
-                          child: HomeQuickActionCard(
-                            title: action.title,
-                            subtitle: action.subtitle,
-                            cta: action.cta,
-                            iconPath: action.iconPath,
-                            onTap: index == 0
-                                ? controller.onBuyTicketTap
-                                : controller.onBookHotelTap,
-                          ),
-                        ),
-                      ),
-                    );
-                  },
-                ),
-              ),
+              // Buy Ticket / Book Hotel quick-action cards hidden.
+              // Row(
+              //   children: List<Widget>.generate(
+              //     model.quickActions.length,
+              //     (int index) {
+              //       final HomeQuickActionModel action = model.quickActions[index];
+              //       return Expanded(
+              //         child: Padding(
+              //           padding: EdgeInsets.only(
+              //             right: index == 0 ? 6 : 0,
+              //             left: index == model.quickActions.length - 1 ? 6 : 0,
+              //           ),
+              //           child: SizedBox(
+              //             height: context.hp(0.132),
+              //             child: HomeQuickActionCard(
+              //               title: action.title,
+              //               subtitle: action.subtitle,
+              //               cta: action.cta,
+              //               iconPath: action.iconPath,
+              //               onTap: index == 0
+              //                   ? controller.onBuyTicketTap
+              //                   : controller.onBookHotelTap,
+              //             ),
+              //           ),
+              //         ),
+              //       );
+              //     },
+              //   ),
+              // ),
               if (!controller.isNewUser.value) ...<Widget>[
                 SizedBox(height: context.hp(0.014)),
                 HomeSectionHeader(
@@ -344,42 +346,43 @@ class _NewUserEventCard extends StatelessWidget {
                   color: AppColors.textPrimary,
                   textAlign: TextAlign.center,
                 ),
-                SizedBox(height: context.screenHeight * 0.026),
-                InkWell(
-                  onTap: Get.find<HomeController>().onBuyTicketTap,
-                  borderRadius: BorderRadius.circular(50),
-                  child: Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: context.screenWidth * 0.062,
-                      vertical: context.screenHeight * 0.010,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppColors.actionNavy,
-                      borderRadius: BorderRadius.circular(50),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: <Widget>[
-                        SvgPicture.asset(
-                          AppAssets.mynaui_calendar,
-                          width: context.screenWidth * 0.043,
-                          height: context.screenWidth * 0.043,
-                          colorFilter: const ColorFilter.mode(
-                            AppColors.white,
-                            BlendMode.srcIn,
-                          ),
-                        ),
-                        SizedBox(width: context.screenWidth * 0.02),
-                        AppTextWidget(
-                          AppStrings.bookEvent,
-                          fontSize: context.screenWidth * 0.033,
-                          fontWeight: FontWeight.w500,
-                          color: AppColors.white,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
+                // Book Event button hidden.
+                // SizedBox(height: context.screenHeight * 0.026),
+                // InkWell(
+                //   onTap: Get.find<HomeController>().onBuyTicketTap,
+                //   borderRadius: BorderRadius.circular(50),
+                //   child: Container(
+                //     padding: EdgeInsets.symmetric(
+                //       horizontal: context.screenWidth * 0.062,
+                //       vertical: context.screenHeight * 0.010,
+                //     ),
+                //     decoration: BoxDecoration(
+                //       color: AppColors.actionNavy,
+                //       borderRadius: BorderRadius.circular(50),
+                //     ),
+                //     child: Row(
+                //       mainAxisSize: MainAxisSize.min,
+                //       children: <Widget>[
+                //         SvgPicture.asset(
+                //           AppAssets.mynaui_calendar,
+                //           width: context.screenWidth * 0.043,
+                //           height: context.screenWidth * 0.043,
+                //           colorFilter: const ColorFilter.mode(
+                //             AppColors.white,
+                //             BlendMode.srcIn,
+                //           ),
+                //         ),
+                //         SizedBox(width: context.screenWidth * 0.02),
+                //         AppTextWidget(
+                //           AppStrings.bookEvent,
+                //           fontSize: context.screenWidth * 0.033,
+                //           fontWeight: FontWeight.w500,
+                //           color: AppColors.white,
+                //         ),
+                //       ],
+                //     ),
+                //   ),
+                // ),
               ],
             ),
           ),
