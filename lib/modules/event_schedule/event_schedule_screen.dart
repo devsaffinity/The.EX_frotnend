@@ -3,9 +3,11 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gathera/constants/app_assets.dart';
 import 'package:gathera/constants/app_colors.dart';
 import 'package:gathera/constants/app_strings.dart';
+import 'package:gathera/data/models/event_doc.dart';
+import 'package:gathera/data/models/session_doc.dart';
+import 'package:gathera/data/models/speaker_doc.dart';
 import 'package:gathera/extension/extension.dart';
 import 'package:gathera/modules/event_schedule/event_schedule_controller.dart';
-import 'package:gathera/modules/event_schedule/event_schedule_model.dart';
 import 'package:gathera/modules/home/home_controller.dart';
 import 'package:gathera/widgets/app_text_widget.dart';
 import 'package:gathera/widgets/event_schedule_session_card.dart';
@@ -17,15 +19,16 @@ class EventScheduleScreen extends GetView<EventScheduleController> {
 
   @override
   Widget build(BuildContext context) {
-    final EventScheduleModel event = controller.event;
-
     return Scaffold(
       backgroundColor: AppColors.white,
       bottomNavigationBar: Obx(
-            () => HomeBottomNav(
+        () => HomeBottomNav(
           currentIndex: controller.currentNavIndex.value,
           items: const <HomeBottomNavItemData>[
-            HomeBottomNavItemData(iconPath: AppAssets.home, label: AppStrings.navHome),
+            HomeBottomNavItemData(
+              iconPath: AppAssets.home,
+              label: AppStrings.navHome,
+            ),
             HomeBottomNavItemData(
               iconPath: AppAssets.schedule,
               label: AppStrings.navSchedule,
@@ -34,8 +37,14 @@ class EventScheduleScreen extends GetView<EventScheduleController> {
               iconPath: AppAssets.community,
               label: AppStrings.navCommunity,
             ),
-            HomeBottomNavItemData(iconPath: AppAssets.updates, label: AppStrings.navUpdates),
-            HomeBottomNavItemData(iconPath: AppAssets.user, label: AppStrings.navProfile),
+            HomeBottomNavItemData(
+              iconPath: AppAssets.updates,
+              label: AppStrings.navUpdates,
+            ),
+            HomeBottomNavItemData(
+              iconPath: AppAssets.user,
+              label: AppStrings.navProfile,
+            ),
           ],
           onTap: controller.onNavTap,
         ),
@@ -89,183 +98,192 @@ class EventScheduleScreen extends GetView<EventScheduleController> {
               ),
               SizedBox(height: context.hp(0.02)),
               Expanded(
-                child: ListView(
-                  children: <Widget>[
-                    Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: context.wp(0.04),
-                        vertical: context.hp(0.018),
-                      ),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFFEFBF4),
-                        borderRadius: BorderRadius.circular(18),
-                      ),
-                      child: Stack(
-                        children: <Widget>[
-                          Positioned(
-                            top: -context.wp(0.004),
-                            right: context.wp(0.16),
-                            child: _FeaturedBubble(size: context.wp(0.08)),
-                          ),
-                          Positioned(
-                            top: -context.wp(0.002),
-                            right: -context.wp(0.012),
-                            child: _FeaturedBubble(size: context.wp(0.17)),
-                          ),
-                          Positioned(
-                            top: context.wp(0.085),
-                            right: context.wp(0.155),
-                            child: _FeaturedBubble(size: context.wp(0.046)),
-                          ),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisSize: MainAxisSize.min,
-                            children: <Widget>[
-                              Container(
-                                padding: EdgeInsets.symmetric(
-                                  horizontal: context.wp(0.03),
-                                  vertical: context.hp(0.007),
+                child: Obx(() {
+                  final EventDoc? e = controller.event.value;
+                  final String dateRange = e == null
+                      ? ''
+                      : (e.endDate.isEmpty || e.endDate == e.startingDate
+                            ? e.startingDate
+                            : '${e.startingDate} - ${e.endDate}');
+                  final List<String> days = controller.dayDates;
+                  final List<SessionDoc> sessions = controller.visibleSessions;
+                  return ListView(
+                    children: <Widget>[
+                      Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: context.wp(0.04),
+                          vertical: context.hp(0.018),
+                        ),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFFEFBF4),
+                          borderRadius: BorderRadius.circular(18),
+                        ),
+                        child: Stack(
+                          children: <Widget>[
+                            Positioned(
+                              top: -context.wp(0.004),
+                              right: context.wp(0.16),
+                              child: _FeaturedBubble(size: context.wp(0.08)),
+                            ),
+                            Positioned(
+                              top: -context.wp(0.002),
+                              right: -context.wp(0.012),
+                              child: _FeaturedBubble(size: context.wp(0.17)),
+                            ),
+                            Positioned(
+                              top: context.wp(0.085),
+                              right: context.wp(0.155),
+                              child: _FeaturedBubble(size: context.wp(0.046)),
+                            ),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisSize: MainAxisSize.min,
+                              children: <Widget>[
+                                Container(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: context.wp(0.03),
+                                    vertical: context.hp(0.007),
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.actionNavy,
+                                    borderRadius: BorderRadius.circular(20),
+                                  ),
+                                  child: AppTextWidget(
+                                    (e?.type ?? '').isNotEmpty
+                                        ? e!.type
+                                        : AppStrings.featuredEvent,
+                                    fontSize: context.sp(0.0235),
+                                    color: AppColors.white,
+                                    fontWeight: FontWeight.w500,
+                                  ),
                                 ),
-                                decoration: BoxDecoration(
-                                  color: AppColors.actionNavy,
-                                  borderRadius: BorderRadius.circular(20),
-                                ),
-                                child: AppTextWidget(
-                                  AppStrings.featuredEvent,
-                                  fontSize: context.sp(0.0235),
-                                  color: AppColors.white,
+                                SizedBox(height: context.hp(0.014)),
+                                AppTextWidget(
+                                  e?.title ?? '',
+                                  fontSize: context.sp(0.042),
                                   fontWeight: FontWeight.w500,
                                 ),
-                              ),
-                              SizedBox(height: context.hp(0.014)),
-                              AppTextWidget(
-                                event.title,
-                                fontSize: context.sp(0.042),
-                                fontWeight: FontWeight.w500,
-                              ),
-                              SizedBox(height: context.hp(0.008)),
-                              SizedBox(
-
-                                child: AppTextWidget(
-                                  event.description,
-                                  fontSize: context.sp(0.0245),
-                                  color: AppColors.textPrimary,
-                                  height: 1.4,
-                                ),
-                              ),
-                              SizedBox(height: context.hp(0.015)),
-                              Row(
-                                children: <Widget>[
-                                  _MetaItem(
-                                    icon: Icons.location_on_rounded,
-                                    label: event.location,
-                                  ),
-                                  SizedBox(width: context.wp(0.035)),
-                                  const _MetaItem(
-                                    icon: Icons.schedule_rounded,
-                                    label: '10:00 AM',
-                                  ),
-                                  SizedBox(width: context.wp(0.035)),
-                                  _MetaItem(
-                                    icon: Icons.calendar_month_rounded,
-                                    label: event.dateRange,
+                                if ((e?.description ?? '')
+                                    .isNotEmpty) ...<Widget>[
+                                  SizedBox(height: context.hp(0.008)),
+                                  AppTextWidget(
+                                    e!.description,
+                                    fontSize: context.sp(0.0245),
+                                    color: AppColors.textPrimary,
+                                    height: 1.4,
                                   ),
                                 ],
-                              ),
-                              SizedBox(height: context.hp(0.018)),
-                              Row(
-                                children: <Widget>[
-                                  SizedBox(
-                                    width: context.wp(0.2),
-                                    height: context.hp(0.04),
-                                    child: Stack(
-                                      children: <Widget>[
-                                        ...List<Widget>.generate(
-                                          event.attendeeImages.length,
-                                          (int index) => Positioned(
-                                            left: context.wp(0.035) * index,
-                                            child: CircleAvatar(
-                                              radius: context.wp(0.029),
-                                              backgroundColor: AppColors.white,
+                                SizedBox(height: context.hp(0.015)),
+                                Row(
+                                  children: <Widget>[
+                                    if ((e?.room ?? '').isNotEmpty) ...<Widget>[
+                                      _MetaItem(
+                                        icon: Icons.location_on_rounded,
+                                        label: e!.room,
+                                      ),
+                                      SizedBox(width: context.wp(0.035)),
+                                    ],
+                                    if (dateRange.isNotEmpty)
+                                      _MetaItem(
+                                        icon: Icons.calendar_month_rounded,
+                                        label: dateRange,
+                                      ),
+                                  ],
+                                ),
+                                SizedBox(height: context.hp(0.018)),
+                                Row(
+                                  children: <Widget>[
+                                    SizedBox(
+                                      width: context.wp(0.2),
+                                      height: context.hp(0.04),
+                                      child: Stack(
+                                        children: <Widget>[
+                                          ...List<Widget>.generate(
+                                            controller.attendeeImages.length,
+                                            (int index) => Positioned(
+                                              left: context.wp(0.035) * index,
                                               child: CircleAvatar(
-                                                radius: context.wp(0.025),
-                                                backgroundImage: AssetImage(
-                                                  event.attendeeImages[index],
+                                                radius: context.wp(0.029),
+                                                backgroundColor:
+                                                    AppColors.white,
+                                                child: CircleAvatar(
+                                                  radius: context.wp(0.025),
+                                                  backgroundImage: AssetImage(
+                                                    controller
+                                                        .attendeeImages[index],
+                                                  ),
                                                 ),
                                               ),
                                             ),
                                           ),
-                                        ),
-                                        Positioned(
-                                          left: context.wp(0.105),
-                                          child: Container(
-                                            width: context.wp(0.06),
-                                            height: context.wp(0.06),
-                                            decoration: BoxDecoration(
-                                              shape: BoxShape.circle,
-                                              color: AppColors.whiteSoft,
-                                              border: Border.all(
-                                                color: AppColors.white,
-                                                width: 1.5,
+                                          Positioned(
+                                            left: context.wp(0.105),
+                                            child: Container(
+                                              width: context.wp(0.06),
+                                              height: context.wp(0.06),
+                                              decoration: BoxDecoration(
+                                                shape: BoxShape.circle,
+                                                color: AppColors.whiteSoft,
+                                                border: Border.all(
+                                                  color: AppColors.white,
+                                                  width: 1.5,
+                                                ),
                                               ),
-                                            ),
-                                            child: Center(
-                                              child: AppTextWidget(
-                                                '+12',
-                                                fontSize: context.sp(0.024),
-                                                color: AppColors.textPrimary,
-                                                fontWeight: FontWeight.w500,
+                                              child: Center(
+                                                child: AppTextWidget(
+                                                  '+12',
+                                                  fontSize: context.sp(0.024),
+                                                  color: AppColors.textPrimary,
+                                                  fontWeight: FontWeight.w500,
+                                                ),
                                               ),
                                             ),
                                           ),
-                                        ),
-                                      ],
+                                        ],
+                                      ),
                                     ),
-                                  ),
-
-                                  Expanded(
-                                    child: AppTextWidget(
-                                      AppStrings.peopleJoined,
-                                      fontSize: context.sp(0.028),
-                                      color: AppColors.textSecondary,
+                                    Expanded(
+                                      child: AppTextWidget(
+                                        AppStrings.peopleJoined,
+                                        fontSize: context.sp(0.028),
+                                        color: AppColors.textSecondary,
+                                      ),
                                     ),
-                                  ),
-                                  InkWell(
-                                    onTap: controller.onViewAllSpeakersTap,
-                                    child: AppTextWidget(
-                                      AppStrings.viewAllSpeakersShort,
-                                      fontSize: context.sp(0.028),
-                                      fontWeight: FontWeight.w500,
-                                      color: AppColors.actionNavy,
+                                    InkWell(
+                                      onTap: controller.onViewAllSpeakersTap,
+                                      child: AppTextWidget(
+                                        AppStrings.viewAllSpeakersShort,
+                                        fontSize: context.sp(0.028),
+                                        fontWeight: FontWeight.w500,
+                                        color: AppColors.actionNavy,
+                                      ),
                                     ),
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
-                        ],
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                    SizedBox(height: context.hp(0.018)),
-                    Obx(
-                          () => Row(
-                        children: List<Widget>.generate(
-                          3,
-                              (int index) {
+                      SizedBox(height: context.hp(0.018)),
+                      if (days.length > 1) ...<Widget>[
+                        Row(
+                          children: List<Widget>.generate(days.length, (
+                            int index,
+                          ) {
                             final bool isSelected =
                                 controller.selectedDayIndex.value == index;
-                            final List<String> labels = <String>[
-                              AppStrings.day1,
-                              AppStrings.day2,
-                              AppStrings.day3,
-                            ];
                             return Expanded(
                               child: Padding(
-                                padding: EdgeInsets.only(right: index == 2 ? 0 : 10),
+                                padding: EdgeInsets.only(
+                                  right: index == days.length - 1 ? 0 : 10,
+                                ),
                                 child: InkWell(
                                   onTap: () => controller.selectDay(index),
                                   child: Container(
-                                    padding: const EdgeInsets.symmetric(vertical: 14),
+                                    padding: const EdgeInsets.symmetric(
+                                      vertical: 14,
+                                    ),
                                     decoration: BoxDecoration(
                                       color: AppColors.white,
                                       borderRadius: BorderRadius.circular(12),
@@ -276,7 +294,7 @@ class EventScheduleScreen extends GetView<EventScheduleController> {
                                       ),
                                     ),
                                     child: AppTextWidget(
-                                      labels[index],
+                                      'Day ${index + 1}',
                                       fontSize: 14,
                                       fontWeight: FontWeight.w500,
                                       textAlign: TextAlign.center,
@@ -285,41 +303,68 @@ class EventScheduleScreen extends GetView<EventScheduleController> {
                                 ),
                               ),
                             );
-                          },
+                          }),
                         ),
-                      ),
-                    ),
-                    SizedBox(height: context.hp(0.018)),
-                    Obx(
-                      () => Column(
-                        children: List<Widget>.generate(
-                          controller.sessions.length,
-                          (int index) {
-                            final ScheduleSessionModel session =
-                                controller.sessions[index];
+                        SizedBox(height: context.hp(0.018)),
+                      ],
+                      if (controller.isLoading.value)
+                        Padding(
+                          padding: EdgeInsets.only(top: context.hp(0.06)),
+                          child: const Center(
+                            child: CircularProgressIndicator(
+                              color: AppColors.primary,
+                            ),
+                          ),
+                        )
+                      else if (sessions.isEmpty)
+                        Padding(
+                          padding: EdgeInsets.only(top: context.hp(0.04)),
+                          child: Center(
+                            child: AppTextWidget(
+                              AppStrings.noSessionsYet,
+                              fontSize: context.sp(0.032),
+                              color: AppColors.textSecondary,
+                            ),
+                          ),
+                        )
+                      else
+                        Column(
+                          children: sessions.map((SessionDoc session) {
+                            final SpeakerDoc? sp = controller.speakerFor(
+                              session,
+                            );
+                            final String role = sp == null
+                                ? ''
+                                : (sp.company.isEmpty
+                                      ? sp.role
+                                      : '${sp.role}, ${sp.company}');
+                            final String venue = session.location.isEmpty
+                                ? session.eventSchedule
+                                : session.location;
                             return Padding(
                               padding: const EdgeInsets.only(bottom: 12),
                               child: EventScheduleSessionCard(
                                 time: session.time,
-                                title: session.title,
-                                speakerName: session.speakerName,
-                                speakerRole: session.speakerRole,
-                                speakerImage: session.speakerImage,
-                                venue: session.venue,
-                                isFavorite: session.isFavorite,
+                                title: session.name,
+                                speakerName: session.speaker.isEmpty
+                                    ? (sp?.name ?? '')
+                                    : session.speaker,
+                                speakerRole: role,
+                                speakerImage: sp?.avatar ?? '',
+                                venue: venue,
+                                isFavorite: controller.isFavorite(session.id),
                                 onFavoriteTap: () =>
-                                    controller.toggleFavorite(index),
+                                    controller.toggleFavorite(session.id),
                                 onTap: () => controller.onSessionTap(session),
                                 onSpeakerTap: () =>
                                     controller.onSpeakerTap(session),
                               ),
                             );
-                          },
+                          }).toList(),
                         ),
-                      ),
-                    ),
-                  ],
-                ),
+                    ],
+                  );
+                }),
               ),
             ],
           ),
@@ -351,21 +396,14 @@ class _MetaItem extends StatelessWidget {
   final IconData icon;
   final String label;
 
-  const _MetaItem({
-    required this.icon,
-    required this.label,
-  });
+  const _MetaItem({required this.icon, required this.label});
 
   @override
   Widget build(BuildContext context) {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        Icon(
-          icon,
-          size: context.wp(0.033),
-          color: AppColors.primary,
-        ),
+        Icon(icon, size: context.wp(0.033), color: AppColors.primary),
         SizedBox(width: context.wp(0.01)),
         AppTextWidget(
           label,

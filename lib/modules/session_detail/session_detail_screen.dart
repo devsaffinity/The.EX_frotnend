@@ -6,6 +6,7 @@ import 'package:gathera/constants/app_strings.dart';
 import 'package:gathera/extension/extension.dart';
 import 'package:gathera/modules/session_detail/session_detail_controller.dart';
 import 'package:gathera/widgets/app_text_widget.dart';
+import 'package:gathera/widgets/network_avatar.dart';
 import 'package:get/get.dart';
 
 class SessionDetailScreen extends GetView<SessionDetailController> {
@@ -91,7 +92,19 @@ class SessionDetailScreen extends GetView<SessionDetailController> {
                                     ),
                                     SizedBox(width: context.wp(0.015)),
                                     AppTextWidget(
-                                      'Keynote · Hall A',
+                                      <String>[session.tag, session.location]
+                                              .where((String e) => e.isNotEmpty)
+                                              .join(' · ')
+                                              .isEmpty
+                                          ? AppStrings.sessionDetail
+                                          : <String>[
+                                                  session.tag,
+                                                  session.location,
+                                                ]
+                                                .where(
+                                                  (String e) => e.isNotEmpty,
+                                                )
+                                                .join(' · '),
                                       fontSize: context.sp(0.0245),
                                       color: AppColors.white,
                                     ),
@@ -186,9 +199,10 @@ class SessionDetailScreen extends GetView<SessionDetailController> {
                         padding: const EdgeInsets.symmetric(vertical: 4),
                         child: Row(
                           children: <Widget>[
-                            CircleAvatar(
-                              radius: context.wp(0.055),
-                              backgroundImage: AssetImage(session.speakerImage),
+                            NetworkAvatar(
+                              imageUrl: session.speakerImage,
+                              size: context.wp(0.11),
+                              fallbackAsset: AppAssets.speakerOne,
                             ),
                             SizedBox(width: context.wp(0.03)),
                             Expanded(
@@ -325,21 +339,14 @@ class _MetaItem extends StatelessWidget {
   final IconData icon;
   final String text;
 
-  const _MetaItem({
-    required this.icon,
-    required this.text,
-  });
+  const _MetaItem({required this.icon, required this.text});
 
   @override
   Widget build(BuildContext context) {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        Icon(
-          icon,
-          size: context.wp(0.036),
-          color: AppColors.primary,
-        ),
+        Icon(icon, size: context.wp(0.036), color: AppColors.primary),
         SizedBox(width: context.wp(0.012)),
         AppTextWidget(
           text,

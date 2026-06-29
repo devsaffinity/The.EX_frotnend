@@ -9,6 +9,12 @@ class SessionDetailModel {
   final String description;
   final String descriptionTwo;
 
+  /// Firestore speaker id, used to open the full speaker profile.
+  final String speakerId;
+
+  /// Short tag shown in the header badge (e.g. the event type).
+  final String tag;
+
   const SessionDetailModel({
     required this.title,
     required this.time,
@@ -19,5 +25,7 @@ class SessionDetailModel {
     required this.speakerImage,
     required this.description,
     required this.descriptionTwo,
+    this.speakerId = '',
+    this.tag = '',
   });
 }

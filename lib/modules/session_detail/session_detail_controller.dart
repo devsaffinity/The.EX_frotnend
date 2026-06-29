@@ -15,9 +15,10 @@ class SessionDetailController extends GetxController {
     Get.toNamed(
       AppRoutes.speakerProfile,
       arguments: <String, dynamic>{
+        'id': session.speakerId,
         'name': session.speakerName,
         'role': session.speakerRole,
-        'imagePath': session.speakerImage,
+        'imageUrl': session.speakerImage,
       },
     );
   }

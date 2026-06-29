@@ -1,66 +1,124 @@
-import 'package:get/get.dart';
+import 'dart:async';
+
 import 'package:gathera/constants/app_assets.dart';
-import 'package:gathera/constants/app_strings.dart';
-import 'package:gathera/modules/event_schedule/event_schedule_model.dart';
+import 'package:gathera/data/firestore_service.dart';
+import 'package:gathera/data/models/event_doc.dart';
+import 'package:gathera/data/models/session_doc.dart';
+import 'package:gathera/data/models/speaker_doc.dart';
 import 'package:gathera/modules/session_detail/session_detail_model.dart';
 import 'package:gathera/routes/app_routes.dart';
+import 'package:get/get.dart';
 
 class EventScheduleController extends GetxController {
   final RxInt selectedDayIndex = 0.obs;
   final RxInt currentNavIndex = 1.obs;
+  final RxBool isLoading = true.obs;
 
-  final EventScheduleModel event = const EventScheduleModel(
-    title: AppStrings.techSummitGlobal,
-    description: AppStrings.techSummitDescription,
-    location: AppStrings.mainSeminarHall,
-    dateRange: AppStrings.juneDates,
-    attendeeImages: <String>[
-      AppAssets.malePath,
-      AppAssets.femalePath,
-      AppAssets.speakerOne,
-      AppAssets.speakerTwo,
-    ],
-    sessions: <ScheduleSessionModel>[
-      ScheduleSessionModel(
-        time: '10:00 AM',
-        title: AppStrings.Building,
-        speakerName: AppStrings.marcusReid,
-        speakerRole: AppStrings.coFounder,
-        speakerImage: AppAssets.malePath,
-        venue: 'Main Hall',
-        isFavorite: false,
-      ),
-      ScheduleSessionModel(
-        time: '10:00 AM',
-        title: AppStrings.buildingScalableAi,
-        speakerName: AppStrings.mayaChen,
-        speakerRole: AppStrings.vpEngineering,
-        speakerImage: AppAssets.speakerOne,
-        venue: 'Main Hall',
-        isFavorite: true,
-      ),
-      ScheduleSessionModel(
-        time: '10:00 AM',
-        title: AppStrings.deepTechMentorship,
-        speakerName: AppStrings.drMayaChen,
-        speakerRole: AppStrings.productLead,
-        speakerImage: AppAssets.speakerTwo,
-        venue: 'Main Hall',
-        isFavorite: false,
-      ),
-    ],
-  );
+  /// Featured event shown in the header (the user's selected event when known,
+  /// otherwise the most recently created one).
+  final Rxn<EventDoc> event = Rxn<EventDoc>();
+  final RxList<SessionDoc> _allSessions = <SessionDoc>[].obs;
+  final RxList<SpeakerDoc> _speakers = <SpeakerDoc>[].obs;
+  final RxSet<String> favorites = <String>{}.obs;
 
-  late final RxList<ScheduleSessionModel> sessions;
+  /// Decorative attendee avatars in the header cluster.
+  final List<String> attendeeImages = const <String>[
+    AppAssets.malePath,
+    AppAssets.femalePath,
+    AppAssets.speakerOne,
+    AppAssets.speakerTwo,
+  ];
+
+  StreamSubscription<List<EventDoc>>? _eventsSub;
+  StreamSubscription<List<SessionDoc>>? _sessionsSub;
+  StreamSubscription<List<SpeakerDoc>>? _speakersSub;
+
+  /// Distinct session dates, sorted ascending. Used to build the day tabs.
+  List<String> get dayDates {
+    final Set<String> dates = _allSessions
+        .map((SessionDoc s) => s.date)
+        .where((String d) => d.isNotEmpty)
+        .toSet();
+    final List<String> list = dates.toList()..sort();
+    return list;
+  }
+
+  /// Sessions for the currently selected day (all sessions when no dates exist).
+  List<SessionDoc> get visibleSessions {
+    final List<String> days = dayDates;
+    if (days.isEmpty) {
+      return _allSessions;
+    }
+    final int index = selectedDayIndex.value.clamp(0, days.length - 1);
+    final String date = days[index];
+    return _allSessions.where((SessionDoc s) => s.date == date).toList();
+  }
 
   @override
   void onInit() {
     super.onInit();
-    sessions = <ScheduleSessionModel>[...event.sessions].obs;
+    _eventsSub = FirestoreService.to.events().listen(_onEvents);
+    _sessionsSub = FirestoreService.to.sessions().listen((List<SessionDoc> s) {
+      _allSessions.assignAll(s);
+      isLoading.value = false;
+    });
+    _speakersSub = FirestoreService.to.speakers().listen(_speakers.assignAll);
   }
+
+  Future<void> _onEvents(List<EventDoc> events) async {
+    if (events.isEmpty) {
+      event.value = null;
+      return;
+    }
+    final String selectedId =
+        (await FirestoreService.to.fetchCurrentUser())?.selectedEventId ?? '';
+    EventDoc chosen = events.first;
+    if (selectedId.isNotEmpty) {
+      chosen = events.firstWhere(
+        (EventDoc e) => e.id == selectedId,
+        orElse: () => events.first,
+      );
+    } else {
+      // Most recently created.
+      events.sort((EventDoc a, EventDoc b) {
+        final DateTime da =
+            a.createdAt ?? DateTime.fromMillisecondsSinceEpoch(0);
+        final DateTime db =
+            b.createdAt ?? DateTime.fromMillisecondsSinceEpoch(0);
+        return db.compareTo(da);
+      });
+      chosen = events.first;
+    }
+    event.value = chosen;
+  }
+
+  /// Resolves the speaker document for a session, matching by id then by name.
+  SpeakerDoc? speakerFor(SessionDoc session) {
+    for (final SpeakerDoc s in _speakers) {
+      if (session.speakerId.isNotEmpty && s.id == session.speakerId) {
+        return s;
+      }
+    }
+    for (final SpeakerDoc s in _speakers) {
+      if (session.speaker.isNotEmpty && s.name == session.speaker) {
+        return s;
+      }
+    }
+    return null;
+  }
+
+  bool isFavorite(String sessionId) => favorites.contains(sessionId);
 
   void selectDay(int index) {
     selectedDayIndex.value = index;
+  }
+
+  void toggleFavorite(String sessionId) {
+    if (favorites.contains(sessionId)) {
+      favorites.remove(sessionId);
+    } else {
+      favorites.add(sessionId);
+    }
   }
 
   void onNavTap(int index) {
@@ -76,40 +134,56 @@ class EventScheduleController extends GetxController {
     }
   }
 
-  void toggleFavorite(int index) {
-    final ScheduleSessionModel item = sessions[index];
-    sessions[index] = item.copyWith(isFavorite: !item.isFavorite);
-  }
-
   void onViewAllSpeakersTap() {
     Get.toNamed(AppRoutes.speakers);
   }
 
-  void onSessionTap(ScheduleSessionModel session) {
+  void onSessionTap(SessionDoc session) {
+    final SpeakerDoc? sp = speakerFor(session);
+    final String role = sp == null
+        ? ''
+        : (sp.company.isEmpty ? sp.role : '${sp.role}, ${sp.company}');
+    final String location = session.location.isEmpty
+        ? session.eventSchedule
+        : session.location;
     Get.toNamed(
       AppRoutes.sessionDetail,
       arguments: SessionDetailModel(
-        title: AppStrings.buildingEmotionalStrength,
-        time: AppStrings.sessionTimeRange,
-        day: AppStrings.day1,
-        location: AppStrings.hallLevelTwo,
-        speakerName: session.speakerName,
-        speakerRole: session.speakerRole,
-        speakerImage: session.speakerImage,
-        description: AppStrings.sessionBioOne,
-        descriptionTwo: AppStrings.sessionBioTwo,
+        title: session.name,
+        time: session.time,
+        day: session.date,
+        location: location,
+        speakerName: session.speaker.isEmpty
+            ? (sp?.name ?? '')
+            : session.speaker,
+        speakerRole: role,
+        speakerImage: sp?.avatar ?? '',
+        speakerId: sp?.id ?? session.speakerId,
+        tag: event.value?.type ?? '',
+        description: session.description,
+        descriptionTwo: '',
       ),
     );
   }
 
-  void onSpeakerTap(ScheduleSessionModel session) {
+  void onSpeakerTap(SessionDoc session) {
+    final SpeakerDoc? sp = speakerFor(session);
     Get.toNamed(
       AppRoutes.speakerProfile,
       arguments: <String, dynamic>{
-        'name': session.speakerName,
-        'role': session.speakerRole,
-        'imagePath': session.speakerImage,
+        'id': sp?.id ?? session.speakerId,
+        'name': session.speaker.isEmpty ? (sp?.name ?? '') : session.speaker,
+        'role': sp?.role ?? '',
+        'imageUrl': sp?.avatar ?? '',
       },
     );
+  }
+
+  @override
+  void onClose() {
+    _eventsSub?.cancel();
+    _sessionsSub?.cancel();
+    _speakersSub?.cancel();
+    super.onClose();
   }
 }
