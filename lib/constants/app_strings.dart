@@ -15,6 +15,7 @@ class AppStrings {
   static const String goodEvening = 'Good Evening';
   static const String pm = 'PM';
   static const String communityMember = 'Community Member';
+  static const String recording = 'Recording…';
   static const String creatorsCommandCenter = 'The Creator’s Command\nCenter';
   static const String signIn = 'Sign In';
   static const String login = 'Log In';

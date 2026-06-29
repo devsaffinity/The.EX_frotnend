@@ -195,6 +195,9 @@ class CommunityChatScreen extends GetView<CommunityChatController> {
                         time: message.time,
                         isCurrentUser: message.isCurrentUser,
                         badge: message.badge,
+                        type: message.type,
+                        mediaUrl: message.mediaUrl,
+                        durationMs: message.durationMs,
                         avatarBackgroundColor: message.avatarBackgroundColor,
                         avatarTextColor: message.avatarTextColor,
                         reactions: message.reactions,
@@ -205,68 +208,101 @@ class CommunityChatScreen extends GetView<CommunityChatController> {
                 }),
               ),
               SizedBox(height: context.hp(0.012)),
-              Row(
-                children: <Widget>[
-                  _ActionCircleButton(
-                    icon: Icons.add_rounded,
-                    size: context.wp(0.102),
-                  ),
-                  SizedBox(width: context.wp(0.022)),
-                  Expanded(
-                    child: Container(
-                      height: context.hp(0.062),
-                      padding: EdgeInsets.symmetric(
-                        horizontal: context.wp(0.04),
+              Obx(() {
+                if (controller.isRecording.value) {
+                  return _RecordingBar(
+                    label: controller.recordTimeLabel,
+                    onCancel: controller.cancelRecording,
+                    onSend: controller.stopRecordingAndSend,
+                  );
+                }
+                return Row(
+                  children: <Widget>[
+                    InkWell(
+                      onTap: controller.isSending.value
+                          ? null
+                          : controller.attachImage,
+                      borderRadius: BorderRadius.circular(40),
+                      child: _ActionCircleButton(
+                        icon: Icons.add_rounded,
+                        size: context.wp(0.102),
                       ),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(30),
-                        border: Border.all(
-                          color: AppColors.actionNavy.withOpacity(0.5),
+                    ),
+                    SizedBox(width: context.wp(0.022)),
+                    Expanded(
+                      child: Container(
+                        height: context.hp(0.062),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: context.wp(0.04),
                         ),
-                      ),
-                      child: Align(
-                        alignment: Alignment.centerLeft,
-                        child: TextField(
-                          controller: controller.messageController,
-                          decoration: const InputDecoration(
-                            border: InputBorder.none,
-                            hintText: AppStrings.messageHint,
-                            isCollapsed: true,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(30),
+                          border: Border.all(
+                            color: AppColors.actionNavy.withValues(alpha: 0.5),
                           ),
-                          style: TextStyle(
-                            fontSize: context.sp(0.03),
-                            color: AppColors.textPrimary,
-                            fontFamily: AppStrings.fontFamily,
+                        ),
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: TextField(
+                            controller: controller.messageController,
+                            decoration: const InputDecoration(
+                              border: InputBorder.none,
+                              hintText: AppStrings.messageHint,
+                              isCollapsed: true,
+                            ),
+                            style: TextStyle(
+                              fontSize: context.sp(0.03),
+                              color: AppColors.textPrimary,
+                              fontFamily: AppStrings.fontFamily,
+                            ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-                  SizedBox(width: context.wp(0.022)),
-                  _ActionCircleButton(
-                    icon: Icons.mic_none_rounded,
-                    size: context.wp(0.102),
-                  ),
-                  SizedBox(width: context.wp(0.022)),
-                  InkWell(
-                    onTap: controller.sendMessage,
-                    borderRadius: BorderRadius.circular(40),
-                    child: Container(
-                      width: context.wp(0.102),
-                      height: context.wp(0.102),
-                      decoration: const BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: AppColors.actionNavy,
-                      ),
-                      child: Icon(
-                        Icons.send_rounded,
-                        size: context.wp(0.046),
-                        color: AppColors.white,
+                    SizedBox(width: context.wp(0.022)),
+                    InkWell(
+                      onTap: controller.isSending.value
+                          ? null
+                          : controller.startRecording,
+                      borderRadius: BorderRadius.circular(40),
+                      child: _ActionCircleButton(
+                        icon: Icons.mic_none_rounded,
+                        size: context.wp(0.102),
                       ),
                     ),
-                  ),
-                ],
-              ),
+                    SizedBox(width: context.wp(0.022)),
+                    InkWell(
+                      onTap: controller.isSending.value
+                          ? null
+                          : controller.sendMessage,
+                      borderRadius: BorderRadius.circular(40),
+                      child: Container(
+                        width: context.wp(0.102),
+                        height: context.wp(0.102),
+                        decoration: const BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: AppColors.actionNavy,
+                        ),
+                        child: controller.isSending.value
+                            ? Padding(
+                                padding: EdgeInsets.all(context.wp(0.028)),
+                                child: const CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  valueColor: AlwaysStoppedAnimation<Color>(
+                                    AppColors.white,
+                                  ),
+                                ),
+                              )
+                            : Icon(
+                                Icons.send_rounded,
+                                size: context.wp(0.046),
+                                color: AppColors.white,
+                              ),
+                      ),
+                    ),
+                  ],
+                );
+              }),
             ],
           ),
         ),
@@ -329,6 +365,93 @@ class _MenuCircleButton extends StatelessWidget {
         size: size * 0.52,
         color: AppColors.actionNavy,
       ),
+    );
+  }
+}
+
+class _RecordingBar extends StatelessWidget {
+  final String label;
+  final VoidCallback onCancel;
+  final VoidCallback onSend;
+
+  const _RecordingBar({
+    required this.label,
+    required this.onCancel,
+    required this.onSend,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: <Widget>[
+        InkWell(
+          onTap: onCancel,
+          borderRadius: BorderRadius.circular(40),
+          child: Container(
+            width: context.wp(0.102),
+            height: context.wp(0.102),
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: AppColors.white,
+              border: Border.all(color: AppColors.softCoral),
+            ),
+            child: Icon(
+              Icons.delete_outline_rounded,
+              size: context.wp(0.05),
+              color: AppColors.softCoral,
+            ),
+          ),
+        ),
+        SizedBox(width: context.wp(0.022)),
+        Expanded(
+          child: Container(
+            height: context.hp(0.062),
+            padding: EdgeInsets.symmetric(horizontal: context.wp(0.04)),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(30),
+              border: Border.all(
+                color: AppColors.actionNavy.withValues(alpha: 0.5),
+              ),
+            ),
+            child: Row(
+              children: <Widget>[
+                Container(
+                  width: context.wp(0.025),
+                  height: context.wp(0.025),
+                  decoration: const BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: AppColors.softCoral,
+                  ),
+                ),
+                SizedBox(width: context.wp(0.025)),
+                AppTextWidget(
+                  '${AppStrings.recording}  $label',
+                  fontSize: context.sp(0.03),
+                  color: AppColors.textPrimary,
+                ),
+              ],
+            ),
+          ),
+        ),
+        SizedBox(width: context.wp(0.022)),
+        InkWell(
+          onTap: onSend,
+          borderRadius: BorderRadius.circular(40),
+          child: Container(
+            width: context.wp(0.102),
+            height: context.wp(0.102),
+            decoration: const BoxDecoration(
+              shape: BoxShape.circle,
+              color: AppColors.actionNavy,
+            ),
+            child: Icon(
+              Icons.send_rounded,
+              size: context.wp(0.046),
+              color: AppColors.white,
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

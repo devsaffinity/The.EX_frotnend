@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gathera/constants/app_colors.dart';
+import 'package:gathera/data/models/chat_message.dart';
 
 class CommunityMessageReactionModel {
   final String emoji;
@@ -20,6 +21,9 @@ class CommunityMessageModel {
   final String time;
   final bool isCurrentUser;
   final String? badge;
+  final ChatMessageType type;
+  final String mediaUrl;
+  final int durationMs;
   final Color? _avatarBackgroundColor;
   final Color? _avatarTextColor;
   final List<CommunityMessageReactionModel>? _reactions;
@@ -47,6 +51,9 @@ class CommunityMessageModel {
     required this.body,
     required this.time,
     required this.isCurrentUser,
+    this.type = ChatMessageType.text,
+    this.mediaUrl = '',
+    this.durationMs = 0,
     Color? avatarBackgroundColor,
     Color? avatarTextColor,
     List<CommunityMessageReactionModel>? reactions,

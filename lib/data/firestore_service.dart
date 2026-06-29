@@ -146,20 +146,31 @@ class FirestoreService extends GetxService {
         );
   }
 
-  /// Appends a message to [channelId] authored by the signed-in user.
+  /// Appends a message to [channelId] authored by the signed-in user. Supports
+  /// plain text as well as `image`/`audio` messages with a [mediaUrl].
   Future<void> sendChannelMessage({
     required String channelId,
-    required String text,
     required String senderName,
+    String text = '',
+    String type = 'text',
+    String mediaUrl = '',
+    int durationMs = 0,
   }) async {
     final String? uid = currentUid;
-    if (uid == null || text.trim().isEmpty) {
+    if (uid == null) {
+      return;
+    }
+    final bool isMedia = type != 'text';
+    if (!isMedia && text.trim().isEmpty) {
       return;
     }
     await _channelMessages(channelId).add(<String, dynamic>{
       'senderId': uid,
       'senderName': senderName,
       'text': text.trim(),
+      'type': type,
+      'mediaUrl': mediaUrl,
+      'durationMs': durationMs,
       'createdAt': FieldValue.serverTimestamp(),
     });
   }
