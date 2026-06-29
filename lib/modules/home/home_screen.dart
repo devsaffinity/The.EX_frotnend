@@ -3,6 +3,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gathera/constants/app_assets.dart';
 import 'package:gathera/constants/app_colors.dart';
 import 'package:gathera/constants/app_strings.dart';
+import 'package:gathera/data/models/session_doc.dart';
+import 'package:gathera/data/models/speaker_doc.dart';
 import 'package:gathera/extension/extension.dart';
 import 'package:gathera/modules/home/home_controller.dart';
 import 'package:gathera/modules/home/home_model.dart';
@@ -30,10 +32,8 @@ class HomeScreen extends GetView<HomeController> {
           currentIndex: controller.currentNavIndex.value,
           items: model.bottomNavItems
               .map(
-                (HomeBottomNavModel e) => HomeBottomNavItemData(
-                  iconPath: e.iconPath,
-                  label: e.label,
-                ),
+                (HomeBottomNavModel e) =>
+                    HomeBottomNavItemData(iconPath: e.iconPath, label: e.label),
               )
               .toList(),
           onTap: controller.onNavTap,
@@ -42,23 +42,26 @@ class HomeScreen extends GetView<HomeController> {
       body: SafeArea(
         child: Obx(
           () => ListView(
-            padding: context.symmetricPadding(horizontal: 0.048, vertical: 0.018),
+            padding: context.symmetricPadding(
+              horizontal: 0.048,
+              vertical: 0.018,
+            ),
             children: <Widget>[
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  const Expanded(
+                  Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
                         AppTextWidget(
-                          AppStrings.welcomeSarah,
+                          controller.userName,
                           fontSize: 18,
                           fontWeight: FontWeight.w500,
                         ),
-                        SizedBox(height: 1.5),
+                        const SizedBox(height: 1.5),
                         AppTextWidget(
-                          AppStrings.goodMorning,
+                          controller.greeting,
                           fontSize: 12.5,
                           color: AppColors.textSecondary,
                         ),
@@ -92,7 +95,7 @@ class HomeScreen extends GetView<HomeController> {
               SizedBox(height: context.hp(0.013)),
               controller.isNewUser.value
                   ? const _NewUserEventCard()
-                  : _HomeCountdownCard(daysLeft: model.daysLeft),
+                  : _HomeCountdownCard(daysLeft: controller.daysLeft),
               SizedBox(height: context.hp(0.012)),
               // Buy Ticket / Book Hotel quick-action cards hidden.
               // Row(
@@ -135,15 +138,19 @@ class HomeScreen extends GetView<HomeController> {
                   height: context.hp(0.118),
                   child: ListView.separated(
                     scrollDirection: Axis.horizontal,
-                    itemCount: model.speakers.length,
+                    itemCount: controller.featuredSpeakers.length,
                     separatorBuilder: (_, __) => const SizedBox(width: 12),
                     itemBuilder: (BuildContext context, int index) {
-                      final HomeSpeakerModel speaker = model.speakers[index];
+                      final SpeakerDoc speaker =
+                          controller.featuredSpeakers[index];
                       return HomeSpeakerCard(
-                        imagePath: speaker.imagePath,
-                        label: speaker.label,
+                        imagePath: AppAssets.speakerOne,
+                        imageUrl: speaker.avatar,
+                        label: AppStrings.featuredSpeaker,
                         name: speaker.name,
-                        role: speaker.role,
+                        role: speaker.company.isEmpty
+                            ? speaker.role
+                            : '${speaker.role}, ${speaker.company}',
                         onTap: () => controller.onSpeakerTap(speaker),
                       );
                     },
@@ -156,21 +163,28 @@ class HomeScreen extends GetView<HomeController> {
                   onTap: controller.onScheduleTap,
                 ),
                 SizedBox(height: context.hp(0.008)),
-                ...model.schedule.map(
-                  (HomeScheduleModel item) => Padding(
+                ...controller.scheduleSessions.map(
+                  (SessionDoc item) => Padding(
                     padding: const EdgeInsets.only(bottom: 8),
                     child: HomeScheduleCard(
-                      time: item.time,
-                      period: item.period,
-                      title: item.title,
-                      subtitle: item.subtitle,
-                      tag: item.tag,
+                      time: controller.scheduleTime(item),
+                      period: controller.schedulePeriod(item),
+                      title: item.name,
+                      subtitle: item.speaker,
+                      tag: (controller.event.value?.type ?? '').isNotEmpty
+                          ? controller.event.value!.type
+                          : AppStrings.navSchedule,
                       onTap: () => controller.onScheduleItemTap(item),
                     ),
                   ),
                 ),
               ],
-              _LatestUpdateCard(onTap: controller.onLatestUpdateTap),
+              _LatestUpdateCard(
+                onTap: controller.onLatestUpdateTap,
+                body:
+                    controller.latestUpdate.value?.title ??
+                    AppStrings.updateBody,
+              ),
               SizedBox(height: context.hp(0.01)),
               _StayConnectedCard(onTap: controller.onStayConnectedTap),
             ],
@@ -183,8 +197,9 @@ class HomeScreen extends GetView<HomeController> {
 
 class _LatestUpdateCard extends StatelessWidget {
   final VoidCallback onTap;
+  final String body;
 
-  const _LatestUpdateCard({required this.onTap});
+  const _LatestUpdateCard({required this.onTap, required this.body});
 
   @override
   Widget build(BuildContext context) {
@@ -199,10 +214,7 @@ class _LatestUpdateCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppColors.white,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(
-            color: AppColors.actionNavy,
-            width: 1.2,
-          ),
+          border: Border.all(color: AppColors.actionNavy, width: 1.2),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -245,10 +257,12 @@ class _LatestUpdateCard extends StatelessWidget {
             ),
             SizedBox(height: context.screenHeight * 0.01),
             AppTextWidget(
-              AppStrings.updateBody,
+              body,
               fontSize: context.screenWidth * 0.024,
               color: AppColors.textSecondary,
               height: 1.35,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
             ),
             SizedBox(height: context.screenHeight * 0.01),
             Row(
@@ -410,10 +424,7 @@ class _StayConnectedCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppColors.white,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(
-            color: AppColors.actionNavy,
-            width: 1.2,
-          ),
+          border: Border.all(color: AppColors.actionNavy, width: 1.2),
         ),
         child: Row(
           children: <Widget>[
@@ -458,10 +469,7 @@ class _StayConnectedCard extends StatelessWidget {
               height: context.screenWidth * 0.075,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                border: Border.all(
-                  color: AppColors.actionNavy,
-                  width: 1.2,
-                ),
+                border: Border.all(color: AppColors.actionNavy, width: 1.2),
               ),
               child: const Center(
                 child: Icon(
@@ -650,10 +658,7 @@ class _DecorBubble extends StatelessWidget {
   final double size;
   final Color? color;
 
-  const _DecorBubble({
-    required this.size,
-    this.color,
-  });
+  const _DecorBubble({required this.size, this.color});
 
   @override
   Widget build(BuildContext context) {

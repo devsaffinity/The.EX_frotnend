@@ -11,6 +11,9 @@ class AppStrings {
   static const String noEventsYet = 'No events scheduled yet';
   static const String noUpdatesYet = 'No updates yet';
   static const String noMessagesYet = 'No messages yet. Say hello!';
+  static const String goodAfternoon = 'Good Afternoon';
+  static const String goodEvening = 'Good Evening';
+  static const String pm = 'PM';
   static const String creatorsCommandCenter = 'The Creator’s Command\nCenter';
   static const String signIn = 'Sign In';
   static const String login = 'Log In';

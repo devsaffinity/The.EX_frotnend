@@ -1,13 +1,16 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gathera/constants/app_assets.dart';
 import 'package:gathera/constants/app_colors.dart';
 import 'package:gathera/constants/app_strings.dart';
+import 'package:gathera/data/firestore_parsers.dart';
 import 'package:gathera/extension/extension.dart';
 import 'package:gathera/widgets/app_text_widget.dart';
 
 class HomeSpeakerCard extends StatelessWidget {
   final String imagePath;
+  final String imageUrl;
   final String label;
   final String name;
   final String role;
@@ -16,6 +19,7 @@ class HomeSpeakerCard extends StatelessWidget {
   const HomeSpeakerCard({
     super.key,
     required this.imagePath,
+    this.imageUrl = '',
     required this.label,
     required this.name,
     required this.role,
@@ -38,12 +42,31 @@ class HomeSpeakerCard extends StatelessWidget {
           children: <Widget>[
             ClipRRect(
               borderRadius: BorderRadius.circular(12),
-              child: Image.asset(
-                imagePath,
-                width: context.wp(0.19),
-                height: context.hp(0.102),
-                fit: BoxFit.cover,
-              ),
+              child: Parse.isUsableImageUrl(imageUrl)
+                  ? CachedNetworkImage(
+                      imageUrl: imageUrl,
+                      width: context.wp(0.19),
+                      height: context.hp(0.102),
+                      fit: BoxFit.cover,
+                      placeholder: (_, __) => Image.asset(
+                        imagePath,
+                        width: context.wp(0.19),
+                        height: context.hp(0.102),
+                        fit: BoxFit.cover,
+                      ),
+                      errorWidget: (_, __, ___) => Image.asset(
+                        imagePath,
+                        width: context.wp(0.19),
+                        height: context.hp(0.102),
+                        fit: BoxFit.cover,
+                      ),
+                    )
+                  : Image.asset(
+                      imagePath,
+                      width: context.wp(0.19),
+                      height: context.hp(0.102),
+                      fit: BoxFit.cover,
+                    ),
             ),
             SizedBox(width: context.wp(0.03)),
             Expanded(

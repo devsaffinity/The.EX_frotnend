@@ -31,6 +31,7 @@ class HomeQuickActionModel {
     required this.iconPath,
   });
 }
+
 class HomeSpeakerModel {
   final String imagePath;
   final String label;
@@ -60,12 +61,10 @@ class HomeScheduleModel {
     required this.tag,
   });
 }
+
 class HomeBottomNavModel {
   final String iconPath;
   final String label;
 
-  const HomeBottomNavModel({
-    required this.iconPath,
-    required this.label,
-  });
+  const HomeBottomNavModel({required this.iconPath, required this.label});
 }

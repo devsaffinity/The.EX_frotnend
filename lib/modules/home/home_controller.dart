@@ -1,82 +1,51 @@
-import 'package:get/get.dart';
+import 'dart:async';
+
 import 'package:gathera/constants/app_assets.dart';
 import 'package:gathera/constants/app_strings.dart';
+import 'package:gathera/data/firestore_service.dart';
+import 'package:gathera/data/models/app_user.dart';
+import 'package:gathera/data/models/event_doc.dart';
+import 'package:gathera/data/models/session_doc.dart';
+import 'package:gathera/data/models/speaker_doc.dart';
+import 'package:gathera/data/models/update_doc.dart';
 import 'package:gathera/modules/event_schedule/event_schedule_binding.dart';
 import 'package:gathera/modules/event_schedule/event_schedule_screen.dart';
 import 'package:gathera/modules/home/home_model.dart';
-import 'package:gathera/modules/session_detail/session_detail_model.dart';
 import 'package:gathera/modules/hotel_booking/hotel_booking_binding.dart';
 import 'package:gathera/modules/hotel_booking/hotel_booking_screen.dart';
+import 'package:gathera/modules/session_detail/session_detail_model.dart';
 import 'package:gathera/modules/ticket_purchase/ticket_purchase_binding.dart';
 import 'package:gathera/modules/ticket_purchase/ticket_purchase_screen.dart';
 import 'package:gathera/routes/app_routes.dart';
+import 'package:get/get.dart';
 
 class HomeController extends GetxController {
   final RxInt currentNavIndex = 0.obs;
   final RxBool isNewUser = false.obs;
 
-  @override
-  void onInit() {
-    super.onInit();
-    final dynamic args = Get.arguments;
-    if (args is Map<String, dynamic> && args['isNewUser'] is bool) {
-      isNewUser.value = args['isNewUser'] as bool;
-    }
-  }
+  // Reactive Firestore-backed state.
+  final Rxn<AppUser> user = Rxn<AppUser>();
+  final Rxn<EventDoc> event = Rxn<EventDoc>();
+  final RxList<SpeakerDoc> featuredSpeakers = <SpeakerDoc>[].obs;
+  final RxList<SessionDoc> scheduleSessions = <SessionDoc>[].obs;
+  final Rxn<UpdateDoc> latestUpdate = Rxn<UpdateDoc>();
 
+  StreamSubscription<AppUser?>? _userSub;
+  StreamSubscription<List<SpeakerDoc>>? _speakersSub;
+  StreamSubscription<List<SessionDoc>>? _sessionsSub;
+  StreamSubscription<List<EventDoc>>? _eventsSub;
+  StreamSubscription<List<UpdateDoc>>? _updatesSub;
+
+  /// Static config (bottom nav) retained from the original mock model.
   final HomeModel homeData = HomeModel(
     userName: AppStrings.welcomeSarah,
     greeting: AppStrings.goodMorning,
-    daysLeft: 12,
-    quickActions: <HomeQuickActionModel>[
-      HomeQuickActionModel(
-        title: AppStrings.buyTicket,
-        subtitle: AppStrings.buyTicketSubtitle,
-        cta: AppStrings.purchaseNow,
-        iconPath: AppAssets.ticket_bold,
-      ),
-       HomeQuickActionModel(
-        title: AppStrings.bookHotel,
-        subtitle: AppStrings.bookHotelSubtitle,
-        cta: AppStrings.viewOptions,
-        iconPath: AppAssets.mingcute_hotelfill,
-      ),
-    ],
-    speakers: const <HomeSpeakerModel>[
-      HomeSpeakerModel(
-        imagePath: AppAssets.speakerOne,
-        label: AppStrings.featuredSpeaker,
-        name: AppStrings.drMayaChen,
-        role: AppStrings.coFounderTechSummit,
-      ),
-      HomeSpeakerModel(
-        imagePath: AppAssets.speakerTwo,
-        label: AppStrings.featuredSpeaker,
-        name: AppStrings.drMayaChen,
-        role: AppStrings.coFounderTechSummit,
-      ),
-    ],
-    schedule: <HomeScheduleModel>[
-      HomeScheduleModel(
-        time: AppStrings.scheduleNine,
-        period: AppStrings.am,
-        title: AppStrings.leadershipSession,
-        subtitle: AppStrings.drMayaChen,
-        tag: AppStrings.keynote,
-      ),
-      HomeScheduleModel(
-        time: AppStrings.scheduleEleven,
-        period: AppStrings.am,
-        title: AppStrings.workshopSession,
-        subtitle: AppStrings.jamesRivera,
-        tag: AppStrings.workshop,
-      ),
-    ],
+    daysLeft: 0,
+    quickActions: const <HomeQuickActionModel>[],
+    speakers: const <HomeSpeakerModel>[],
+    schedule: const <HomeScheduleModel>[],
     bottomNavItems: const <HomeBottomNavModel>[
-      HomeBottomNavModel(
-        iconPath: AppAssets.home,
-        label: AppStrings.navHome,
-      ),
+      HomeBottomNavModel(iconPath: AppAssets.home, label: AppStrings.navHome),
       HomeBottomNavModel(
         iconPath: AppAssets.schedule,
         label: AppStrings.navSchedule,
@@ -95,6 +64,109 @@ class HomeController extends GetxController {
       ),
     ],
   );
+
+  @override
+  void onInit() {
+    super.onInit();
+    final dynamic args = Get.arguments;
+    if (args is Map<String, dynamic> && args['isNewUser'] is bool) {
+      isNewUser.value = args['isNewUser'] as bool;
+    }
+    _userSub = FirestoreService.to.currentUser().listen(user.call);
+    _speakersSub = FirestoreService.to.speakers().listen(
+      (List<SpeakerDoc> s) => featuredSpeakers.assignAll(s.take(6).toList()),
+    );
+    _sessionsSub = FirestoreService.to.sessions().listen((List<SessionDoc> s) {
+      final List<SessionDoc> sorted = <SessionDoc>[...s]
+        ..sort((SessionDoc a, SessionDoc b) {
+          final int byDate = a.date.compareTo(b.date);
+          return byDate != 0 ? byDate : a.time.compareTo(b.time);
+        });
+      scheduleSessions.assignAll(sorted.take(4).toList());
+    });
+    _eventsSub = FirestoreService.to.events().listen(_onEvents);
+    _updatesSub = FirestoreService.to.updates().listen((List<UpdateDoc> u) {
+      final Iterable<UpdateDoc> published = u.where(
+        (UpdateDoc d) => d.isPublished,
+      );
+      latestUpdate.value = published.isEmpty ? null : published.first;
+    });
+  }
+
+  Future<void> _onEvents(List<EventDoc> events) async {
+    if (events.isEmpty) {
+      event.value = null;
+      return;
+    }
+    final String selectedId =
+        user.value?.selectedEventId ??
+        (await FirestoreService.to.fetchCurrentUser())?.selectedEventId ??
+        '';
+    if (selectedId.isNotEmpty) {
+      event.value = events.firstWhere(
+        (EventDoc e) => e.id == selectedId,
+        orElse: () => events.first,
+      );
+    } else {
+      event.value = events.first;
+    }
+  }
+
+  // --- Display getters ----------------------------------------------------
+
+  String get userName {
+    final String name = user.value?.name ?? '';
+    if (name.trim().isEmpty) {
+      return AppStrings.welcomeSarah;
+    }
+    return 'Welcome ${name.trim().split(RegExp(r"\s+")).first}';
+  }
+
+  String get greeting {
+    final int hour = DateTime.now().hour;
+    if (hour < 12) {
+      return AppStrings.goodMorning;
+    }
+    if (hour < 17) {
+      return AppStrings.goodAfternoon;
+    }
+    return AppStrings.goodEvening;
+  }
+
+  int get daysLeft {
+    final String start = event.value?.startingDate ?? '';
+    final DateTime? date = DateTime.tryParse(start);
+    if (date == null) {
+      return 0;
+    }
+    final DateTime now = DateTime.now();
+    final int days = DateTime(
+      date.year,
+      date.month,
+      date.day,
+    ).difference(DateTime(now.year, now.month, now.day)).inDays;
+    return days < 0 ? 0 : days;
+  }
+
+  String scheduleTime(SessionDoc s) {
+    final List<String> parts = s.time.split(':');
+    final int? hour = parts.isNotEmpty ? int.tryParse(parts.first) : null;
+    if (hour == null) {
+      return s.time;
+    }
+    final int h12 = hour % 12 == 0 ? 12 : hour % 12;
+    final String minute = parts.length > 1 ? parts[1].padLeft(2, '0') : '00';
+    return '$h12:$minute';
+  }
+
+  String schedulePeriod(SessionDoc s) {
+    final List<String> parts = s.time.split(':');
+    final int? hour = parts.isNotEmpty ? int.tryParse(parts.first) : null;
+    if (hour == null) {
+      return '';
+    }
+    return hour < 12 ? AppStrings.am : AppStrings.pm;
+  }
 
   void onNavTap(int index) {
     currentNavIndex.value = index;
@@ -118,10 +190,7 @@ class HomeController extends GetxController {
   }
 
   void onScheduleTap() {
-    Get.to(
-      () => const EventScheduleScreen(),
-      binding: EventScheduleBinding(),
-    );
+    Get.to(() => const EventScheduleScreen(), binding: EventScheduleBinding());
   }
 
   void onBuyTicketTap() {
@@ -132,43 +201,58 @@ class HomeController extends GetxController {
   }
 
   void onBookHotelTap() {
-    Get.to(
-      () => const HotelBookingScreen(),
-      binding: HotelBookingBinding(),
-    );
+    Get.to(() => const HotelBookingScreen(), binding: HotelBookingBinding());
   }
 
-  void onSpeakerTap(HomeSpeakerModel speaker) {
+  void onSpeakerTap(SpeakerDoc speaker) {
     Get.toNamed(
       AppRoutes.speakerProfile,
       arguments: <String, dynamic>{
+        'id': speaker.id,
         'name': speaker.name,
         'role': speaker.role,
-        'imagePath': speaker.imagePath,
+        'imageUrl': speaker.avatar,
       },
     );
   }
 
-  void onScheduleItemTap(HomeScheduleModel item) {
-    final bool isLeadership = item.title == AppStrings.leadershipSession;
+  void onScheduleItemTap(SessionDoc session) {
+    final SpeakerDoc? sp = _speakerFor(session);
+    final String role = sp == null
+        ? ''
+        : (sp.company.isEmpty ? sp.role : '${sp.role}, ${sp.company}');
     Get.toNamed(
       AppRoutes.sessionDetail,
       arguments: SessionDetailModel(
-        title: isLeadership
-            ? AppStrings.buildingEmotionalStrength
-            : AppStrings.buildingScalableAi,
-        time: AppStrings.sessionTimeRange,
-        day: AppStrings.day1,
-        location: AppStrings.hallLevelTwo,
-        speakerName: item.subtitle,
-        speakerRole: isLeadership
-            ? AppStrings.coFounderTechSummit
-            : AppStrings.vpEngineering,
-        speakerImage: isLeadership ? AppAssets.speakerOne : AppAssets.speakerTwo,
-        description: AppStrings.sessionBioOne,
-        descriptionTwo: AppStrings.sessionBioTwo,
+        title: session.name,
+        time: session.time,
+        day: session.date,
+        location: session.location.isEmpty
+            ? session.eventSchedule
+            : session.location,
+        speakerName: session.speaker.isEmpty
+            ? (sp?.name ?? '')
+            : session.speaker,
+        speakerRole: role,
+        speakerImage: sp?.avatar ?? '',
+        speakerId: sp?.id ?? session.speakerId,
+        tag: event.value?.type ?? '',
+        description: session.description,
+        descriptionTwo: '',
       ),
     );
+  }
+
+  SpeakerDoc? _speakerFor(SessionDoc session) {
+    for (final SpeakerDoc s in featuredSpeakers) {
+      if (session.speakerId.isNotEmpty && s.id == session.speakerId) {
+        return s;
+      }
+      if (session.speaker.isNotEmpty && s.name == session.speaker) {
+        return s;
+      }
+    }
+    return null;
   }
 
   void onLatestUpdateTap() {
@@ -184,6 +268,16 @@ class HomeController extends GetxController {
   }
 
   void onViewAllSpeakersTap() {
-    Get.toNamed('/speakers');
+    Get.toNamed(AppRoutes.speakers);
+  }
+
+  @override
+  void onClose() {
+    _userSub?.cancel();
+    _speakersSub?.cancel();
+    _sessionsSub?.cancel();
+    _eventsSub?.cancel();
+    _updatesSub?.cancel();
+    super.onClose();
   }
 }
