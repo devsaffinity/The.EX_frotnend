@@ -108,20 +108,36 @@ class EditProfileScreen extends GetView<EditProfileController> {
               SizedBox(
                 width: double.infinity,
                 height: context.hp(0.064),
-                child: ElevatedButton(
-                  onPressed: Get.back,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.bg_color,
-                    elevation: 0,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(28),
+                child: Obx(
+                  () => ElevatedButton(
+                    onPressed: controller.isSaving.value
+                        ? null
+                        : controller.save,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.bg_color,
+                      disabledBackgroundColor: AppColors.bg_color,
+                      elevation: 0,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(28),
+                      ),
                     ),
-                  ),
-                  child: AppTextWidget(
-                    AppStrings.saveChanges,
-                    fontSize: context.sp(0.033),
-                    fontWeight: FontWeight.w400,
-                    color: AppColors.white,
+                    child: controller.isSaving.value
+                        ? SizedBox(
+                            width: context.wp(0.05),
+                            height: context.wp(0.05),
+                            child: const CircularProgressIndicator(
+                              strokeWidth: 2,
+                              valueColor: AlwaysStoppedAnimation<Color>(
+                                AppColors.white,
+                              ),
+                            ),
+                          )
+                        : AppTextWidget(
+                            AppStrings.saveChanges,
+                            fontSize: context.sp(0.033),
+                            fontWeight: FontWeight.w400,
+                            color: AppColors.white,
+                          ),
                   ),
                 ),
               ),

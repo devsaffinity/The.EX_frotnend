@@ -39,8 +39,11 @@ class SessionDoc {
       time: Parse.str(d, <String>['time']),
       description: Parse.str(d, <String>['description']),
       eventId: Parse.str(d, <String>['eventId', 'eventScheduleId', 'event_id']),
-      eventSchedule:
-          Parse.str(d, <String>['eventSchedule', 'event', 'eventTitle']),
+      eventSchedule: Parse.str(d, <String>[
+        'eventSchedule',
+        'event',
+        'eventTitle',
+      ]),
       speakerId: Parse.str(d, <String>['speakerId', 'speaker_id']),
       speaker: Parse.str(d, <String>['speaker', 'speakerName']),
       createdAt: Parse.dateTime(d, <String>['createdAt']),

@@ -31,10 +31,7 @@ class EventDoc {
       startingDate: Parse.str(d, <String>['startingDate', 'date']),
       endDate: Parse.str(d, <String>['endDate', 'date']),
       room: Parse.str(d, <String>['room', 'location']),
-      type: Parse.str(
-        d,
-        <String>['type', 'Type', 'eventType', 'category'],
-      ),
+      type: Parse.str(d, <String>['type', 'Type', 'eventType', 'category']),
       description: Parse.str(d, <String>['description']),
       createdAt: Parse.dateTime(d, <String>['createdAt']),
     );

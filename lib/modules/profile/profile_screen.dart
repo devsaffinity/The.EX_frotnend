@@ -8,6 +8,7 @@ import 'package:gathera/modules/profile/profile_controller.dart';
 import 'package:gathera/modules/profile/profile_model.dart';
 import 'package:gathera/widgets/app_text_widget.dart';
 import 'package:gathera/widgets/home_bottom_nav.dart';
+import 'package:gathera/widgets/network_avatar.dart';
 import 'package:get/get.dart';
 
 class ProfileScreen extends GetView<ProfileController> {
@@ -21,11 +22,26 @@ class ProfileScreen extends GetView<ProfileController> {
         () => HomeBottomNav(
           currentIndex: controller.currentNavIndex.value,
           items: const <HomeBottomNavItemData>[
-            HomeBottomNavItemData(iconPath: AppAssets.home, label: AppStrings.navHome),
-            HomeBottomNavItemData(iconPath: AppAssets.schedule, label: AppStrings.navSchedule),
-            HomeBottomNavItemData(iconPath: AppAssets.community, label: AppStrings.navCommunity),
-            HomeBottomNavItemData(iconPath: AppAssets.updates, label: AppStrings.navUpdates),
-            HomeBottomNavItemData(iconPath: AppAssets.user, label: AppStrings.navProfile),
+            HomeBottomNavItemData(
+              iconPath: AppAssets.home,
+              label: AppStrings.navHome,
+            ),
+            HomeBottomNavItemData(
+              iconPath: AppAssets.schedule,
+              label: AppStrings.navSchedule,
+            ),
+            HomeBottomNavItemData(
+              iconPath: AppAssets.community,
+              label: AppStrings.navCommunity,
+            ),
+            HomeBottomNavItemData(
+              iconPath: AppAssets.updates,
+              label: AppStrings.navUpdates,
+            ),
+            HomeBottomNavItemData(
+              iconPath: AppAssets.user,
+              label: AppStrings.navProfile,
+            ),
           ],
           onTap: controller.onNavTap,
         ),
@@ -48,12 +64,11 @@ class ProfileScreen extends GetView<ProfileController> {
                   Stack(
                     clipBehavior: Clip.none,
                     children: <Widget>[
-                      ClipOval(
-                        child: Image.asset(
-                          AppAssets.speakerOne,
-                          width: context.wp(0.13),
-                          height: context.wp(0.13),
-                          fit: BoxFit.cover,
+                      Obx(
+                        () => NetworkAvatar(
+                          imageUrl: '',
+                          size: context.wp(0.13),
+                          initials: controller.initials,
                         ),
                       ),
                       Positioned(
@@ -75,16 +90,20 @@ class ProfileScreen extends GetView<ProfileController> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
-                        AppTextWidget(
-                          AppStrings.profileName,
-                          fontSize: context.sp(0.039),
-                          fontWeight: FontWeight.w400,
+                        Obx(
+                          () => AppTextWidget(
+                            controller.displayName,
+                            fontSize: context.sp(0.039),
+                            fontWeight: FontWeight.w400,
+                          ),
                         ),
                         SizedBox(height: context.hp(0.004)),
-                        AppTextWidget(
-                          AppStrings.profileEmail,
-                          fontSize: context.sp(0.034),
-                          color: AppColors.textSecondary,
+                        Obx(
+                          () => AppTextWidget(
+                            controller.displaySubtitle,
+                            fontSize: context.sp(0.034),
+                            color: AppColors.textSecondary,
+                          ),
                         ),
                       ],
                     ),
@@ -92,10 +111,7 @@ class ProfileScreen extends GetView<ProfileController> {
                   InkWell(
                     onTap: controller.openEditProfile,
                     borderRadius: BorderRadius.circular(20),
-                    child: Icon(
-                      Icons.edit_square,
-                      size: context.wp(0.045),
-                    ),
+                    child: Icon(Icons.edit_square, size: context.wp(0.045)),
                   ),
                 ],
               ),
@@ -162,10 +178,7 @@ class _ProfileLineTile extends StatelessWidget {
         height: context.hp(0.072),
         decoration: const BoxDecoration(
           border: Border(
-            bottom: BorderSide(
-              color: AppColors.divider,
-              width: 1,
-            ),
+            bottom: BorderSide(color: AppColors.divider, width: 1),
           ),
         ),
         child: Row(
@@ -199,9 +212,7 @@ class _ProfileLineTile extends StatelessWidget {
 class _LogoutText extends StatelessWidget {
   final VoidCallback onTap;
 
-  const _LogoutText({
-    required this.onTap,
-  });
+  const _LogoutText({required this.onTap});
 
   @override
   Widget build(BuildContext context) {

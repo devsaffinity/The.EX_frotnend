@@ -96,10 +96,7 @@ class Parse {
 
   /// Reads a list of strings, trying [keys] in order. Returns the first key
   /// that holds a non-empty list.
-  static List<String> stringList(
-    Map<String, dynamic> data,
-    List<String> keys,
-  ) {
+  static List<String> stringList(Map<String, dynamic> data, List<String> keys) {
     for (final String key in keys) {
       final dynamic v = data[key];
       if (v is List && v.isNotEmpty) {
@@ -115,10 +112,10 @@ class Parse {
   static Map<String, dynamic> map(Map<String, dynamic> data, String key) {
     final dynamic v = data[key];
     if (v is Map) {
-      return v.map((dynamic k, dynamic val) => MapEntry<String, dynamic>(
-            k.toString(),
-            val,
-          ));
+      return v.map(
+        (dynamic k, dynamic val) =>
+            MapEntry<String, dynamic>(k.toString(), val),
+      );
     }
     return <String, dynamic>{};
   }

@@ -33,17 +33,18 @@ class FirestoreService extends GetxService {
 
   Stream<List<SpeakerDoc>> speakers() {
     return _speakers.snapshots().map(
-          (QuerySnapshot<Map<String, dynamic>> q) =>
-              q.docs.map(SpeakerDoc.fromSnap).toList(),
-        );
+      (QuerySnapshot<Map<String, dynamic>> q) =>
+          q.docs.map(SpeakerDoc.fromSnap).toList(),
+    );
   }
 
   Future<SpeakerDoc?> speakerById(String id) async {
     if (id.isEmpty) {
       return null;
     }
-    final DocumentSnapshot<Map<String, dynamic>> snap =
-        await _speakers.doc(id).get();
+    final DocumentSnapshot<Map<String, dynamic>> snap = await _speakers
+        .doc(id)
+        .get();
     return snap.exists ? SpeakerDoc.fromSnap(snap) : null;
   }
 
@@ -51,40 +52,38 @@ class FirestoreService extends GetxService {
 
   Stream<List<EventDoc>> events() {
     return _events.snapshots().map(
-          (QuerySnapshot<Map<String, dynamic>> q) =>
-              q.docs.map(EventDoc.fromSnap).toList(),
-        );
+      (QuerySnapshot<Map<String, dynamic>> q) =>
+          q.docs.map(EventDoc.fromSnap).toList(),
+    );
   }
 
   // ---- Sessions ----------------------------------------------------------
 
   Stream<List<SessionDoc>> sessions() {
     return _sessions.snapshots().map(
-          (QuerySnapshot<Map<String, dynamic>> q) =>
-              q.docs.map(SessionDoc.fromSnap).toList(),
-        );
+      (QuerySnapshot<Map<String, dynamic>> q) =>
+          q.docs.map(SessionDoc.fromSnap).toList(),
+    );
   }
 
   // ---- Updates -----------------------------------------------------------
 
   Stream<List<UpdateDoc>> updates() {
-    return _updates.snapshots().map(
-      (QuerySnapshot<Map<String, dynamic>> q) {
-        final List<UpdateDoc> list = q.docs.map(UpdateDoc.fromSnap).toList();
-        // Newest first; pinned floats to the top.
-        list.sort((UpdateDoc a, UpdateDoc b) {
-          if (a.isPinned != b.isPinned) {
-            return a.isPinned ? -1 : 1;
-          }
-          final DateTime da =
-              a.effectiveDate ?? DateTime.fromMillisecondsSinceEpoch(0);
-          final DateTime dbb =
-              b.effectiveDate ?? DateTime.fromMillisecondsSinceEpoch(0);
-          return dbb.compareTo(da);
-        });
-        return list;
-      },
-    );
+    return _updates.snapshots().map((QuerySnapshot<Map<String, dynamic>> q) {
+      final List<UpdateDoc> list = q.docs.map(UpdateDoc.fromSnap).toList();
+      // Newest first; pinned floats to the top.
+      list.sort((UpdateDoc a, UpdateDoc b) {
+        if (a.isPinned != b.isPinned) {
+          return a.isPinned ? -1 : 1;
+        }
+        final DateTime da =
+            a.effectiveDate ?? DateTime.fromMillisecondsSinceEpoch(0);
+        final DateTime dbb =
+            b.effectiveDate ?? DateTime.fromMillisecondsSinceEpoch(0);
+        return dbb.compareTo(da);
+      });
+      return list;
+    });
   }
 
   // ---- Current user ------------------------------------------------------
@@ -96,7 +95,10 @@ class FirestoreService extends GetxService {
     if (uid == null) {
       return Stream<AppUser?>.value(null);
     }
-    return _users.doc(uid).snapshots().map(
+    return _users
+        .doc(uid)
+        .snapshots()
+        .map(
           (DocumentSnapshot<Map<String, dynamic>> snap) =>
               snap.exists ? AppUser.fromSnap(snap) : null,
         );
@@ -107,8 +109,22 @@ class FirestoreService extends GetxService {
     if (uid == null) {
       return null;
     }
-    final DocumentSnapshot<Map<String, dynamic>> snap =
-        await _users.doc(uid).get();
+    final DocumentSnapshot<Map<String, dynamic>> snap = await _users
+        .doc(uid)
+        .get();
     return snap.exists ? AppUser.fromSnap(snap) : null;
+  }
+
+  /// Merges [data] into the signed-in user's `users/{uid}` document, stamping
+  /// `updatedAt` with a server timestamp. No-op when not authenticated.
+  Future<void> updateCurrentUser(Map<String, dynamic> data) async {
+    final String? uid = currentUid;
+    if (uid == null) {
+      return;
+    }
+    await _users.doc(uid).set(<String, dynamic>{
+      ...data,
+      'updatedAt': FieldValue.serverTimestamp(),
+    }, SetOptions(merge: true));
   }
 }

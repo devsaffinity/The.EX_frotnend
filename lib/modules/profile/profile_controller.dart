@@ -1,6 +1,10 @@
+import 'dart:async';
+
 import 'package:get/get.dart';
 import 'package:gathera/constants/app_assets.dart';
 import 'package:gathera/constants/app_strings.dart';
+import 'package:gathera/data/firestore_service.dart';
+import 'package:gathera/data/models/app_user.dart';
 import 'package:gathera/modules/help_support/help_support_binding.dart';
 import 'package:gathera/modules/help_support/help_support_screen.dart';
 import 'package:gathera/modules/edit_profile/edit_profile_binding.dart';
@@ -25,6 +29,41 @@ import 'package:gathera/routes/app_routes.dart';
 
 class ProfileController extends GetxController {
   final RxInt currentNavIndex = 4.obs;
+
+  final Rxn<AppUser> user = Rxn<AppUser>();
+  StreamSubscription<AppUser?>? _userSub;
+
+  @override
+  void onInit() {
+    super.onInit();
+    _userSub = FirestoreService.to.currentUser().listen(user.call);
+  }
+
+  /// Display name, falling back to the seeded placeholder.
+  String get displayName {
+    final String name = user.value?.name ?? '';
+    return name.trim().isEmpty ? AppStrings.profileName : name;
+  }
+
+  /// Sub-line under the name: the user's event/cohort, else their email.
+  String get displaySubtitle {
+    final AppUser? u = user.value;
+    if (u == null) {
+      return AppStrings.profileEmail;
+    }
+    if (u.selectedEventName.isNotEmpty) {
+      return u.selectedEventName;
+    }
+    return u.email.isNotEmpty ? u.email : AppStrings.profileEmail;
+  }
+
+  String get initials => user.value?.initials ?? 'U';
+
+  @override
+  void onClose() {
+    _userSub?.cancel();
+    super.onClose();
+  }
 
   final List<ProfileOptionModel> options = const <ProfileOptionModel>[
     // My Tickets option hidden — module not reachable.
@@ -73,17 +112,11 @@ class ProfileController extends GetxController {
   }
 
   void openEditProfile() {
-    Get.to(
-      () => const EditProfileScreen(),
-      binding: EditProfileBinding(),
-    );
+    Get.to(() => const EditProfileScreen(), binding: EditProfileBinding());
   }
 
   void openLegalPolicies() {
-    Get.to(
-      () => const LegalPoliciesScreen(),
-      binding: LegalPoliciesBinding(),
-    );
+    Get.to(() => const LegalPoliciesScreen(), binding: LegalPoliciesBinding());
   }
 
   void openNotificationSettings() {
@@ -94,10 +127,7 @@ class ProfileController extends GetxController {
   }
 
   void openSavedSessions() {
-    Get.to(
-      () => const SavedSessionsScreen(),
-      binding: SavedSessionsBinding(),
-    );
+    Get.to(() => const SavedSessionsScreen(), binding: SavedSessionsBinding());
   }
 
   // Booked Hotels navigation disabled — module not reachable.
@@ -117,23 +147,14 @@ class ProfileController extends GetxController {
   // }
 
   void openSubscription() {
-    Get.to(
-      () => const SubscriptionScreen(),
-      binding: SubscriptionBinding(),
-    );
+    Get.to(() => const SubscriptionScreen(), binding: SubscriptionBinding());
   }
 
   void openHelpSupport() {
-    Get.to(
-      () => const HelpSupportScreen(),
-      binding: HelpSupportBinding(),
-    );
+    Get.to(() => const HelpSupportScreen(), binding: HelpSupportBinding());
   }
 
   void showLogoutDialog() {
-    Get.dialog<void>(
-      const LogoutDialogWidget(),
-      barrierDismissible: true,
-    );
+    Get.dialog<void>(const LogoutDialogWidget(), barrierDismissible: true);
   }
 }

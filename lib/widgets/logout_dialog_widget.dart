@@ -1,10 +1,17 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:gathera/constants/app_assets.dart';
 import 'package:gathera/constants/app_colors.dart';
 import 'package:gathera/constants/app_strings.dart';
 import 'package:gathera/extension/extension.dart';
+import 'package:gathera/routes/app_routes.dart';
 import 'package:gathera/widgets/app_text_widget.dart';
 import 'package:get/get.dart';
+
+Future<void> _logout() async {
+  await FirebaseAuth.instance.signOut();
+  Get.offAllNamed(AppRoutes.login);
+}
 
 class LogoutDialogWidget extends StatelessWidget {
   const LogoutDialogWidget({super.key});
@@ -61,7 +68,7 @@ class LogoutDialogWidget extends StatelessWidget {
                       child: _LogoutDialogButton(
                         title: AppStrings.yes,
                         isPrimary: false,
-                        onTap: () => Get.offAllNamed('/welcome'),
+                        onTap: _logout,
                       ),
                     ),
                     SizedBox(width: context.wp(0.035)),

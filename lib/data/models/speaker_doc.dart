@@ -60,8 +60,11 @@ class SpeakerDoc {
   factory SpeakerDoc.fromSnap(DocumentSnapshot<Map<String, dynamic>> snap) {
     final Map<String, dynamic> d = snap.data() ?? <String, dynamic>{};
     final String topic = Parse.str(d, <String>['topic']);
-    List<String> expertise =
-        Parse.stringList(d, <String>['Expertise', 'expertise', 'tags']);
+    List<String> expertise = Parse.stringList(d, <String>[
+      'Expertise',
+      'expertise',
+      'tags',
+    ]);
     if (expertise.isEmpty && topic.isNotEmpty) {
       // The topic field sometimes holds a comma-separated list.
       expertise = topic
