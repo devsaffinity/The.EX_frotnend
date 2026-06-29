@@ -1,8 +1,12 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:gathera/constants/app_colors.dart';
 import 'package:gathera/data/firestore_service.dart';
 import 'package:gathera/data/models/app_user.dart';
+import 'package:gathera/data/storage_service.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
 
 class EditProfileController extends GetxController {
   final TextEditingController nameController = TextEditingController();
@@ -11,6 +15,14 @@ class EditProfileController extends GetxController {
 
   final RxBool isSaving = false.obs;
   final RxBool isLoading = true.obs;
+
+  /// Existing avatar URL from Firestore.
+  final RxString photoUrl = ''.obs;
+
+  /// Newly picked local image awaiting upload on save.
+  final Rxn<File> pickedImage = Rxn<File>();
+
+  final ImagePicker _picker = ImagePicker();
 
   @override
   void onInit() {
@@ -24,8 +36,24 @@ class EditProfileController extends GetxController {
       nameController.text = user.name;
       emailController.text = user.email;
       phoneController.text = user.phone;
+      photoUrl.value = user.photoUrl;
     }
     isLoading.value = false;
+  }
+
+  Future<void> pickImage() async {
+    try {
+      final XFile? picked = await _picker.pickImage(
+        source: ImageSource.gallery,
+        maxWidth: 1024,
+        imageQuality: 80,
+      );
+      if (picked != null) {
+        pickedImage.value = File(picked.path);
+      }
+    } catch (_) {
+      _toast('Could not open the gallery.', error: true);
+    }
   }
 
   Future<void> save() async {
@@ -39,10 +67,16 @@ class EditProfileController extends GetxController {
     }
     isSaving.value = true;
     try {
+      String? uploadedUrl;
+      final File? local = pickedImage.value;
+      if (local != null) {
+        uploadedUrl = await StorageService.to.uploadAvatar(local);
+      }
       await FirestoreService.to.updateCurrentUser(<String, dynamic>{
         'name': name,
         'email': emailController.text.trim(),
         'phone': phoneController.text.trim(),
+        if (uploadedUrl != null) 'photoUrl': uploadedUrl,
       });
       _toast('Profile updated.');
       Get.back<void>();

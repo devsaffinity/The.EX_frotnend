@@ -4,15 +4,15 @@ import 'package:get/get.dart';
 import 'package:gathera/constants/app_colors.dart';
 import 'package:gathera/constants/app_strings.dart';
 import 'package:gathera/data/firestore_service.dart';
+import 'package:gathera/data/storage_service.dart';
 import 'package:gathera/firebase_options.dart';
 import 'package:gathera/routes/app_pages.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   Get.put<FirestoreService>(FirestoreService(), permanent: true);
+  Get.put<StorageService>(StorageService(), permanent: true);
   runApp(const GatheraApp());
 }
 

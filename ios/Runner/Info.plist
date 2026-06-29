@@ -41,6 +41,12 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Record voice notes to send in community chats.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Attach photos to your profile and community messages.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Take photos to attach to your profile and messages.</string>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>

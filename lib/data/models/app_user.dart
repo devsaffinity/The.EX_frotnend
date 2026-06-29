@@ -16,6 +16,7 @@ class AppUser {
   final String selectedEventName;
   final String accessCode;
   final String appDownloadLink;
+  final String photoUrl;
   final DateTime? invitedAt;
 
   const AppUser({
@@ -31,6 +32,7 @@ class AppUser {
     required this.selectedEventName,
     required this.accessCode,
     required this.appDownloadLink,
+    required this.photoUrl,
     required this.invitedAt,
   });
 
@@ -62,6 +64,7 @@ class AppUser {
       selectedEventName: Parse.str(d, <String>['selectedEventName']),
       accessCode: Parse.str(d, <String>['accessCode']),
       appDownloadLink: Parse.str(d, <String>['appDownloadLink']),
+      photoUrl: Parse.str(d, <String>['photoUrl', 'avatar', 'photoURL']),
       invitedAt: Parse.dateTime(d, <String>['invitedAt']),
     );
   }

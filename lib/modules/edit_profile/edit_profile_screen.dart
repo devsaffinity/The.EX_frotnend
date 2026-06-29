@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gathera/constants/app_assets.dart';
@@ -6,6 +8,7 @@ import 'package:gathera/constants/app_strings.dart';
 import 'package:gathera/extension/extension.dart';
 import 'package:gathera/modules/edit_profile/edit_profile_controller.dart';
 import 'package:gathera/widgets/app_text_widget.dart';
+import 'package:gathera/widgets/network_avatar.dart';
 import 'package:get/get.dart';
 
 class EditProfileScreen extends GetView<EditProfileController> {
@@ -56,35 +59,51 @@ class EditProfileScreen extends GetView<EditProfileController> {
               ),
               SizedBox(height: context.hp(0.04)),
               Center(
-                child: Stack(
-                  clipBehavior: Clip.none,
-                  children: <Widget>[
-                    ClipOval(
-                      child: Image.asset(
-                        AppAssets.speakerOne,
-                        width: context.wp(0.23),
-                        height: context.wp(0.23),
-                        fit: BoxFit.cover,
-                      ),
-                    ),
-                    Positioned(
-                      right: -context.wp(0.0),
-                      bottom: context.hp(0.004),
-                      child: Container(
-                        width: context.wp(0.04),
-                        height: context.wp(0.04),
-                        decoration: const BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: AppColors.white,
+                child: GestureDetector(
+                  onTap: controller.pickImage,
+                  child: Stack(
+                    clipBehavior: Clip.none,
+                    children: <Widget>[
+                      Obx(() {
+                        final File? local = controller.pickedImage.value;
+                        final double size = context.wp(0.23);
+                        if (local != null) {
+                          return ClipOval(
+                            child: Image.file(
+                              local,
+                              width: size,
+                              height: size,
+                              fit: BoxFit.cover,
+                            ),
+                          );
+                        }
+                        return NetworkAvatar(
+                          imageUrl: controller.photoUrl.value,
+                          size: size,
+                          placeholderIcon: Icons.person,
+                          backgroundColor: AppColors.whiteSoft,
+                          textColor: AppColors.textSecondary,
+                        );
+                      }),
+                      Positioned(
+                        right: -context.wp(0.0),
+                        bottom: context.hp(0.004),
+                        child: Container(
+                          width: context.wp(0.04),
+                          height: context.wp(0.04),
+                          decoration: const BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: AppColors.white,
+                          ),
+                          child: Icon(
+                            Icons.edit_square,
+                            size: context.wp(0.034),
+                            color: AppColors.textPrimary,
+                          ),
                         ),
-                        child: Icon(
-                          Icons.edit_square,
-                          size: context.wp(0.034),
-                          color: AppColors.textPrimary,
-                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
               SizedBox(height: context.hp(0.035)),

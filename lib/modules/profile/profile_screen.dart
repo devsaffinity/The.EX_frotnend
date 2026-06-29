@@ -66,9 +66,11 @@ class ProfileScreen extends GetView<ProfileController> {
                     children: <Widget>[
                       Obx(
                         () => NetworkAvatar(
-                          imageUrl: '',
+                          imageUrl: controller.photoUrl,
                           size: context.wp(0.13),
-                          initials: controller.initials,
+                          placeholderIcon: Icons.person,
+                          backgroundColor: AppColors.whiteSoft,
+                          textColor: AppColors.textSecondary,
                         ),
                       ),
                       Positioned(

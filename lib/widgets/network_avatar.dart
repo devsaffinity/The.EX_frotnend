@@ -13,6 +13,7 @@ class NetworkAvatar extends StatelessWidget {
   final double size;
   final String? fallbackAsset;
   final String initials;
+  final IconData? placeholderIcon;
   final Color backgroundColor;
   final Color textColor;
 
@@ -22,11 +23,19 @@ class NetworkAvatar extends StatelessWidget {
     required this.size,
     this.fallbackAsset,
     this.initials = '',
+    this.placeholderIcon,
     this.backgroundColor = AppColors.softBlue,
     this.textColor = AppColors.primary,
   });
 
   Widget _placeholder() {
+    if (placeholderIcon != null) {
+      return Container(
+        color: backgroundColor,
+        alignment: Alignment.center,
+        child: Icon(placeholderIcon, size: size * 0.5, color: textColor),
+      );
+    }
     if (fallbackAsset != null) {
       return Image.asset(fallbackAsset!, fit: BoxFit.cover);
     }

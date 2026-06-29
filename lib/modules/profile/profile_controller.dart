@@ -59,6 +59,8 @@ class ProfileController extends GetxController {
 
   String get initials => user.value?.initials ?? 'U';
 
+  String get photoUrl => user.value?.photoUrl ?? '';
+
   @override
   void onClose() {
     _userSub?.cancel();
