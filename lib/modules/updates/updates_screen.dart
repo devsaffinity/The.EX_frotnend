@@ -177,60 +177,88 @@ class UpdatesScreen extends GetView<UpdatesController> {
               ),
               SizedBox(height: context.hp(0.02)),
               Expanded(
-                child: ListView(
-                  children: <Widget>[
-                    AppTextWidget(
-                      AppStrings.today,
-                      fontSize: context.sp(0.031),
-                      fontWeight: FontWeight.w600,
-                    ),
-                    SizedBox(height: context.hp(0.012)),
-                    ...controller.todayUpdates.map(
-                      (UpdatesItemModel item) => Padding(
-                        padding: EdgeInsets.only(bottom: context.hp(0.016)),
-                        child: UpdatesCard(
-                          tag: item.tag,
-                          title: item.title,
-                          body: item.body,
-                          time: item.time,
-                          author: item.author,
-                          initials: item.initials,
-                          cardColor: item.cardColor,
-                          tagColor: item.tagColor,
-                          tagTextColor: item.tagTextColor,
-                          avatarColor: item.avatarColor,
-                          avatarTextColor: item.avatarTextColor,
-                          iconPath: item.iconPath,
-                          onTap: () => controller.openUpdateDetail(item),
+                child: Obx(() {
+                  if (controller.isLoading.value) {
+                    return const Center(
+                      child: CircularProgressIndicator(
+                        color: AppColors.primary,
+                      ),
+                    );
+                  }
+                  final List<UpdatesItemModel> today = controller.todayUpdates;
+                  final List<UpdatesItemModel> yesterday =
+                      controller.yesterdayUpdates;
+                  if (today.isEmpty && yesterday.isEmpty) {
+                    return Center(
+                      child: AppTextWidget(
+                        AppStrings.noUpdatesYet,
+                        fontSize: context.sp(0.032),
+                        color: AppColors.textSecondary,
+                      ),
+                    );
+                  }
+                  return ListView(
+                    children: <Widget>[
+                      if (today.isNotEmpty) ...<Widget>[
+                        AppTextWidget(
+                          AppStrings.today,
+                          fontSize: context.sp(0.031),
+                          fontWeight: FontWeight.w600,
                         ),
-                      ),
-                    ),
-                    SizedBox(height: context.hp(0.01)),
-                    AppTextWidget(
-                      AppStrings.yesterday,
-                      fontSize: context.sp(0.031),
-                      fontWeight: FontWeight.w600,
-                    ),
-                    SizedBox(height: context.hp(0.012)),
-                    ...controller.yesterdayUpdates.map(
-                      (UpdatesItemModel item) => UpdatesCard(
-                        tag: item.tag,
-                        title: item.title,
-                        body: item.body,
-                        time: item.time,
-                        author: item.author,
-                        initials: item.initials,
-                        cardColor: item.cardColor,
-                        tagColor: item.tagColor,
-                        tagTextColor: item.tagTextColor,
-                        avatarColor: item.avatarColor,
-                        avatarTextColor: item.avatarTextColor,
-                        iconPath: item.iconPath,
-                        onTap: () => controller.openUpdateDetail(item),
-                      ),
-                    ),
-                  ],
-                ),
+                        SizedBox(height: context.hp(0.012)),
+                        ...today.map(
+                          (UpdatesItemModel item) => Padding(
+                            padding: EdgeInsets.only(bottom: context.hp(0.016)),
+                            child: UpdatesCard(
+                              tag: item.tag,
+                              title: item.title,
+                              body: item.body,
+                              time: item.time,
+                              author: item.author,
+                              initials: item.initials,
+                              cardColor: item.cardColor,
+                              tagColor: item.tagColor,
+                              tagTextColor: item.tagTextColor,
+                              avatarColor: item.avatarColor,
+                              avatarTextColor: item.avatarTextColor,
+                              iconPath: item.iconPath,
+                              onTap: () => controller.openUpdateDetail(item),
+                            ),
+                          ),
+                        ),
+                        SizedBox(height: context.hp(0.01)),
+                      ],
+                      if (yesterday.isNotEmpty) ...<Widget>[
+                        AppTextWidget(
+                          AppStrings.yesterday,
+                          fontSize: context.sp(0.031),
+                          fontWeight: FontWeight.w600,
+                        ),
+                        SizedBox(height: context.hp(0.012)),
+                        ...yesterday.map(
+                          (UpdatesItemModel item) => Padding(
+                            padding: EdgeInsets.only(bottom: context.hp(0.016)),
+                            child: UpdatesCard(
+                              tag: item.tag,
+                              title: item.title,
+                              body: item.body,
+                              time: item.time,
+                              author: item.author,
+                              initials: item.initials,
+                              cardColor: item.cardColor,
+                              tagColor: item.tagColor,
+                              tagTextColor: item.tagTextColor,
+                              avatarColor: item.avatarColor,
+                              avatarTextColor: item.avatarTextColor,
+                              iconPath: item.iconPath,
+                              onTap: () => controller.openUpdateDetail(item),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ],
+                  );
+                }),
               ),
             ],
           ),
