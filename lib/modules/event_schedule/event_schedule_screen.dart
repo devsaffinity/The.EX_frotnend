@@ -56,35 +56,38 @@ class EventScheduleScreen extends GetView<EventScheduleController> {
             children: <Widget>[
               Row(
                 children: <Widget>[
-                  InkWell(
-                    onTap: () {
-                      if (Get.isRegistered<HomeController>()) {
-                        Get.find<HomeController>().resetToHomeTab();
-                      }
-                      Get.back();
-                    },
-                    borderRadius: BorderRadius.circular(40),
-                    child: Container(
-                      width: context.wp(0.1),
-                      height: context.wp(0.1),
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: AppColors.white,
-                        border: Border.all(color: AppColors.primary),
-                      ),
-                      child: Center(
-                        child: SvgPicture.asset(
-                          AppAssets.backArrow,
-                          width: context.wp(0.038),
-                          height: context.wp(0.038),
-                          colorFilter: const ColorFilter.mode(
-                            AppColors.primary,
-                            BlendMode.srcIn,
+                  if (controller.showBackButton)
+                    InkWell(
+                      onTap: () {
+                        if (Get.isRegistered<HomeController>()) {
+                          Get.find<HomeController>().resetToHomeTab();
+                        }
+                        Get.back();
+                      },
+                      borderRadius: BorderRadius.circular(40),
+                      child: Container(
+                        width: context.wp(0.1),
+                        height: context.wp(0.1),
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: AppColors.white,
+                          border: Border.all(color: AppColors.primary),
+                        ),
+                        child: Center(
+                          child: SvgPicture.asset(
+                            AppAssets.backArrow,
+                            width: context.wp(0.038),
+                            height: context.wp(0.038),
+                            colorFilter: const ColorFilter.mode(
+                              AppColors.primary,
+                              BlendMode.srcIn,
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                  ),
+                    )
+                  else
+                    SizedBox(width: context.wp(0.1)),
                   Expanded(
                     child: AppTextWidget(
                       AppStrings.eventSchedule,

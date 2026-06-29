@@ -190,7 +190,11 @@ class HomeController extends GetxController {
   }
 
   void onScheduleTap() {
-    Get.to(() => const EventScheduleScreen(), binding: EventScheduleBinding());
+    Get.to(
+      () => const EventScheduleScreen(),
+      binding: EventScheduleBinding(),
+      arguments: true,
+    );
   }
 
   void onBuyTicketTap() {

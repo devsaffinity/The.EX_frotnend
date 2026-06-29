@@ -14,6 +14,11 @@ class EventScheduleController extends GetxController {
   final RxInt currentNavIndex = 1.obs;
   final RxBool isLoading = true.obs;
 
+  /// True only when this screen was pushed as a detail (e.g. from Home's
+  /// "View Schedule"); false when reached via the bottom navigation tab, where
+  /// no back button should appear.
+  bool showBackButton = false;
+
   /// Featured event shown in the header (the user's selected event when known,
   /// otherwise the most recently created one).
   final Rxn<EventDoc> event = Rxn<EventDoc>();
@@ -57,6 +62,7 @@ class EventScheduleController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    showBackButton = Get.arguments == true;
     _eventsSub = FirestoreService.to.events().listen(_onEvents);
     _sessionsSub = FirestoreService.to.sessions().listen((List<SessionDoc> s) {
       _allSessions.assignAll(s);
