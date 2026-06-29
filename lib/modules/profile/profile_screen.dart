@@ -116,14 +116,16 @@ class ProfileScreen extends GetView<ProfileController> {
                       iconPath: item.iconPath,
                       onTap: item.title == AppStrings.notificationsSetting
                           ? controller.openNotificationSettings
-                          : item.title == AppStrings.myTickets
-                          ? controller.openMyTickets
+                          // My Tickets disabled — module not reachable.
+                          // : item.title == AppStrings.myTickets
+                          // ? controller.openMyTickets
                           : item.title == AppStrings.subscription
                           ? controller.openSubscription
                           : item.title == AppStrings.bookedSessions
                           ? controller.openSavedSessions
-                          : item.title == AppStrings.bookedHotels
-                          ? controller.openSavedHotels
+                          // Booked Hotels disabled — module not reachable.
+                          // : item.title == AppStrings.bookedHotels
+                          // ? controller.openSavedHotels
                           : item.title == AppStrings.privacyPolicy
                           ? controller.openLegalPolicies
                           : item.title == AppStrings.helpSupport

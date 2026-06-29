@@ -7,13 +7,15 @@ import 'package:gathera/modules/edit_profile/edit_profile_binding.dart';
 import 'package:gathera/modules/edit_profile/edit_profile_screen.dart';
 import 'package:gathera/modules/legal_policies/legal_policies_binding.dart';
 import 'package:gathera/modules/legal_policies/legal_policies_screen.dart';
-import 'package:gathera/modules/my_tickets/my_tickets_binding.dart';
-import 'package:gathera/modules/my_tickets/my_tickets_screen.dart';
+// My Tickets module disabled — not reachable from navigation.
+// import 'package:gathera/modules/my_tickets/my_tickets_binding.dart';
+// import 'package:gathera/modules/my_tickets/my_tickets_screen.dart';
 import 'package:gathera/modules/notification_settings/notification_settings_binding.dart';
 import 'package:gathera/modules/notification_settings/notification_settings_screen.dart';
 import 'package:gathera/modules/profile/profile_model.dart';
-import 'package:gathera/modules/saved_hotels/saved_hotels_binding.dart';
-import 'package:gathera/modules/saved_hotels/saved_hotels_screen.dart';
+// Booked Hotels (saved_hotels) module disabled — not reachable from navigation.
+// import 'package:gathera/modules/saved_hotels/saved_hotels_binding.dart';
+// import 'package:gathera/modules/saved_hotels/saved_hotels_screen.dart';
 import 'package:gathera/modules/saved_sessions/saved_sessions_binding.dart';
 import 'package:gathera/modules/saved_sessions/saved_sessions_screen.dart';
 import 'package:gathera/modules/subscription/subscription_binding.dart';
@@ -25,10 +27,11 @@ class ProfileController extends GetxController {
   final RxInt currentNavIndex = 4.obs;
 
   final List<ProfileOptionModel> options = const <ProfileOptionModel>[
-    ProfileOptionModel(
-      title: AppStrings.myTickets,
-      iconPath: AppAssets.profileTicketIcon,
-    ),
+    // My Tickets option hidden — module not reachable.
+    // ProfileOptionModel(
+    //   title: AppStrings.myTickets,
+    //   iconPath: AppAssets.profileTicketIcon,
+    // ),
     ProfileOptionModel(
       title: AppStrings.subscription,
       iconPath: AppAssets.profileSubscription,
@@ -37,10 +40,11 @@ class ProfileController extends GetxController {
       title: AppStrings.bookedSessions,
       iconPath: AppAssets.profileBookedSession,
     ),
-    ProfileOptionModel(
-      title: AppStrings.bookedHotels,
-      iconPath: AppAssets.profileBookedHotels,
-    ),
+    // Booked Hotels option hidden — module not reachable.
+    // ProfileOptionModel(
+    //   title: AppStrings.bookedHotels,
+    //   iconPath: AppAssets.profileBookedHotels,
+    // ),
     ProfileOptionModel(
       title: AppStrings.notificationsSetting,
       iconPath: AppAssets.profileNoti,
@@ -96,19 +100,21 @@ class ProfileController extends GetxController {
     );
   }
 
-  void openSavedHotels() {
-    Get.to(
-      () => const SavedHotelsScreen(),
-      binding: SavedHotelsBinding(),
-    );
-  }
+  // Booked Hotels navigation disabled — module not reachable.
+  // void openSavedHotels() {
+  //   Get.to(
+  //     () => const SavedHotelsScreen(),
+  //     binding: SavedHotelsBinding(),
+  //   );
+  // }
 
-  void openMyTickets() {
-    Get.to(
-      () => const MyTicketsScreen(),
-      binding: MyTicketsBinding(),
-    );
-  }
+  // My Tickets navigation disabled — module not reachable.
+  // void openMyTickets() {
+  //   Get.to(
+  //     () => const MyTicketsScreen(),
+  //     binding: MyTicketsBinding(),
+  //   );
+  // }
 
   void openSubscription() {
     Get.to(
