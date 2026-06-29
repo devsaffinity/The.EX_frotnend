@@ -1,0 +1,61 @@
+import 'package:flutter/material.dart';
+import 'package:gathera/constants/app_colors.dart';
+
+class CommunityMessageReactionModel {
+  final String emoji;
+  final String count;
+  final Color backgroundColor;
+
+  const CommunityMessageReactionModel({
+    required this.emoji,
+    required this.count,
+    required this.backgroundColor,
+  });
+}
+
+class CommunityMessageModel {
+  final String sender;
+  final String initials;
+  final String body;
+  final String time;
+  final bool isCurrentUser;
+  final String? badge;
+  final Color? _avatarBackgroundColor;
+  final Color? _avatarTextColor;
+  final List<CommunityMessageReactionModel>? _reactions;
+
+  Color get avatarBackgroundColor {
+    if (_avatarBackgroundColor != null) {
+      return _avatarBackgroundColor!;
+    }
+    return isCurrentUser
+        ? AppColors.dustyRose
+        : const Color(0xFFEAF3FF);
+  }
+
+  Color get avatarTextColor {
+    if (_avatarTextColor != null) {
+      return _avatarTextColor!;
+    }
+    return isCurrentUser
+        ? AppColors.white
+        : const Color(0xFF5F91D7);
+  }
+
+  List<CommunityMessageReactionModel> get reactions =>
+      _reactions ?? const <CommunityMessageReactionModel>[];
+
+  const CommunityMessageModel({
+    required this.sender,
+    required this.initials,
+    required this.body,
+    required this.time,
+    required this.isCurrentUser,
+    Color? avatarBackgroundColor,
+    Color? avatarTextColor,
+    List<CommunityMessageReactionModel>? reactions,
+    this.badge,
+  })  : _avatarBackgroundColor = avatarBackgroundColor,
+        _avatarTextColor = avatarTextColor,
+        _reactions = reactions;
+}

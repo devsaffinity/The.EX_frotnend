@@ -1,0 +1,124 @@
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/material.dart';
+import 'package:gathera/constants/app_colors.dart';
+import 'package:gathera/routes/app_routes.dart';
+import 'package:get/get.dart';
+
+class LoginController extends GetxController {
+  final FirebaseAuth _auth = FirebaseAuth.instance;
+
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
+
+  final RxBool rememberMe = true.obs;
+  final RxBool obscurePassword = true.obs;
+  final RxBool isLoading = false.obs;
+
+  void toggleRememberMe() {
+    rememberMe.toggle();
+  }
+
+  void togglePasswordVisibility() {
+    obscurePassword.toggle();
+  }
+
+  void onCreateAccountTap() {
+    Get.toNamed(AppRoutes.welcome);
+  }
+
+  Future<void> onLoginTap() async {
+    if (isLoading.value) {
+      return;
+    }
+
+    final String email = emailController.text.trim();
+    final String password = passwordController.text;
+
+    if (email.isEmpty || password.isEmpty) {
+      _showError('Please enter your email and password.');
+      return;
+    }
+    if (!GetUtils.isEmail(email)) {
+      _showError('Please enter a valid email address.');
+      return;
+    }
+
+    isLoading.value = true;
+    try {
+      await _auth.signInWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
+      Get.offAllNamed(AppRoutes.home);
+    } on FirebaseAuthException catch (e) {
+      _showError(_messageForCode(e.code));
+    } catch (_) {
+      _showError('Something went wrong. Please try again.');
+    } finally {
+      if (!isClosed) {
+        isLoading.value = false;
+      }
+    }
+  }
+
+  Future<void> onForgotPasswordTap() async {
+    final String email = emailController.text.trim();
+    if (email.isEmpty || !GetUtils.isEmail(email)) {
+      _showError('Enter your email above to reset your password.');
+      return;
+    }
+
+    try {
+      await _auth.sendPasswordResetEmail(email: email);
+      Get.snackbar(
+        'Email sent',
+        'Check your inbox for a password reset link.',
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: AppColors.actionNavy,
+        colorText: AppColors.white,
+        margin: const EdgeInsets.all(16),
+      );
+    } on FirebaseAuthException catch (e) {
+      _showError(_messageForCode(e.code));
+    } catch (_) {
+      _showError('Something went wrong. Please try again.');
+    }
+  }
+
+  String _messageForCode(String code) {
+    switch (code) {
+      case 'invalid-email':
+        return 'That email address is not valid.';
+      case 'user-disabled':
+        return 'This account has been disabled.';
+      case 'user-not-found':
+      case 'wrong-password':
+      case 'invalid-credential':
+        return 'Incorrect email or password.';
+      case 'too-many-requests':
+        return 'Too many attempts. Please try again later.';
+      case 'network-request-failed':
+        return 'No internet connection. Please try again.';
+      default:
+        return 'Unable to sign in. Please try again.';
+    }
+  }
+
+  void _showError(String message) {
+    Get.snackbar(
+      'Login failed',
+      message,
+      snackPosition: SnackPosition.BOTTOM,
+      backgroundColor: AppColors.softCoral,
+      colorText: AppColors.white,
+      margin: const EdgeInsets.all(16),
+    );
+  }
+
+  @override
+  void onClose() {
+    emailController.dispose();
+    passwordController.dispose();
+    super.onClose();
+  }
+}

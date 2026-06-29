@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "488067368085",
+    "project_id": "theex-community",
+    "storage_bucket": "theex-community.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:488067368085:android:46bea9b6a4b97bb864079c",
+        "android_client_info": {
+          "package_name": "com.example.gathera"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDn43PE4QAHZPj_4XTEEatgUcYvDK8fWGY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

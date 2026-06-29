@@ -1,0 +1,133 @@
+import 'package:get/get.dart';
+import 'package:gathera/constants/app_assets.dart';
+import 'package:gathera/constants/app_strings.dart';
+import 'package:gathera/modules/help_support/help_support_binding.dart';
+import 'package:gathera/modules/help_support/help_support_screen.dart';
+import 'package:gathera/modules/edit_profile/edit_profile_binding.dart';
+import 'package:gathera/modules/edit_profile/edit_profile_screen.dart';
+import 'package:gathera/modules/legal_policies/legal_policies_binding.dart';
+import 'package:gathera/modules/legal_policies/legal_policies_screen.dart';
+import 'package:gathera/modules/my_tickets/my_tickets_binding.dart';
+import 'package:gathera/modules/my_tickets/my_tickets_screen.dart';
+import 'package:gathera/modules/notification_settings/notification_settings_binding.dart';
+import 'package:gathera/modules/notification_settings/notification_settings_screen.dart';
+import 'package:gathera/modules/profile/profile_model.dart';
+import 'package:gathera/modules/saved_hotels/saved_hotels_binding.dart';
+import 'package:gathera/modules/saved_hotels/saved_hotels_screen.dart';
+import 'package:gathera/modules/saved_sessions/saved_sessions_binding.dart';
+import 'package:gathera/modules/saved_sessions/saved_sessions_screen.dart';
+import 'package:gathera/modules/subscription/subscription_binding.dart';
+import 'package:gathera/modules/subscription/subscription_screen.dart';
+import 'package:gathera/widgets/logout_dialog_widget.dart';
+import 'package:gathera/routes/app_routes.dart';
+
+class ProfileController extends GetxController {
+  final RxInt currentNavIndex = 4.obs;
+
+  final List<ProfileOptionModel> options = const <ProfileOptionModel>[
+    ProfileOptionModel(
+      title: AppStrings.myTickets,
+      iconPath: AppAssets.profileTicketIcon,
+    ),
+    ProfileOptionModel(
+      title: AppStrings.subscription,
+      iconPath: AppAssets.profileSubscription,
+    ),
+    ProfileOptionModel(
+      title: AppStrings.bookedSessions,
+      iconPath: AppAssets.profileBookedSession,
+    ),
+    ProfileOptionModel(
+      title: AppStrings.bookedHotels,
+      iconPath: AppAssets.profileBookedHotels,
+    ),
+    ProfileOptionModel(
+      title: AppStrings.notificationsSetting,
+      iconPath: AppAssets.profileNoti,
+    ),
+    ProfileOptionModel(
+      title: AppStrings.privacyPolicy,
+      iconPath: AppAssets.profilePolicy,
+    ),
+    ProfileOptionModel(
+      title: AppStrings.helpSupport,
+      iconPath: AppAssets.profileHelpAndSupport,
+    ),
+  ];
+
+  void onNavTap(int index) {
+    currentNavIndex.value = index;
+    if (index == 0) {
+      Get.offAllNamed(AppRoutes.home);
+    } else if (index == 1) {
+      Get.offNamed(AppRoutes.eventSchedule);
+    } else if (index == 2) {
+      Get.offNamed(AppRoutes.community);
+    } else if (index == 3) {
+      Get.offNamed(AppRoutes.updatesPage);
+    }
+  }
+
+  void openEditProfile() {
+    Get.to(
+      () => const EditProfileScreen(),
+      binding: EditProfileBinding(),
+    );
+  }
+
+  void openLegalPolicies() {
+    Get.to(
+      () => const LegalPoliciesScreen(),
+      binding: LegalPoliciesBinding(),
+    );
+  }
+
+  void openNotificationSettings() {
+    Get.to(
+      () => const NotificationSettingsScreen(),
+      binding: NotificationSettingsBinding(),
+    );
+  }
+
+  void openSavedSessions() {
+    Get.to(
+      () => const SavedSessionsScreen(),
+      binding: SavedSessionsBinding(),
+    );
+  }
+
+  void openSavedHotels() {
+    Get.to(
+      () => const SavedHotelsScreen(),
+      binding: SavedHotelsBinding(),
+    );
+  }
+
+  void openMyTickets() {
+    Get.to(
+      () => const MyTicketsScreen(),
+      binding: MyTicketsBinding(),
+    );
+  }
+
+  void openSubscription() {
+    Get.to(
+      () => const SubscriptionScreen(),
+      binding: SubscriptionBinding(),
+    );
+  }
+
+  void openHelpSupport() {
+    Get.to(
+      () => const HelpSupportScreen(),
+      binding: HelpSupportBinding(),
+    );
+  }
+
+  void showLogoutDialog() {
+    Get.dialog<void>(
+      const LogoutDialogWidget(),
+      barrierDismissible: true,
+    );
+  }
+}

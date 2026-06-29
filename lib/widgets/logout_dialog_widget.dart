@@ -1,0 +1,136 @@
+import 'package:flutter/material.dart';
+import 'package:gathera/constants/app_assets.dart';
+import 'package:gathera/constants/app_colors.dart';
+import 'package:gathera/constants/app_strings.dart';
+import 'package:gathera/extension/extension.dart';
+import 'package:gathera/widgets/app_text_widget.dart';
+import 'package:get/get.dart';
+
+class LogoutDialogWidget extends StatelessWidget {
+  const LogoutDialogWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Dialog(
+      backgroundColor: Colors.transparent,
+      elevation: 0,
+      insetPadding: EdgeInsets.symmetric(horizontal: context.wp(0.16)),
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: <Widget>[
+          Container(
+            width: double.infinity,
+            padding: EdgeInsets.fromLTRB(
+              context.wp(0.04),
+              context.hp(0.035),
+              context.wp(0.04),
+              context.hp(0.025),
+            ),
+            decoration: BoxDecoration(
+              color: AppColors.white,
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Image.asset(
+                  AppAssets.logout,
+                  width: context.wp(0.16),
+                  height: context.wp(0.16),
+                  fit: BoxFit.contain,
+                ),
+                SizedBox(height: context.hp(0.018)),
+                AppTextWidget(
+                  AppStrings.logout,
+                  fontSize: context.sp(0.052),
+                  fontWeight: FontWeight.w600,
+                  textAlign: TextAlign.center,
+                ),
+                SizedBox(height: context.hp(0.006)),
+                AppTextWidget(
+                  AppStrings.logoutQuestion,
+                  fontSize: context.sp(0.03),
+                  fontWeight: FontWeight.w400,
+                  color: AppColors.textPrimary,
+                  textAlign: TextAlign.center,
+                ),
+                SizedBox(height: context.hp(0.022)),
+                Row(
+                  children: <Widget>[
+                    Expanded(
+                      child: _LogoutDialogButton(
+                        title: AppStrings.yes,
+                        isPrimary: false,
+                        onTap: () => Get.offAllNamed('/welcome'),
+                      ),
+                    ),
+                    SizedBox(width: context.wp(0.035)),
+                    Expanded(
+                      child: _LogoutDialogButton(
+                        title: AppStrings.no,
+                        isPrimary: true,
+                        onTap: () => Get.back<void>(),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          Positioned(
+            top: context.hp(0.012),
+            right: context.wp(0.025),
+            child: InkWell(
+              onTap: () => Get.back<void>(),
+              borderRadius: BorderRadius.circular(20),
+              child: Icon(
+                Icons.close_rounded,
+                size: context.wp(0.05),
+                color: AppColors.textPrimary,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _LogoutDialogButton extends StatelessWidget {
+  final String title;
+  final bool isPrimary;
+  final VoidCallback onTap;
+
+  const _LogoutDialogButton({
+    required this.title,
+    required this.isPrimary,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: context.hp(0.044),
+      child: ElevatedButton(
+        onPressed: onTap,
+        style: ElevatedButton.styleFrom(
+          elevation: 0,
+          padding: EdgeInsets.zero,
+          backgroundColor: isPrimary ? AppColors.bg_color : AppColors.white,
+          foregroundColor: isPrimary ? AppColors.white : AppColors.bg_color,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(24),
+            side: BorderSide(color: AppColors.bg_color),
+          ),
+        ),
+        child: AppTextWidget(
+          title,
+          fontSize: context.sp(0.033),
+          fontWeight: FontWeight.w400,
+          color: isPrimary ? AppColors.white : AppColors.bg_color,
+          textAlign: TextAlign.center,
+        ),
+      ),
+    );
+  }
+}
