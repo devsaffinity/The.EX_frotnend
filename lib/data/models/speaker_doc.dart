@@ -44,6 +44,19 @@ class SpeakerDoc {
   /// Whether [avatar] can be loaded as a network image.
   bool get hasUsableAvatar => Parse.isUsableImageUrl(avatar);
 
+  /// Initials for an avatar placeholder, derived from [name].
+  String get initials {
+    if (name.trim().isEmpty) {
+      return '?';
+    }
+    return name
+        .trim()
+        .split(RegExp(r'\s+'))
+        .take(2)
+        .map((String w) => w[0].toUpperCase())
+        .join();
+  }
+
   factory SpeakerDoc.fromSnap(DocumentSnapshot<Map<String, dynamic>> snap) {
     final Map<String, dynamic> d = snap.data() ?? <String, dynamic>{};
     final String topic = Parse.str(d, <String>['topic']);

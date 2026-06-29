@@ -3,9 +3,12 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gathera/constants/app_assets.dart';
 import 'package:gathera/constants/app_colors.dart';
 import 'package:gathera/constants/app_strings.dart';
+import 'package:gathera/data/models/session_doc.dart';
+import 'package:gathera/data/models/speaker_doc.dart';
 import 'package:gathera/extension/extension.dart';
 import 'package:gathera/modules/speaker_profile/speaker_profile_controller.dart';
 import 'package:gathera/widgets/app_text_widget.dart';
+import 'package:gathera/widgets/network_avatar.dart';
 import 'package:get/get.dart';
 
 class SpeakerProfileScreen extends GetView<SpeakerProfileController> {
@@ -13,7 +16,6 @@ class SpeakerProfileScreen extends GetView<SpeakerProfileController> {
 
   @override
   Widget build(BuildContext context) {
-    final profile = controller.profile;
     final List<Color> topicColors = <Color>[
       const Color(0xFFF7EAC0),
       const Color(0xFFF7DDE3),
@@ -43,167 +45,210 @@ class SpeakerProfileScreen extends GetView<SpeakerProfileController> {
               ),
               SizedBox(height: context.hp(0.02)),
               Expanded(
-                child: ListView(
-                  padding: EdgeInsets.only(bottom: context.hp(0.02)),
-                  children: <Widget>[
-                    Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: context.wp(0.042),
-                        vertical: context.hp(0.022),
+                child: Obx(() {
+                  final SpeakerDoc? s = controller.speaker.value;
+                  final List<String> topics = s?.expertise ?? <String>[];
+                  return ListView(
+                    padding: EdgeInsets.only(bottom: context.hp(0.02)),
+                    children: <Widget>[
+                      Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: context.wp(0.042),
+                          vertical: context.hp(0.022),
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.white,
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(color: AppColors.border),
+                        ),
+                        child: Column(
+                          children: <Widget>[
+                            NetworkAvatar(
+                              imageUrl: controller.displayImageUrl,
+                              size: context.wp(0.17),
+                              fallbackAsset: AppAssets.speakerOne,
+                              initials: s?.initials ?? '',
+                            ),
+                            SizedBox(height: context.hp(0.016)),
+                            AppTextWidget(
+                              controller.displayName,
+                              fontSize: context.sp(0.046),
+                              fontWeight: FontWeight.w500,
+                              textAlign: TextAlign.center,
+                            ),
+                            SizedBox(height: context.hp(0.0035)),
+                            AppTextWidget(
+                              controller.displayRole,
+                              fontSize: context.sp(0.029),
+                              color: AppColors.textSecondary,
+                              textAlign: TextAlign.center,
+                            ),
+                            SizedBox(height: context.hp(0.016)),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: <Widget>[
+                                const _SocialChip(
+                                  label: AppStrings.linkedin,
+                                  iconPath: AppAssets.mdiLinkedin,
+                                  backgroundColor: AppColors.actionNavy,
+                                ),
+                                SizedBox(width: context.wp(0.024)),
+                                const _SocialChip(
+                                  label: AppStrings.xTwitter,
+                                  iconPath: AppAssets.primeTwitter,
+                                  backgroundColor: AppColors.dustyRose,
+                                ),
+                              ],
+                            ),
+                            SizedBox(height: context.hp(0.02)),
+                            Row(
+                              children: <Widget>[
+                                Expanded(
+                                  child: _StatCard(
+                                    value: (s?.experience ?? 0) > 0
+                                        ? '${s!.experience}+'
+                                        : '—',
+                                    label: AppStrings.yearsExperience,
+                                  ),
+                                ),
+                                SizedBox(width: context.wp(0.02)),
+                                Expanded(
+                                  child: _StatCard(
+                                    value: (s?.countries ?? 0) > 0
+                                        ? '${s!.countries}+'
+                                        : '—',
+                                    label: AppStrings.countries,
+                                  ),
+                                ),
+                                SizedBox(width: context.wp(0.02)),
+                                Expanded(
+                                  child: _StatCard(
+                                    value: (s?.category.isNotEmpty ?? false)
+                                        ? s!.category
+                                        : AppStrings.keynote,
+                                    label: AppStrings.category,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
                       ),
-                      decoration: BoxDecoration(
-                        color: AppColors.white,
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: AppColors.border),
-                      ),
-                      child: Column(
-                        children: <Widget>[
-                          CircleAvatar(
-                            radius: context.wp(0.085),
-                            backgroundImage: AssetImage(profile.imagePath),
-                          ),
-                          SizedBox(height: context.hp(0.016)),
-                          AppTextWidget(
-                            profile.name,
-                            fontSize: context.sp(0.046),
-                            fontWeight: FontWeight.w500,
-                            textAlign: TextAlign.center,
-                          ),
-                          SizedBox(height: context.hp(0.0035)),
-                          AppTextWidget(
-                            profile.role,
-                            fontSize: context.sp(0.029),
-                            color: AppColors.textSecondary,
-                            textAlign: TextAlign.center,
-                          ),
-                          SizedBox(height: context.hp(0.016)),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: <Widget>[
-                              const _SocialChip(
-                                label: AppStrings.linkedin,
-                                iconPath: AppAssets.mdiLinkedin,
-                                backgroundColor: AppColors.actionNavy,
+                      SizedBox(height: context.hp(0.02)),
+                      Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: context.wp(0.04),
+                          vertical: context.hp(0.016),
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.white,
+                          borderRadius: BorderRadius.circular(14),
+                          border: Border.all(color: AppColors.border),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
+                            if ((s?.bio ?? '').isNotEmpty) ...<Widget>[
+                              AppTextWidget(
+                                AppStrings.bio,
+                                fontSize: context.sp(0.031),
+                                fontWeight: FontWeight.w500,
                               ),
-                              SizedBox(width: context.wp(0.024)),
-                              const _SocialChip(
-                                label: AppStrings.xTwitter,
-                                iconPath: AppAssets.primeTwitter,
-                                backgroundColor: AppColors.dustyRose,
+                              SizedBox(height: context.hp(0.012)),
+                              AppTextWidget(
+                                s!.bio,
+                                fontSize: context.sp(0.0255),
+                                color: AppColors.textPrimary,
+                                height: 1.42,
                               ),
+                              SizedBox(height: context.hp(0.022)),
                             ],
-                          ),
-                          SizedBox(height: context.hp(0.02)),
-                          Row(
-                            children: <Widget>[
-                              const Expanded(
-                                child: _StatCard(
-                                  value: '15+',
-                                  label: AppStrings.yearsExperience,
-                                ),
+                            if (topics.isNotEmpty) ...<Widget>[
+                              AppTextWidget(
+                                AppStrings.topics,
+                                fontSize: context.sp(0.031),
+                                fontWeight: FontWeight.w500,
                               ),
-                              SizedBox(width: context.wp(0.02)),
-                              const Expanded(
-                                child: _StatCard(
-                                  value: '40+',
-                                  label: AppStrings.countries,
-                                ),
+                              SizedBox(height: context.hp(0.012)),
+                              Wrap(
+                                spacing: context.wp(0.02),
+                                runSpacing: context.hp(0.008),
+                                children: topics.asMap().entries.map(
+                                  (MapEntry<int, String> entry) {
+                                    return Container(
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: context.wp(0.03),
+                                        vertical: context.hp(0.007),
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: topicColors[
+                                            entry.key % topicColors.length],
+                                        borderRadius:
+                                            BorderRadius.circular(18),
+                                      ),
+                                      child: AppTextWidget(
+                                        entry.value,
+                                        fontSize: context.sp(0.024),
+                                        color: AppColors.textPrimary,
+                                      ),
+                                    );
+                                  },
+                                ).toList(),
                               ),
-                              SizedBox(width: context.wp(0.02)),
-                              const Expanded(
-                                child: _StatCard(
-                                  value: AppStrings.keynote,
-                                  label: AppStrings.category,
-                                ),
-                              ),
+                              SizedBox(height: context.hp(0.022)),
                             ],
-                          ),
-                        ],
+                            AppTextWidget(
+                              AppStrings.sessionsLabel,
+                              fontSize: context.sp(0.028),
+                              fontWeight: FontWeight.w500,
+                            ),
+                            SizedBox(height: context.hp(0.012)),
+                            if (controller.sessions.isEmpty)
+                              Padding(
+                                padding: EdgeInsets.symmetric(
+                                  vertical: context.hp(0.01),
+                                ),
+                                child: AppTextWidget(
+                                  AppStrings.noSessionsYet,
+                                  fontSize: context.sp(0.026),
+                                  color: AppColors.textSecondary,
+                                ),
+                              )
+                            else
+                              Column(
+                                children: controller.sessions
+                                    .asMap()
+                                    .entries
+                                    .map(
+                                      (MapEntry<int, SessionDoc> entry) {
+                                        final SessionDoc session = entry.value;
+                                        return _SpeakerSessionTile(
+                                          title: session.name,
+                                          subtitle: <String>[
+                                            session.date,
+                                            session.time,
+                                            session.location,
+                                          ]
+                                              .where((String e) => e.isNotEmpty)
+                                              .join(' · '),
+                                          iconPath: entry.key % 3 == 2
+                                              ? AppAssets.group35
+                                              : entry.key % 3 == 1
+                                                  ? AppAssets.mingcuteMicAiFill
+                                                  : AppAssets.mingcuteAiFill,
+                                          onTap: () => controller
+                                              .onSessionTap(session),
+                                        );
+                                      },
+                                    )
+                                    .toList(),
+                              ),
+                          ],
+                        ),
                       ),
-                    ),
-                    SizedBox(height: context.hp(0.02)),
-                    Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: context.wp(0.04),
-                        vertical: context.hp(0.016),
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColors.white,
-                        borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: AppColors.border),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          AppTextWidget(
-                            AppStrings.bio,
-                            fontSize: context.sp(0.031),
-                            fontWeight: FontWeight.w500,
-                          ),
-                          SizedBox(height: context.hp(0.012)),
-                          AppTextWidget(
-                            profile.bio,
-                            fontSize: context.sp(0.0255),
-                            color: AppColors.textPrimary,
-                            height: 1.42,
-                          ),
-                          SizedBox(height: context.hp(0.022)),
-                          AppTextWidget(
-                            AppStrings.topics,
-                            fontSize: context.sp(0.031),
-                            fontWeight: FontWeight.w500,
-                          ),
-                          SizedBox(height: context.hp(0.012)),
-                          Wrap(
-                            spacing: context.wp(0.02),
-                            runSpacing: context.hp(0.008),
-                            children: profile.topics.asMap().entries.map(
-                              (MapEntry<int, String> entry) {
-                                return Container(
-                                  padding: EdgeInsets.symmetric(
-                                    horizontal: context.wp(0.03),
-                                    vertical: context.hp(0.007),
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: topicColors[entry.key % topicColors.length],
-                                    borderRadius: BorderRadius.circular(18),
-                                  ),
-                                  child: AppTextWidget(
-                                    entry.value,
-                                    fontSize: context.sp(0.024),
-                                    color: AppColors.textPrimary,
-                                  ),
-                                );
-                              },
-                            ).toList(),
-                          ),
-                          SizedBox(height: context.hp(0.022)),
-                          AppTextWidget(
-                            AppStrings.sessionsLabel,
-                            fontSize: context.sp(0.028),
-                            fontWeight: FontWeight.w500,
-                          ),
-                          SizedBox(height: context.hp(0.012)),
-                          Column(
-                            children: profile.sessions.asMap().entries.map(
-                              (MapEntry<int, String> entry) {
-                        return _SpeakerSessionTile(
-                          title: entry.value,
-                          iconPath: entry.key == 2
-                              ? AppAssets.group35
-                              : entry.key == 1
-                                  ? AppAssets.mingcuteMicAiFill
-                                  : AppAssets.mingcuteAiFill,
-                          onTap: () => controller.onSessionTap(entry.value),
-                        );
-                      },
-                    ).toList(),
-                  ),
-                ],
-                      ),
-                    ),
-                  ],
-                ),
+                    ],
+                  );
+                }),
               ),
             ],
           ),
@@ -360,11 +405,13 @@ class _StatCard extends StatelessWidget {
 
 class _SpeakerSessionTile extends StatelessWidget {
   final String title;
+  final String subtitle;
   final String iconPath;
   final VoidCallback onTap;
 
   const _SpeakerSessionTile({
     required this.title,
+    required this.subtitle,
     required this.iconPath,
     required this.onTap,
   });
@@ -417,14 +464,16 @@ class _SpeakerSessionTile extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
-                  SizedBox(height: context.hp(0.0035)),
-                  AppTextWidget(
-                    'Day 1 · 10:00 AM - 11:00 AM · Hall A',
-                    fontSize: context.sp(0.024),
-                    color: AppColors.textSecondary,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
+                  if (subtitle.isNotEmpty) ...<Widget>[
+                    SizedBox(height: context.hp(0.0035)),
+                    AppTextWidget(
+                      subtitle,
+                      fontSize: context.sp(0.024),
+                      color: AppColors.textSecondary,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
                 ],
               ),
             ),

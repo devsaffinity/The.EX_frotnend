@@ -4,6 +4,13 @@ class AppStrings {
   static const String appName = 'THE.EX';
   static const String fontFamily = 'Outfit';
   static const String vantage = 'THE.EX';
+
+  // Empty / loading states for Firestore-backed lists.
+  static const String noSpeakersYet = 'No speakers announced yet';
+  static const String noSessionsYet = 'No sessions scheduled yet';
+  static const String noEventsYet = 'No events scheduled yet';
+  static const String noUpdatesYet = 'No updates yet';
+  static const String noMessagesYet = 'No messages yet. Say hello!';
   static const String creatorsCommandCenter = 'The Creator’s Command\nCenter';
   static const String signIn = 'Sign In';
   static const String login = 'Log In';
