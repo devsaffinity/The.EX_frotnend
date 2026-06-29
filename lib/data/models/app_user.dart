@@ -1,0 +1,68 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:gathera/data/firestore_parsers.dart';
+
+/// A document from the `users` collection. The document id is the Firebase
+/// Auth UID of the signed-in user.
+class AppUser {
+  final String uid;
+  final String applicantId;
+  final String name;
+  final String email;
+  final String phone;
+  final String gender;
+  final String role;
+  final String status;
+  final String selectedEventId;
+  final String selectedEventName;
+  final String accessCode;
+  final String appDownloadLink;
+  final DateTime? invitedAt;
+
+  const AppUser({
+    required this.uid,
+    required this.applicantId,
+    required this.name,
+    required this.email,
+    required this.phone,
+    required this.gender,
+    required this.role,
+    required this.status,
+    required this.selectedEventId,
+    required this.selectedEventName,
+    required this.accessCode,
+    required this.appDownloadLink,
+    required this.invitedAt,
+  });
+
+  /// Initials for an avatar placeholder, derived from [name].
+  String get initials {
+    if (name.trim().isEmpty) {
+      return 'U';
+    }
+    return name
+        .trim()
+        .split(RegExp(r'\s+'))
+        .take(2)
+        .map((String w) => w[0].toUpperCase())
+        .join();
+  }
+
+  factory AppUser.fromSnap(DocumentSnapshot<Map<String, dynamic>> snap) {
+    final Map<String, dynamic> d = snap.data() ?? <String, dynamic>{};
+    return AppUser(
+      uid: Parse.str(d, <String>['uid'], fallback: snap.id),
+      applicantId: Parse.str(d, <String>['applicantId']),
+      name: Parse.str(d, <String>['name', 'Name', 'fullName']),
+      email: Parse.str(d, <String>['email', 'Email']),
+      phone: Parse.str(d, <String>['phone', 'Phone']),
+      gender: Parse.str(d, <String>['gender', 'Gender']),
+      role: Parse.str(d, <String>['role'], fallback: 'user'),
+      status: Parse.str(d, <String>['status']),
+      selectedEventId: Parse.str(d, <String>['selectedEventId']),
+      selectedEventName: Parse.str(d, <String>['selectedEventName']),
+      accessCode: Parse.str(d, <String>['accessCode']),
+      appDownloadLink: Parse.str(d, <String>['appDownloadLink']),
+      invitedAt: Parse.dateTime(d, <String>['invitedAt']),
+    );
+  }
+}
