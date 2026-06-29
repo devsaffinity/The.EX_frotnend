@@ -33,7 +33,7 @@ class SessionDetailScreen extends GetView<SessionDetailController> {
                     fontWeight: FontWeight.w500,
                   ),
                   const Spacer(),
-                  const _ShareButton(),
+                  _ShareButton(onTap: controller.share),
                 ],
               ),
               SizedBox(height: context.hp(0.026)),
@@ -233,27 +233,43 @@ class SessionDetailScreen extends GetView<SessionDetailController> {
               Row(
                 children: <Widget>[
                   Expanded(
-                    child: OutlinedButton(
-                      onPressed: () {},
-                      style: OutlinedButton.styleFrom(
-                        side: const BorderSide(color: AppColors.actionNavy),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(30),
+                    child: Obx(
+                      () => OutlinedButton.icon(
+                        onPressed: controller.toggleFavorite,
+                        style: OutlinedButton.styleFrom(
+                          side: const BorderSide(color: AppColors.actionNavy),
+                          backgroundColor: controller.isFavorite.value
+                              ? AppColors.softCream
+                              : AppColors.white,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(30),
+                          ),
+                          padding: const EdgeInsets.symmetric(vertical: 18),
                         ),
-                        padding: const EdgeInsets.symmetric(vertical: 18),
-                      ),
-                      child: AppTextWidget(
-                        AppStrings.addToFavorite,
-                        fontSize: context.sp(0.032),
-                        fontWeight: FontWeight.w500,
-                        color: AppColors.actionNavy,
+                        icon: Icon(
+                          controller.isFavorite.value
+                              ? Icons.favorite
+                              : Icons.favorite_border,
+                          size: context.wp(0.045),
+                          color: controller.isFavorite.value
+                              ? AppColors.softCoral
+                              : AppColors.actionNavy,
+                        ),
+                        label: AppTextWidget(
+                          controller.isFavorite.value
+                              ? AppStrings.favorited
+                              : AppStrings.addToFavorite,
+                          fontSize: context.sp(0.03),
+                          fontWeight: FontWeight.w500,
+                          color: AppColors.actionNavy,
+                        ),
                       ),
                     ),
                   ),
                   SizedBox(width: context.wp(0.03)),
                   Expanded(
                     child: ElevatedButton(
-                      onPressed: () {},
+                      onPressed: () => _openReminderDialog(context),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.actionNavy,
                         shape: RoundedRectangleBorder(
@@ -273,6 +289,177 @@ class SessionDetailScreen extends GetView<SessionDetailController> {
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _openReminderDialog(BuildContext context) async {
+    final DateTime? when = await showDialog<DateTime>(
+      context: context,
+      builder: (_) => const _ReminderDialog(),
+    );
+    if (when != null) {
+      await controller.saveReminder(when);
+    }
+  }
+}
+
+/// Dialog that lets the user pick a date + time for a session reminder.
+class _ReminderDialog extends StatefulWidget {
+  const _ReminderDialog();
+
+  @override
+  State<_ReminderDialog> createState() => _ReminderDialogState();
+}
+
+class _ReminderDialogState extends State<_ReminderDialog> {
+  DateTime? _date;
+  TimeOfDay? _time;
+
+  Future<void> _pickDate() async {
+    final DateTime now = DateTime.now();
+    final DateTime? picked = await showDatePicker(
+      context: context,
+      initialDate: _date ?? now,
+      firstDate: now,
+      lastDate: now.add(const Duration(days: 730)),
+    );
+    if (picked != null) {
+      setState(() => _date = picked);
+    }
+  }
+
+  Future<void> _pickTime() async {
+    final TimeOfDay? picked = await showTimePicker(
+      context: context,
+      initialTime: _time ?? TimeOfDay.now(),
+    );
+    if (picked != null) {
+      setState(() => _time = picked);
+    }
+  }
+
+  String _dateLabel() => _date == null
+      ? AppStrings.selectLabel
+      : '${_date!.year}-${_date!.month.toString().padLeft(2, '0')}-'
+            '${_date!.day.toString().padLeft(2, '0')}';
+
+  String _timeLabel() =>
+      _time == null ? AppStrings.selectLabel : _time!.format(context);
+
+  @override
+  Widget build(BuildContext context) {
+    final bool ready = _date != null && _time != null;
+    return AlertDialog(
+      backgroundColor: AppColors.white,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      title: AppTextWidget(
+        AppStrings.setAReminder,
+        fontSize: context.sp(0.042),
+        fontWeight: FontWeight.w600,
+      ),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          _ReminderRow(
+            icon: Icons.calendar_today_rounded,
+            label: AppStrings.reminderDate,
+            value: _dateLabel(),
+            onTap: _pickDate,
+          ),
+          SizedBox(height: context.hp(0.014)),
+          _ReminderRow(
+            icon: Icons.access_time_rounded,
+            label: AppStrings.reminderTime,
+            value: _timeLabel(),
+            onTap: _pickTime,
+          ),
+        ],
+      ),
+      actions: <Widget>[
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: AppTextWidget(
+            AppStrings.cancel,
+            fontSize: context.sp(0.032),
+            color: AppColors.textSecondary,
+          ),
+        ),
+        ElevatedButton(
+          onPressed: ready
+              ? () => Navigator.of(context).pop(
+                  DateTime(
+                    _date!.year,
+                    _date!.month,
+                    _date!.day,
+                    _time!.hour,
+                    _time!.minute,
+                  ),
+                )
+              : null,
+          style: ElevatedButton.styleFrom(
+            backgroundColor: AppColors.actionNavy,
+            disabledBackgroundColor: AppColors.softText,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(24),
+            ),
+          ),
+          child: AppTextWidget(
+            AppStrings.confirm,
+            fontSize: context.sp(0.032),
+            color: AppColors.white,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _ReminderRow extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final String value;
+  final VoidCallback onTap;
+
+  const _ReminderRow({
+    required this.icon,
+    required this.label,
+    required this.value,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(10),
+      child: Container(
+        padding: EdgeInsets.symmetric(
+          horizontal: context.wp(0.035),
+          vertical: context.hp(0.014),
+        ),
+        decoration: BoxDecoration(
+          color: AppColors.whiteSoft,
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: Row(
+          children: <Widget>[
+            Icon(icon, size: context.wp(0.045), color: AppColors.actionNavy),
+            SizedBox(width: context.wp(0.03)),
+            AppTextWidget(
+              label,
+              fontSize: context.sp(0.03),
+              color: AppColors.textSecondary,
+            ),
+            const Spacer(),
+            AppTextWidget(
+              value,
+              fontSize: context.sp(0.03),
+              fontWeight: FontWeight.w500,
+              color: AppColors.textPrimary,
+            ),
+          ],
         ),
       ),
     );
@@ -314,22 +501,28 @@ class _CircleBackButton extends StatelessWidget {
 }
 
 class _ShareButton extends StatelessWidget {
-  const _ShareButton();
+  final VoidCallback onTap;
+
+  const _ShareButton({required this.onTap});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: context.wp(0.102),
-      height: context.wp(0.102),
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: AppColors.white,
-        border: Border.all(color: AppColors.primary),
-      ),
-      child: Icon(
-        Icons.share_outlined,
-        size: context.wp(0.048),
-        color: AppColors.primary,
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(40),
+      child: Container(
+        width: context.wp(0.102),
+        height: context.wp(0.102),
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: AppColors.white,
+          border: Border.all(color: AppColors.primary),
+        ),
+        child: Icon(
+          Icons.share_outlined,
+          size: context.wp(0.048),
+          color: AppColors.primary,
+        ),
       ),
     );
   }

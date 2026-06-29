@@ -12,6 +12,9 @@ class SessionDetailModel {
   /// Firestore speaker id, used to open the full speaker profile.
   final String speakerId;
 
+  /// Firestore session id, used for favorites and reminders.
+  final String sessionId;
+
   /// Short tag shown in the header badge (e.g. the event type).
   final String tag;
 
@@ -26,6 +29,7 @@ class SessionDetailModel {
     required this.description,
     required this.descriptionTwo,
     this.speakerId = '',
+    this.sessionId = '',
     this.tag = '',
   });
 }

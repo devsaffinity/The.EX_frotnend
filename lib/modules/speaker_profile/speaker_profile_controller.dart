@@ -6,6 +6,8 @@ import 'package:gathera/data/models/speaker_doc.dart';
 import 'package:gathera/modules/session_detail/session_detail_model.dart';
 import 'package:gathera/routes/app_routes.dart';
 import 'package:get/get.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class SpeakerProfileController extends GetxController {
   final Rxn<SpeakerDoc> speaker = Rxn<SpeakerDoc>();
@@ -48,7 +50,9 @@ class SpeakerProfileController extends GetxController {
       speaker.value = await FirestoreService.to.speakerById(_speakerId);
     }
     // Sessions led by this speaker (match by id, falling back to name).
-    _sessionsSub = FirestoreService.to.sessions().listen((List<SessionDoc> all) {
+    _sessionsSub = FirestoreService.to.sessions().listen((
+      List<SessionDoc> all,
+    ) {
       sessions.assignAll(
         all.where((SessionDoc s) {
           if (_speakerId.isNotEmpty && s.speakerId == _speakerId) {
@@ -61,9 +65,44 @@ class SpeakerProfileController extends GetxController {
     isLoading.value = false;
   }
 
+  bool get hasLinkedin => (speaker.value?.linkedin ?? '').isNotEmpty;
+  bool get hasTwitter => (speaker.value?.twitter ?? '').isNotEmpty;
+
+  Future<void> share() async {
+    final SpeakerDoc? s = speaker.value;
+    final StringBuffer buffer = StringBuffer()
+      ..writeln(displayName)
+      ..writeln(displayRole);
+    if (s != null && s.bio.isNotEmpty) {
+      buffer
+        ..writeln()
+        ..writeln(s.bio);
+    }
+    if (s != null && s.linkedin.isNotEmpty) {
+      buffer
+        ..writeln()
+        ..writeln(s.linkedin);
+    }
+    await SharePlus.instance.share(ShareParams(text: buffer.toString().trim()));
+  }
+
+  Future<void> openLinkedin() => _open(speaker.value?.linkedin);
+  Future<void> openTwitter() => _open(speaker.value?.twitter);
+
+  Future<void> _open(String? url) async {
+    if (url == null || url.isEmpty) {
+      return;
+    }
+    final Uri uri = Uri.parse(url);
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    }
+  }
+
   void onSessionTap(SessionDoc session) {
-    final String location =
-        session.location.isEmpty ? session.eventSchedule : session.location;
+    final String location = session.location.isEmpty
+        ? session.eventSchedule
+        : session.location;
     Get.toNamed(
       AppRoutes.sessionDetail,
       arguments: SessionDetailModel(
@@ -74,6 +113,8 @@ class SpeakerProfileController extends GetxController {
         speakerName: displayName,
         speakerRole: displayRole,
         speakerImage: displayImageUrl,
+        speakerId: _speakerId,
+        sessionId: session.id,
         description: session.description,
         descriptionTwo: '',
       ),

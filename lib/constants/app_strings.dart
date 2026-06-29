@@ -16,6 +16,12 @@ class AppStrings {
   static const String pm = 'PM';
   static const String communityMember = 'Community Member';
   static const String recording = 'Recording…';
+  static const String favorited = 'Favorited';
+  static const String setAReminder = 'Set a Reminder';
+  static const String reminderDate = 'Date';
+  static const String reminderTime = 'Time';
+  static const String selectLabel = 'Select';
+  static const String confirm = 'Confirm';
   static const String creatorsCommandCenter = 'The Creator’s Command\nCenter';
   static const String signIn = 'Sign In';
   static const String login = 'Log In';
@@ -248,7 +254,7 @@ class AppStrings {
   static const String category = 'Category';
   static const String bio = 'Bio';
   static const String topics = 'Topics';
-  static const String sessionsLabel = 'Sessions (3)';
+  static const String sessionsLabel = 'Sessions';
   static const String sessionBioOne =
       'In this keynote, Sarah explores the intersection of emotional intelligence and modern leadership challenges. Attendees will learn practical frameworks for managing stress, building resilient teams, and communicating with empathy under pressure.';
   static const String sessionBioTwo =

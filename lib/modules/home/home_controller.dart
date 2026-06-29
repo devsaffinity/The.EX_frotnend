@@ -240,6 +240,7 @@ class HomeController extends GetxController {
         speakerRole: role,
         speakerImage: sp?.avatar ?? '',
         speakerId: sp?.id ?? session.speakerId,
+        sessionId: session.id,
         tag: event.value?.type ?? '',
         description: session.description,
         descriptionTwo: '',

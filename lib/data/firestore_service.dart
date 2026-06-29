@@ -182,4 +182,71 @@ class FirestoreService extends GetxService {
           q.docs.map(AppUser.fromSnap).toList(),
     );
   }
+
+  // ---- Favorites (users/{uid}/favorites/{sessionId}) ---------------------
+
+  CollectionReference<Map<String, dynamic>> _favorites(String uid) =>
+      _users.doc(uid).collection('favorites');
+
+  /// Streams whether [sessionId] is favorited by the signed-in user.
+  Stream<bool> isFavorite(String sessionId) {
+    final String? uid = currentUid;
+    if (uid == null || sessionId.isEmpty) {
+      return Stream<bool>.value(false);
+    }
+    return _favorites(uid)
+        .doc(sessionId)
+        .snapshots()
+        .map((DocumentSnapshot<Map<String, dynamic>> s) => s.exists);
+  }
+
+  /// Adds/removes a favorite session. Returns the new favorited state.
+  Future<bool> toggleFavorite({
+    required String sessionId,
+    required Map<String, dynamic> data,
+  }) async {
+    final String? uid = currentUid;
+    if (uid == null || sessionId.isEmpty) {
+      return false;
+    }
+    final DocumentReference<Map<String, dynamic>> ref = _favorites(
+      uid,
+    ).doc(sessionId);
+    final DocumentSnapshot<Map<String, dynamic>> snap = await ref.get();
+    if (snap.exists) {
+      await ref.delete();
+      return false;
+    }
+    await ref.set(<String, dynamic>{
+      ...data,
+      'createdAt': FieldValue.serverTimestamp(),
+    });
+    return true;
+  }
+
+  // ---- Reminders (users/{uid}/reminders/{sessionId}) ---------------------
+
+  /// Saves (or overwrites) a reminder for a session at [when].
+  Future<void> setReminder({
+    required String sessionId,
+    required String title,
+    required DateTime when,
+    String location = '',
+  }) async {
+    final String? uid = currentUid;
+    if (uid == null || sessionId.isEmpty) {
+      return;
+    }
+    await _users
+        .doc(uid)
+        .collection('reminders')
+        .doc(sessionId)
+        .set(<String, dynamic>{
+          'sessionId': sessionId,
+          'title': title,
+          'location': location,
+          'remindAt': Timestamp.fromDate(when),
+          'createdAt': FieldValue.serverTimestamp(),
+        });
+  }
 }
