@@ -152,109 +152,12 @@ class LoginScreen extends GetView<LoginController> {
                     ),
                   ),
                 ),
-                SizedBox(height: context.hp(0.028)),
-                Center(
-                  child: AppTextWidget(
-                    AppStrings.continueWith,
-                    fontSize: context.sp(0.031),
-                    color: AppColors.textSecondary,
-                  ),
-                ),
-                SizedBox(height: context.hp(0.018)),
-                const _SocialButtonsRow(),
-                SizedBox(height: context.hp(0.05)),
-                Center(
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: <Widget>[
-                      AppTextWidget(
-                        AppStrings.dontHaveAccount,
-                        fontSize: context.sp(0.031),
-                        color: AppColors.softText,
-                      ),
-                      SizedBox(width: context.wp(0.012)),
-                      GestureDetector(
-                        onTap: controller.onCreateAccountTap,
-                        child: AppTextWidget(
-                          AppStrings.createOne,
-                          fontSize: context.sp(0.031),
-                          fontWeight: FontWeight.w500,
-                          color: AppColors.actionNavy,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
                 SizedBox(height: context.hp(0.01)),
               ],
             ),
           ),
         ),
       ),
-    );
-  }
-}
-
-class _SocialButtonsRow extends StatelessWidget {
-  const _SocialButtonsRow();
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: <Widget>[
-        Expanded(
-          child: _SocialButton(
-            child: AppTextWidget(
-              'f',
-              fontSize: context.sp(0.052),
-              fontWeight: FontWeight.w700,
-              color: const Color(0xFF1877F2),
-              textAlign: TextAlign.center,
-            ),
-          ),
-        ),
-        SizedBox(width: context.wp(0.025)),
-        Expanded(
-          child: _SocialButton(
-            child: AppTextWidget(
-              'G',
-              fontSize: context.sp(0.046),
-              fontWeight: FontWeight.w700,
-              color: const Color(0xFFEA4335),
-              textAlign: TextAlign.center,
-            ),
-          ),
-        ),
-        SizedBox(width: context.wp(0.025)),
-        Expanded(
-          child: _SocialButton(
-            child: Icon(
-              Icons.apple,
-              size: context.wp(0.056),
-              color: AppColors.textPrimary,
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _SocialButton extends StatelessWidget {
-  final Widget child;
-
-  const _SocialButton({required this.child});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: context.hp(0.06),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: AppColors.border),
-      ),
-      child: Center(child: child),
     );
   }
 }

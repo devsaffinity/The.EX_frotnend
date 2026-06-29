@@ -22,10 +22,6 @@ class LoginController extends GetxController {
     obscurePassword.toggle();
   }
 
-  void onCreateAccountTap() {
-    Get.toNamed(AppRoutes.welcome);
-  }
-
   Future<void> onLoginTap() async {
     if (isLoading.value) {
       return;
