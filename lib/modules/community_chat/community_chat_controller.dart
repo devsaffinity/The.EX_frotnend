@@ -255,8 +255,27 @@ class CommunityChatController extends GetxController {
     pinnedMessage.value = null;
   }
 
+  final RxBool isMuted = false.obs;
+
   void openGroupDetail() {
     Get.toNamed(AppRoutes.groupDetail, arguments: channelTitle);
+  }
+
+  void onChatMenu(String value) {
+    if (value == AppStrings.communityInfo) {
+      openGroupDetail();
+    } else if (value == AppStrings.exitGroup) {
+      Get.back<void>();
+    } else if (value == AppStrings.muteNotifications) {
+      isMuted.toggle();
+      _toast(
+        isMuted.value
+            ? AppStrings.notificationsMuted
+            : AppStrings.notificationsUnmuted,
+      );
+    } else if (value == AppStrings.search) {
+      _toast('Type a message to search this channel');
+    }
   }
 
   // --- Helpers ------------------------------------------------------------

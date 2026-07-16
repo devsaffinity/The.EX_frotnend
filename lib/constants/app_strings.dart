@@ -33,6 +33,20 @@ class AppStrings {
   static const String noSavedContentYet = 'No saved content yet';
   static const String byAuthor = 'By';
   static const String preparingPdf = 'Preparing PDF…';
+  // Community option feedback.
+  static const String allMarkedRead = 'All channels marked as read';
+  static const String noPinnedYet = 'No pinned channels yet';
+  static const String communityAdminManaged =
+      'New communities are managed by your event admins';
+  static const String noBlockedMembers = 'No blocked members';
+  static const String notificationsMuted = 'Notifications muted';
+  static const String notificationsUnmuted = 'Notifications unmuted';
+  static const String groupRenamed = 'Group name updated';
+  static const String addMembersInfo = 'Members are added by community admins';
+  static const String renameGroup = 'Rename Group';
+  static const String groupName = 'Group name';
+  static const String save = 'Save';
+  static const String searchMembersHint = 'Search members';
   static const String creatorsCommandCenter = 'The Creator’s Command\nCenter';
   static const String signIn = 'Sign In';
   static const String login = 'Log In';

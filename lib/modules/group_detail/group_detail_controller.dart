@@ -2,17 +2,54 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:gathera/constants/app_colors.dart';
 import 'package:gathera/constants/app_strings.dart';
 import 'package:gathera/data/firestore_service.dart';
 import 'package:gathera/data/models/app_user.dart';
 import 'package:gathera/modules/group_detail/group_detail_model.dart';
 
 class GroupDetailController extends GetxController {
-  late final String groupTitle;
+  final RxString groupTitle = ''.obs;
+  final RxString query = ''.obs;
 
   /// Members loaded from the `users` collection (the invited cohort).
   final RxList<GroupMemberModel> onlineMembers = <GroupMemberModel>[].obs;
   StreamSubscription<List<AppUser>>? _usersSub;
+
+  /// Members filtered by the search query.
+  List<GroupMemberModel> get filteredMembers {
+    final String q = query.value.trim().toLowerCase();
+    if (q.isEmpty) {
+      return onlineMembers;
+    }
+    return onlineMembers
+        .where((GroupMemberModel m) => m.name.toLowerCase().contains(q))
+        .toList();
+  }
+
+  void onSearchChanged(String value) => query.value = value;
+
+  void rename(String name) {
+    final String trimmed = name.trim();
+    if (trimmed.isEmpty) {
+      return;
+    }
+    groupTitle.value = trimmed;
+    _toast(AppStrings.groupRenamed);
+  }
+
+  void showAddMembersInfo() => _toast(AppStrings.addMembersInfo);
+
+  void _toast(String message) {
+    Get.snackbar(
+      AppStrings.generalChannel,
+      message,
+      snackPosition: SnackPosition.BOTTOM,
+      backgroundColor: AppColors.actionNavy,
+      colorText: AppColors.white,
+      margin: const EdgeInsets.all(16),
+    );
+  }
 
   /// Avatar palette cycled per member.
   static const List<List<Color>> _palette = <List<Color>>[
@@ -43,7 +80,7 @@ class GroupDetailController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    groupTitle = (Get.arguments as String?) ?? AppStrings.generalChannel;
+    groupTitle.value = (Get.arguments as String?) ?? AppStrings.generalChannel;
     _usersSub = FirestoreService.to.users().listen((List<AppUser> users) {
       onlineMembers.assignAll(
         users.asMap().entries.map((MapEntry<int, AppUser> e) {

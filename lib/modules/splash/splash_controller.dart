@@ -1,6 +1,9 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:get/get.dart';
+import 'package:gathera/data/firestore_service.dart';
+import 'package:gathera/data/models/app_user.dart';
 import 'package:gathera/routes/app_routes.dart';
+import 'package:gathera/services/community_path_service.dart';
+import 'package:get/get.dart';
 
 class SplashController extends GetxController {
   @override
@@ -14,10 +17,17 @@ class SplashController extends GetxController {
     if (isClosed) {
       return;
     }
-    if (FirebaseAuth.instance.currentUser != null) {
+    if (FirebaseAuth.instance.currentUser == null) {
+      Get.offNamed(AppRoutes.login);
+      return;
+    }
+    // Signed-in already: load the saved community path and route accordingly.
+    final AppUser? user = await FirestoreService.to.fetchCurrentUser();
+    if (user != null && user.hasCommunityPath) {
+      CommunityPathService.selectPath(user.communityPathIndex);
       Get.offNamed(AppRoutes.home);
     } else {
-      Get.offNamed(AppRoutes.login);
+      Get.offNamed(AppRoutes.accessCode);
     }
   }
 

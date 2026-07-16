@@ -61,6 +61,7 @@ class CommunityChatScreen extends GetView<CommunityChatController> {
                       borderRadius: BorderRadius.circular(14),
                     ),
                     offset: Offset(-context.wp(0.03), context.hp(0.055)),
+                    onSelected: controller.onChatMenu,
                     itemBuilder: (BuildContext context) =>
                         <PopupMenuEntry<String>>[
                           PopupMenuItem<String>(

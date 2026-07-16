@@ -45,6 +45,13 @@ class GroupDetailScreen extends GetView<GroupDetailController> {
                       borderRadius: BorderRadius.circular(14),
                     ),
                     offset: Offset(-context.wp(0.03), context.hp(0.055)),
+                    onSelected: (String value) {
+                      if (value == AppStrings.changeName) {
+                        _openRenameDialog(context);
+                      } else if (value == AppStrings.addMembers) {
+                        controller.showAddMembersInfo();
+                      }
+                    },
                     itemBuilder: (BuildContext context) =>
                         <PopupMenuEntry<String>>[
                           PopupMenuItem<String>(
@@ -90,10 +97,12 @@ class GroupDetailScreen extends GetView<GroupDetailController> {
                 ),
               ),
               SizedBox(height: context.hp(0.018)),
-              AppTextWidget(
-                controller.groupTitle,
-                fontSize: context.sp(0.056),
-                fontWeight: FontWeight.w600,
+              Obx(
+                () => AppTextWidget(
+                  controller.groupTitle.value,
+                  fontSize: context.sp(0.056),
+                  fontWeight: FontWeight.w600,
+                ),
               ),
               SizedBox(height: context.hp(0.007)),
               AppTextWidget(
@@ -124,10 +133,20 @@ class GroupDetailScreen extends GetView<GroupDetailController> {
                       color: AppColors.primary,
                     ),
                     SizedBox(width: context.wp(0.02)),
-                    AppTextWidget(
-                      AppStrings.searchMembers,
-                      fontSize: context.sp(0.029),
-                      color: AppColors.textSecondary,
+                    Expanded(
+                      child: TextField(
+                        onChanged: controller.onSearchChanged,
+                        style: TextStyle(
+                          fontFamily: AppStrings.fontFamily,
+                          fontSize: context.sp(0.029),
+                          color: AppColors.textPrimary,
+                        ),
+                        decoration: const InputDecoration(
+                          isCollapsed: true,
+                          border: InputBorder.none,
+                          hintText: AppStrings.searchMembersHint,
+                        ),
+                      ),
                     ),
                   ],
                 ),
@@ -151,7 +170,7 @@ class GroupDetailScreen extends GetView<GroupDetailController> {
                       SizedBox(height: context.hp(0.01)),
                       _SectionTitle(title: AppStrings.onlineCount),
                       SizedBox(height: context.hp(0.012)),
-                      ...controller.onlineMembers.map(
+                      ...controller.filteredMembers.map(
                         (GroupMemberModel member) => GroupMemberTile(
                           initials: member.initials,
                           name: member.name,
@@ -178,6 +197,73 @@ class GroupDetailScreen extends GetView<GroupDetailController> {
           ),
         ),
       ),
+    );
+  }
+
+  Future<void> _openRenameDialog(BuildContext context) async {
+    final TextEditingController field = TextEditingController(
+      text: controller.groupTitle.value,
+    );
+    await showDialog<void>(
+      context: context,
+      builder: (BuildContext ctx) {
+        return AlertDialog(
+          backgroundColor: AppColors.white,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          title: AppTextWidget(
+            AppStrings.renameGroup,
+            fontSize: context.sp(0.042),
+            fontWeight: FontWeight.w600,
+          ),
+          content: TextField(
+            controller: field,
+            autofocus: true,
+            style: TextStyle(
+              fontFamily: AppStrings.fontFamily,
+              fontSize: context.sp(0.032),
+              color: AppColors.textPrimary,
+            ),
+            decoration: InputDecoration(
+              filled: true,
+              fillColor: AppColors.whiteSoft,
+              hintText: AppStrings.groupName,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(10),
+                borderSide: BorderSide.none,
+              ),
+            ),
+          ),
+          actions: <Widget>[
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(),
+              child: AppTextWidget(
+                AppStrings.cancel,
+                fontSize: context.sp(0.032),
+                color: AppColors.textSecondary,
+              ),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                controller.rename(field.text);
+                Navigator.of(ctx).pop();
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.actionNavy,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(24),
+                ),
+              ),
+              child: AppTextWidget(
+                AppStrings.save,
+                fontSize: context.sp(0.032),
+                color: AppColors.white,
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 }

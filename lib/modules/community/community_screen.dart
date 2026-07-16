@@ -80,6 +80,7 @@ class CommunityScreen extends GetView<CommunityController> {
                       borderRadius: BorderRadius.circular(14),
                     ),
                     offset: Offset(-context.wp(0.03), context.hp(0.055)),
+                    onSelected: controller.onCommunityMenu,
                     itemBuilder: (BuildContext context) =>
                         <PopupMenuEntry<String>>[
                           PopupMenuItem<String>(
@@ -144,17 +145,19 @@ class CommunityScreen extends GetView<CommunityController> {
                           ),
                           SizedBox(height: context.hp(0.008)),
                           ...section.channels.map(
-                            (CommunityChannelModel channel) =>
-                                CommunityChannelTile(
-                                  title: channel.title,
-                                  subtitle: channel.subtitle,
-                                  time: channel.time,
-                                  icon: channel.icon,
-                                  iconBackground: channel.iconBackground,
-                                  iconColor: channel.iconColor,
-                                  hasUnreadDot: channel.hasUnreadDot,
-                                  onTap: () => controller.openChannel(channel),
-                                ),
+                            (CommunityChannelModel channel) => Obx(
+                              () => CommunityChannelTile(
+                                title: channel.title,
+                                subtitle: channel.subtitle,
+                                time: channel.time,
+                                icon: channel.icon,
+                                iconBackground: channel.iconBackground,
+                                iconColor: channel.iconColor,
+                                hasUnreadDot: channel.hasUnreadDot &&
+                                    !controller.allRead.value,
+                                onTap: () => controller.openChannel(channel),
+                              ),
+                            ),
                           ),
                         ],
                       ),

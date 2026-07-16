@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:gathera/constants/app_colors.dart';
 import 'package:gathera/constants/app_strings.dart';
 import 'package:gathera/modules/community/community_model.dart';
 import 'package:gathera/modules/community_chat/community_chat_binding.dart';
@@ -11,6 +12,33 @@ import 'package:gathera/services/community_path_service.dart';
 
 class CommunityController extends GetxController {
   final RxInt currentNavIndex = 2.obs;
+
+  /// Set true when the user taps "Read all"; clears the unread indicators.
+  final RxBool allRead = false.obs;
+
+  void onCommunityMenu(String value) {
+    if (value == AppStrings.readAll) {
+      allRead.value = true;
+      _toast(AppStrings.allMarkedRead);
+    } else if (value == AppStrings.pinned) {
+      _toast(AppStrings.noPinnedYet);
+    } else if (value == AppStrings.newCommunity) {
+      _toast(AppStrings.communityAdminManaged);
+    } else if (value == AppStrings.blocked) {
+      _toast(AppStrings.noBlockedMembers);
+    }
+  }
+
+  void _toast(String message) {
+    Get.snackbar(
+      AppStrings.yourCommunity,
+      message,
+      snackPosition: SnackPosition.BOTTOM,
+      backgroundColor: AppColors.actionNavy,
+      colorText: AppColors.white,
+      margin: const EdgeInsets.all(16),
+    );
+  }
 
   List<CommunitySectionModel> get sections => <CommunitySectionModel>[
     CommunitySectionModel(

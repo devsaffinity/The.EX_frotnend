@@ -1,7 +1,10 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:gathera/constants/app_colors.dart';
+import 'package:gathera/data/firestore_service.dart';
+import 'package:gathera/data/models/app_user.dart';
 import 'package:gathera/routes/app_routes.dart';
+import 'package:gathera/services/community_path_service.dart';
 import 'package:get/get.dart';
 
 class LoginController extends GetxController {
@@ -45,7 +48,15 @@ class LoginController extends GetxController {
         email: email,
         password: password,
       );
-      Get.offAllNamed(AppRoutes.home);
+      // First login shows the community-path selection once; afterwards the
+      // saved path is loaded and the user goes straight to home.
+      final AppUser? user = await FirestoreService.to.fetchCurrentUser();
+      if (user != null && user.hasCommunityPath) {
+        CommunityPathService.selectPath(user.communityPathIndex);
+        Get.offAllNamed(AppRoutes.home);
+      } else {
+        Get.offAllNamed(AppRoutes.accessCode);
+      }
     } on FirebaseAuthException catch (e) {
       _showError(_messageForCode(e.code));
     } catch (_) {
