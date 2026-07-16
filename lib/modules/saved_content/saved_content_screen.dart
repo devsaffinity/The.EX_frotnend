@@ -1,0 +1,153 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:gathera/constants/app_assets.dart';
+import 'package:gathera/constants/app_colors.dart';
+import 'package:gathera/constants/app_strings.dart';
+import 'package:gathera/data/models/content_doc.dart';
+import 'package:gathera/extension/extension.dart';
+import 'package:gathera/modules/saved_content/saved_content_controller.dart';
+import 'package:gathera/widgets/app_back_button.dart';
+import 'package:gathera/widgets/app_text_widget.dart';
+import 'package:get/get.dart';
+
+class SavedContentScreen extends GetView<SavedContentController> {
+  const SavedContentScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.white,
+      body: SafeArea(
+        child: Padding(
+          padding: context.symmetricPadding(horizontal: 0.055, vertical: 0.018),
+          child: Column(
+            children: <Widget>[
+              Row(
+                children: <Widget>[
+                  const AppBackButton(size: 40),
+                  SizedBox(width: context.wp(0.04)),
+                  AppTextWidget(
+                    AppStrings.savedContent,
+                    fontSize: context.sp(0.047),
+                    fontWeight: FontWeight.w600,
+                  ),
+                ],
+              ),
+              SizedBox(height: context.hp(0.024)),
+              Expanded(
+                child: Obx(() {
+                  if (controller.isLoading.value) {
+                    return const Center(
+                      child: CircularProgressIndicator(
+                        color: AppColors.primary,
+                      ),
+                    );
+                  }
+                  if (controller.items.isEmpty) {
+                    return Center(
+                      child: AppTextWidget(
+                        AppStrings.noSavedContentYet,
+                        fontSize: context.sp(0.032),
+                        color: AppColors.textSecondary,
+                      ),
+                    );
+                  }
+                  return ListView.separated(
+                    physics: const BouncingScrollPhysics(),
+                    itemCount: controller.items.length,
+                    separatorBuilder: (_, __) =>
+                        SizedBox(height: context.hp(0.014)),
+                    itemBuilder: (BuildContext context, int index) {
+                      final ContentDoc item = controller.items[index];
+                      return _SavedContentCard(
+                        item: item,
+                        onTap: () => controller.openDetail(item),
+                      );
+                    },
+                  );
+                }),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _SavedContentCard extends StatelessWidget {
+  final ContentDoc item;
+  final VoidCallback onTap;
+
+  const _SavedContentCard({required this.item, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(14),
+      child: Container(
+        padding: context.symmetricPadding(horizontal: 0.04, vertical: 0.02),
+        decoration: BoxDecoration(
+          color: const Color(0xFFFCFAF3),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: AppColors.border),
+        ),
+        child: Row(
+          children: <Widget>[
+            Container(
+              width: context.wp(0.11),
+              height: context.wp(0.11),
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                color: AppColors.actionNavy,
+              ),
+              child: Center(
+                child: SvgPicture.asset(
+                  AppAssets.solarLibrary,
+                  width: context.wp(0.05),
+                  height: context.wp(0.05),
+                  colorFilter: const ColorFilter.mode(
+                    AppColors.white,
+                    BlendMode.srcIn,
+                  ),
+                ),
+              ),
+            ),
+            SizedBox(width: context.wp(0.035)),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  AppTextWidget(
+                    item.title,
+                    fontSize: context.sp(0.037),
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.textPrimary,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  if (item.speaker.isNotEmpty) ...<Widget>[
+                    SizedBox(height: context.hp(0.005)),
+                    AppTextWidget(
+                      '${AppStrings.byAuthor} ${item.speaker}',
+                      fontSize: context.sp(0.03),
+                      color: AppColors.textSecondary,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            Icon(
+              Icons.bookmark,
+              size: context.wp(0.045),
+              color: AppColors.actionNavy,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

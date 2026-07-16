@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:gathera/data/models/app_user.dart';
 import 'package:gathera/data/models/chat_message.dart';
+import 'package:gathera/data/models/content_doc.dart';
 import 'package:gathera/data/models/event_doc.dart';
 import 'package:gathera/data/models/session_doc.dart';
 import 'package:gathera/data/models/speaker_doc.dart';
@@ -219,6 +220,74 @@ class FirestoreService extends GetxService {
     }
     await ref.set(<String, dynamic>{
       ...data,
+      'createdAt': FieldValue.serverTimestamp(),
+    });
+    return true;
+  }
+
+  // ---- Content library ---------------------------------------------------
+
+  CollectionReference<Map<String, dynamic>> get _content =>
+      _db.collection('content');
+
+  CollectionReference<Map<String, dynamic>> _savedContent(String uid) =>
+      _users.doc(uid).collection('savedContent');
+
+  /// Streams all content articles, newest first.
+  Stream<List<ContentDoc>> contents() {
+    return _content.snapshots().map((QuerySnapshot<Map<String, dynamic>> q) {
+      final List<ContentDoc> list = q.docs.map(ContentDoc.fromSnap).toList();
+      list.sort((ContentDoc a, ContentDoc b) {
+        final DateTime da =
+            a.createdAt ?? DateTime.fromMillisecondsSinceEpoch(0);
+        final DateTime db =
+            b.createdAt ?? DateTime.fromMillisecondsSinceEpoch(0);
+        return db.compareTo(da);
+      });
+      return list;
+    });
+  }
+
+  /// Streams the signed-in user's saved content articles.
+  Stream<List<ContentDoc>> savedContents() {
+    final String? uid = currentUid;
+    if (uid == null) {
+      return Stream<List<ContentDoc>>.value(<ContentDoc>[]);
+    }
+    return _savedContent(uid).snapshots().map(
+      (QuerySnapshot<Map<String, dynamic>> q) =>
+          q.docs.map(ContentDoc.fromSavedSnap).toList(),
+    );
+  }
+
+  /// Streams whether [contentId] is saved by the signed-in user.
+  Stream<bool> isContentSaved(String contentId) {
+    final String? uid = currentUid;
+    if (uid == null || contentId.isEmpty) {
+      return Stream<bool>.value(false);
+    }
+    return _savedContent(uid)
+        .doc(contentId)
+        .snapshots()
+        .map((DocumentSnapshot<Map<String, dynamic>> s) => s.exists);
+  }
+
+  /// Adds/removes a saved content article. Returns the new saved state.
+  Future<bool> toggleSaveContent(ContentDoc content) async {
+    final String? uid = currentUid;
+    if (uid == null || content.id.isEmpty) {
+      return false;
+    }
+    final DocumentReference<Map<String, dynamic>> ref = _savedContent(
+      uid,
+    ).doc(content.id);
+    final DocumentSnapshot<Map<String, dynamic>> snap = await ref.get();
+    if (snap.exists) {
+      await ref.delete();
+      return false;
+    }
+    await ref.set(<String, dynamic>{
+      ...content.toSavedMap(),
       'createdAt': FieldValue.serverTimestamp(),
     });
     return true;

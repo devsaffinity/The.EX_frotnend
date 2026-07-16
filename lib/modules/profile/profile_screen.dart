@@ -141,6 +141,8 @@ class ProfileScreen extends GetView<ProfileController> {
                           ? controller.openSubscription
                           : item.title == AppStrings.bookedSessions
                           ? controller.openSavedSessions
+                          : item.title == AppStrings.savedContent
+                          ? controller.openSavedContent
                           // Booked Hotels disabled — module not reachable.
                           // : item.title == AppStrings.bookedHotels
                           // ? controller.openSavedHotels

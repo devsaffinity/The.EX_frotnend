@@ -3,6 +3,12 @@ import 'package:gathera/modules/access_code/access_code_binding.dart';
 import 'package:gathera/modules/access_code/access_code_screen.dart';
 import 'package:gathera/modules/community/community_binding.dart';
 import 'package:gathera/modules/community/community_screen.dart';
+import 'package:gathera/modules/content_detail/content_detail_binding.dart';
+import 'package:gathera/modules/content_detail/content_detail_screen.dart';
+import 'package:gathera/modules/content_list/content_list_binding.dart';
+import 'package:gathera/modules/content_list/content_list_screen.dart';
+import 'package:gathera/modules/saved_content/saved_content_binding.dart';
+import 'package:gathera/modules/saved_content/saved_content_screen.dart';
 import 'package:gathera/modules/community_chat/community_chat_binding.dart';
 import 'package:gathera/modules/community_chat/community_chat_screen.dart';
 import 'package:gathera/modules/edit_profile/edit_profile_binding.dart';
@@ -230,6 +236,21 @@ class AppPages {
       name: AppRoutes.helpSupportPage,
       page: HelpSupportScreen.new,
       binding: HelpSupportBinding(),
+    ),
+    GetPage<ContentListScreen>(
+      name: AppRoutes.contentList,
+      page: ContentListScreen.new,
+      binding: ContentListBinding(),
+    ),
+    GetPage<ContentDetailScreen>(
+      name: AppRoutes.contentDetail,
+      page: ContentDetailScreen.new,
+      binding: ContentDetailBinding(),
+    ),
+    GetPage<SavedContentScreen>(
+      name: AppRoutes.savedContent,
+      page: SavedContentScreen.new,
+      binding: SavedContentBinding(),
     ),
   ];
 }

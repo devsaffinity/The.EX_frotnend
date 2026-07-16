@@ -97,6 +97,7 @@ class HomeScreen extends GetView<HomeController> {
                   ? const _NewUserEventCard()
                   : _HomeCountdownCard(daysLeft: controller.daysLeft),
               SizedBox(height: context.hp(0.012)),
+              _HomeContentCard(onTap: controller.onContentTap),
               // Buy Ticket / Book Hotel quick-action cards hidden.
               // Row(
               //   children: List<Widget>.generate(
@@ -189,6 +190,91 @@ class HomeScreen extends GetView<HomeController> {
               _StayConnectedCard(onTap: controller.onStayConnectedTap),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _HomeContentCard extends StatelessWidget {
+  final VoidCallback onTap;
+
+  const _HomeContentCard({required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(16),
+      child: Container(
+        padding: EdgeInsets.symmetric(
+          horizontal: context.wp(0.045),
+          vertical: context.hp(0.02),
+        ),
+        decoration: BoxDecoration(
+          color: const Color(0xFFFEFBF4),
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Row(
+          children: <Widget>[
+            Container(
+              width: context.wp(0.12),
+              height: context.wp(0.12),
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                color: AppColors.actionNavy,
+              ),
+              child: Center(
+                child: SvgPicture.asset(
+                  AppAssets.solarLibrary,
+                  width: context.wp(0.055),
+                  height: context.wp(0.055),
+                  colorFilter: const ColorFilter.mode(
+                    AppColors.white,
+                    BlendMode.srcIn,
+                  ),
+                ),
+              ),
+            ),
+            SizedBox(width: context.wp(0.035)),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  AppTextWidget(
+                    AppStrings.contentLibrary,
+                    fontSize: context.sp(0.038),
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.textPrimary,
+                  ),
+                  SizedBox(height: context.hp(0.004)),
+                  AppTextWidget(
+                    AppStrings.contentLibrarySubtitle,
+                    fontSize: context.sp(0.03),
+                    color: AppColors.textSecondary,
+                  ),
+                  SizedBox(height: context.hp(0.008)),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      AppTextWidget(
+                        AppStrings.browse,
+                        fontSize: context.sp(0.03),
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.actionNavy,
+                      ),
+                      SizedBox(width: context.wp(0.012)),
+                      Icon(
+                        Icons.arrow_forward_rounded,
+                        size: context.wp(0.04),
+                        color: AppColors.actionNavy,
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );

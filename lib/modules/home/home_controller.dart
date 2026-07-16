@@ -208,6 +208,10 @@ class HomeController extends GetxController {
     Get.to(() => const HotelBookingScreen(), binding: HotelBookingBinding());
   }
 
+  void onContentTap() {
+    Get.toNamed(AppRoutes.contentList);
+  }
+
   void onSpeakerTap(SpeakerDoc speaker) {
     Get.toNamed(
       AppRoutes.speakerProfile,

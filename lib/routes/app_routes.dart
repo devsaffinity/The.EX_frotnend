@@ -33,4 +33,7 @@ abstract class AppRoutes {
   static const String subscriptionPlansPage = '/subscription-plans';
   static const String planDetailPage = '/plan-detail';
   static const String helpSupportPage = '/help-support';
+  static const String contentList = '/content-list';
+  static const String contentDetail = '/content-detail';
+  static const String savedContent = '/saved-content';
 }

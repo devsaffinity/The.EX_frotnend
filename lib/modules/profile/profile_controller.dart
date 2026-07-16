@@ -81,6 +81,10 @@ class ProfileController extends GetxController {
       title: AppStrings.bookedSessions,
       iconPath: AppAssets.profileBookedSession,
     ),
+    ProfileOptionModel(
+      title: AppStrings.savedContent,
+      iconPath: AppAssets.solarLibrary,
+    ),
     // Booked Hotels option hidden — module not reachable.
     // ProfileOptionModel(
     //   title: AppStrings.bookedHotels,
@@ -130,6 +134,10 @@ class ProfileController extends GetxController {
 
   void openSavedSessions() {
     Get.to(() => const SavedSessionsScreen(), binding: SavedSessionsBinding());
+  }
+
+  void openSavedContent() {
+    Get.toNamed(AppRoutes.savedContent);
   }
 
   // Booked Hotels navigation disabled — module not reachable.

@@ -22,6 +22,17 @@ class AppStrings {
   static const String reminderTime = 'Time';
   static const String selectLabel = 'Select';
   static const String confirm = 'Confirm';
+  // Content library.
+  static const String contentLibrary = 'Content Library';
+  static const String contentLibrarySubtitle = 'Talks, guides & resources';
+  static const String browse = 'Browse';
+  static const String contentTitle = 'Content';
+  static const String downloadPdf = 'Download PDF';
+  static const String savedContent = 'Saved Content';
+  static const String noContentYet = 'No content available yet';
+  static const String noSavedContentYet = 'No saved content yet';
+  static const String byAuthor = 'By';
+  static const String preparingPdf = 'Preparing PDF…';
   static const String creatorsCommandCenter = 'The Creator’s Command\nCenter';
   static const String signIn = 'Sign In';
   static const String login = 'Log In';
