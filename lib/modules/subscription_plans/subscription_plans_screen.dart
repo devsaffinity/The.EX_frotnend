@@ -36,21 +36,25 @@ class SubscriptionPlansScreen extends GetView<SubscriptionPlansController> {
               SizedBox(height: context.hp(0.03)),
               Expanded(
                 child: Obx(
-                  () => Column(
-                    children: List<Widget>.generate(
-                      controller.plans.length,
-                      (int index) {
-                        final SubscriptionPlanModel plan = controller.plans[index];
+                  () => SingleChildScrollView(
+                    physics: const BouncingScrollPhysics(),
+                    child: Column(
+                      children: List<Widget>.generate(controller.plans.length, (
+                        int index,
+                      ) {
+                        final SubscriptionPlanModel plan =
+                            controller.plans[index];
                         return Padding(
                           padding: EdgeInsets.only(bottom: context.hp(0.018)),
                           child: _PlanCard(
                             plan: plan,
                             features: controller.features,
-                            isSelected: controller.selectedPlanIndex.value == index,
+                            isSelected:
+                                controller.selectedPlanIndex.value == index,
                             onTap: () => controller.selectPlan(index),
                           ),
                         );
-                      },
+                      }),
                     ),
                   ),
                 ),
