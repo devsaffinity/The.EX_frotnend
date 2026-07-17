@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:gathera/data/firestore_service.dart';
+import 'package:gathera/data/models/content_doc.dart';
 import 'package:gathera/data/models/session_doc.dart';
 import 'package:gathera/data/models/speaker_doc.dart';
 import 'package:gathera/modules/session_detail/session_detail_model.dart';
@@ -12,6 +13,7 @@ import 'package:url_launcher/url_launcher.dart';
 class SpeakerProfileController extends GetxController {
   final Rxn<SpeakerDoc> speaker = Rxn<SpeakerDoc>();
   final RxList<SessionDoc> sessions = <SessionDoc>[].obs;
+  final RxList<ContentDoc> contents = <ContentDoc>[].obs;
   final RxBool isLoading = true.obs;
 
   // Fallback identity from navigation arguments, shown until the full document
@@ -22,6 +24,7 @@ class SpeakerProfileController extends GetxController {
 
   String _speakerId = '';
   StreamSubscription<List<SessionDoc>>? _sessionsSub;
+  StreamSubscription<List<ContentDoc>>? _contentsSub;
 
   String get displayName => speaker.value?.name ?? fallbackName;
   String get displayRole {
@@ -62,7 +65,25 @@ class SpeakerProfileController extends GetxController {
         }).toList(),
       );
     });
+    // Content articles authored by this speaker (match by id, then name).
+    _contentsSub = FirestoreService.to.contents().listen((
+      List<ContentDoc> all,
+    ) {
+      contents.assignAll(
+        all.where((ContentDoc c) {
+          if (_speakerId.isNotEmpty && c.speakerId == _speakerId) {
+            return true;
+          }
+          return c.speaker.isNotEmpty &&
+              c.speaker.toLowerCase() == displayName.toLowerCase();
+        }).toList(),
+      );
+    });
     isLoading.value = false;
+  }
+
+  void onContentTap(ContentDoc content) {
+    Get.toNamed(AppRoutes.contentDetail, arguments: content);
   }
 
   bool get hasLinkedin => (speaker.value?.linkedin ?? '').isNotEmpty;
@@ -124,6 +145,7 @@ class SpeakerProfileController extends GetxController {
   @override
   void onClose() {
     _sessionsSub?.cancel();
+    _contentsSub?.cancel();
     super.onClose();
   }
 }

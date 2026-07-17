@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gathera/constants/app_assets.dart';
 import 'package:gathera/constants/app_colors.dart';
 import 'package:gathera/constants/app_strings.dart';
+import 'package:gathera/data/models/content_doc.dart';
 import 'package:gathera/data/models/session_doc.dart';
 import 'package:gathera/data/models/speaker_doc.dart';
 import 'package:gathera/extension/extension.dart';
@@ -250,6 +251,28 @@ class SpeakerProfileScreen extends GetView<SpeakerProfileController> {
                                     })
                                     .toList(),
                               ),
+                            if (controller.contents.isNotEmpty) ...<Widget>[
+                              SizedBox(height: context.hp(0.022)),
+                              AppTextWidget(
+                                '${AppStrings.contentsLabel} (${controller.contents.length})',
+                                fontSize: context.sp(0.028),
+                                fontWeight: FontWeight.w500,
+                              ),
+                              SizedBox(height: context.hp(0.012)),
+                              Column(
+                                children: controller.contents
+                                    .map(
+                                      (ContentDoc c) => _SpeakerContentTile(
+                                        title: c.title,
+                                        subtitle: c.category.isEmpty
+                                            ? '${AppStrings.byAuthor} ${c.speaker}'
+                                            : c.category,
+                                        onTap: () => controller.onContentTap(c),
+                                      ),
+                                    )
+                                    .toList(),
+                              ),
+                            ],
                           ],
                         ),
                       ),
@@ -462,6 +485,79 @@ class _SpeakerSessionTile extends StatelessWidget {
                           BlendMode.srcIn,
                         ),
                 ),
+              ),
+            ),
+            SizedBox(width: context.wp(0.032)),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  AppTextWidget(
+                    title,
+                    fontSize: context.sp(0.032),
+                    fontWeight: FontWeight.w500,
+                    color: const Color(0xFF64779A),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  if (subtitle.isNotEmpty) ...<Widget>[
+                    SizedBox(height: context.hp(0.0035)),
+                    AppTextWidget(
+                      subtitle,
+                      fontSize: context.sp(0.024),
+                      color: AppColors.textSecondary,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            SizedBox(width: context.wp(0.018)),
+            Icon(
+              Icons.arrow_forward_ios_rounded,
+              size: context.wp(0.043),
+              color: AppColors.textPrimary,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _SpeakerContentTile extends StatelessWidget {
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+
+  const _SpeakerContentTile({
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(14),
+      child: Container(
+        margin: EdgeInsets.only(bottom: context.hp(0.012)),
+        padding: EdgeInsets.symmetric(vertical: context.hp(0.003)),
+        child: Row(
+          children: <Widget>[
+            Container(
+              width: context.wp(0.092),
+              height: context.wp(0.092),
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                color: AppColors.softCoralBackground,
+              ),
+              child: Icon(
+                Icons.menu_book_rounded,
+                size: context.wp(0.042),
+                color: AppColors.dustyRose,
               ),
             ),
             SizedBox(width: context.wp(0.032)),

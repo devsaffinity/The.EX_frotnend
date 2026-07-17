@@ -32,6 +32,7 @@ class AppStrings {
   static const String noContentYet = 'No content available yet';
   static const String noSavedContentYet = 'No saved content yet';
   static const String byAuthor = 'By';
+  static const String contentsLabel = 'Contents';
   static const String preparingPdf = 'Preparing PDF…';
   // Community option feedback.
   static const String allMarkedRead = 'All channels marked as read';
