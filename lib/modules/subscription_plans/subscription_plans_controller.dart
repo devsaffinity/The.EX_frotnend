@@ -42,6 +42,10 @@ class SubscriptionPlansController extends GetxController {
       arguments: plans[selectedPlanIndex.value],
     );
   }
+
+  void skipToHome() {
+    Get.offAllNamed(AppRoutes.home);
+  }
 }
 
 class SubscriptionPlanModel {

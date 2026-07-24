@@ -4,6 +4,7 @@ import 'package:gathera/constants/app_strings.dart';
 import 'package:gathera/extension/extension.dart';
 import 'package:gathera/modules/subscription_plans/subscription_plans_controller.dart';
 import 'package:gathera/widgets/app_text_widget.dart';
+import 'package:gathera/widgets/skip_button.dart';
 import 'package:get/get.dart';
 
 class SubscriptionPlansScreen extends GetView<SubscriptionPlansController> {
@@ -20,6 +21,11 @@ class SubscriptionPlansScreen extends GetView<SubscriptionPlansController> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               SizedBox(height: context.hp(0.01)),
+              Align(
+                alignment: Alignment.centerRight,
+                child: SkipButton(onTap: controller.skipToHome),
+              ),
+              SizedBox(height: context.hp(0.006)),
               AppTextWidget(
                 AppStrings.subscriptionPlans,
                 fontSize: context.sp(0.047),

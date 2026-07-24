@@ -112,6 +112,19 @@ class PurchaseService extends GetxService {
     }
   }
 
+  /// The store's subscription-management URL for the current user (used to
+  /// cancel/manage the plan). Null on the Test Store or when unavailable.
+  Future<String?> managementUrl() async {
+    if (!RevenueCatConfig.isConfigured) {
+      return null;
+    }
+    try {
+      return (await Purchases.getCustomerInfo()).managementURL;
+    } catch (_) {
+      return null;
+    }
+  }
+
   /// Re-syncs previously bought entitlements. Returns true if premium is active.
   Future<bool> restore() async {
     if (!RevenueCatConfig.isConfigured) {

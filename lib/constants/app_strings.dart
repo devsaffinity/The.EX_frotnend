@@ -44,6 +44,17 @@ class AppStrings {
   static const String paywallFeatureTwo = 'Save favourites & download as PDF';
   static const String paywallFeatureThree = 'New content added regularly';
   static const String subscribe = 'Subscribe';
+  static const String skip = 'Skip';
+  static const String cancelSubscription = 'Cancel Subscription';
+  static const String noActiveSubscription2 =
+      'You have no active subscription.';
+  static const String cancelSubscriptionTitle = 'Cancel Subscription';
+  static const String cancelSubscriptionBody =
+      'Subscriptions are managed by the app store. You\'ll be taken there to '
+      'cancel or manage your plan.';
+  static const String manageInStore = 'Manage in Store';
+  static const String couldNotOpenStore =
+      'Could not open subscription management.';
   static const String restorePurchases = 'Restore Purchases';
   static const String plansUnavailable =
       'Plans are being set up. Please check back soon.';

@@ -139,6 +139,8 @@ class ProfileScreen extends GetView<ProfileController> {
                           // ? controller.openMyTickets
                           : item.title == AppStrings.subscription
                           ? controller.openSubscription
+                          : item.title == AppStrings.cancelSubscription
+                          ? controller.openCancelSubscription
                           : item.title == AppStrings.bookedSessions
                           ? controller.openSavedSessions
                           : item.title == AppStrings.savedContent

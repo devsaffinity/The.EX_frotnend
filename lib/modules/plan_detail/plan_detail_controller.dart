@@ -38,9 +38,7 @@ class PlanDetailController extends GetxController {
       return;
     }
     Get.dialog<void>(
-      ContinueSecurePaymentDialog(
-        onContinue: _startSubscriptionFlow,
-      ),
+      ContinueSecurePaymentDialog(onContinue: _startSubscriptionFlow),
       barrierDismissible: true,
     );
   }
@@ -64,6 +62,10 @@ class PlanDetailController extends GetxController {
         barrierDismissible: true,
       );
     });
+  }
+
+  void skipToHome() {
+    Get.offAllNamed(AppRoutes.home);
   }
 
   void onShowFailureTap() {

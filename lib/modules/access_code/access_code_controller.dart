@@ -1,6 +1,7 @@
 import 'package:gathera/data/firestore_service.dart';
 import 'package:gathera/routes/app_routes.dart';
 import 'package:gathera/services/community_path_service.dart';
+import 'package:gathera/services/purchase_service.dart';
 import 'package:get/get.dart';
 
 class AccessCodeController extends GetxController {
@@ -31,6 +32,11 @@ class AccessCodeController extends GetxController {
         isSaving.value = false;
       }
     }
-    Get.toNamed(AppRoutes.membershipPage);
+    // Already-subscribed users skip the subscription onboarding entirely.
+    if (PurchaseService.to.isPremium.value) {
+      Get.offAllNamed(AppRoutes.home);
+    } else {
+      Get.toNamed(AppRoutes.membershipPage);
+    }
   }
 }

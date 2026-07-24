@@ -7,6 +7,7 @@ import 'package:gathera/extension/extension.dart';
 import 'package:gathera/modules/membership/membership_controller.dart';
 import 'package:gathera/widgets/app_back_button.dart';
 import 'package:gathera/widgets/app_text_widget.dart';
+import 'package:gathera/widgets/skip_button.dart';
 import 'package:get/get.dart';
 
 class MembershipScreen extends GetView<MembershipController> {
@@ -36,6 +37,8 @@ class MembershipScreen extends GetView<MembershipController> {
                     fontWeight: FontWeight.w500,
                     color: AppColors.textPrimary,
                   ),
+                  const Spacer(),
+                  SkipButton(onTap: controller.skipToHome),
                 ],
               ),
               SizedBox(height: context.hp(0.045)),

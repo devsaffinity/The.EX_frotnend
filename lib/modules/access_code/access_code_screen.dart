@@ -144,10 +144,7 @@ class _PathTile extends StatelessWidget {
             SizedBox(
               width: context.wp(0.12),
               height: context.wp(0.12),
-              child: Image.asset(
-                imagePath,
-                fit: BoxFit.contain,
-              ),
+              child: Image.asset(imagePath, fit: BoxFit.contain),
             ),
             SizedBox(width: context.wp(0.032)),
             Expanded(

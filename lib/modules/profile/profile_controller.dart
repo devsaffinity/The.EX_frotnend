@@ -1,7 +1,9 @@
 import 'dart:async';
 
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:gathera/constants/app_assets.dart';
+import 'package:gathera/constants/app_colors.dart';
 import 'package:gathera/constants/app_strings.dart';
 import 'package:gathera/data/firestore_service.dart';
 import 'package:gathera/data/models/app_user.dart';
@@ -24,8 +26,11 @@ import 'package:gathera/modules/saved_sessions/saved_sessions_binding.dart';
 import 'package:gathera/modules/saved_sessions/saved_sessions_screen.dart';
 import 'package:gathera/modules/subscription/subscription_binding.dart';
 import 'package:gathera/modules/subscription/subscription_screen.dart';
+import 'package:gathera/services/purchase_service.dart';
+import 'package:gathera/widgets/app_text_widget.dart';
 import 'package:gathera/widgets/logout_dialog_widget.dart';
 import 'package:gathera/routes/app_routes.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class ProfileController extends GetxController {
   final RxInt currentNavIndex = 4.obs;
@@ -75,6 +80,10 @@ class ProfileController extends GetxController {
     // ),
     ProfileOptionModel(
       title: AppStrings.subscription,
+      iconPath: AppAssets.profileSubscription,
+    ),
+    ProfileOptionModel(
+      title: AppStrings.cancelSubscription,
       iconPath: AppAssets.profileSubscription,
     ),
     ProfileOptionModel(
@@ -137,7 +146,90 @@ class ProfileController extends GetxController {
   }
 
   void openSavedContent() {
-    Get.toNamed(AppRoutes.savedContent);
+    // Saved content is part of the paid Content Library; gate it so lapsed /
+    // non-subscribers don't see saved articles.
+    if (PurchaseService.to.isPremium.value) {
+      Get.toNamed(AppRoutes.savedContent);
+    } else {
+      Get.toNamed(AppRoutes.paywall);
+    }
+  }
+
+  Future<void> openCancelSubscription() async {
+    if (!PurchaseService.to.isPremium.value) {
+      Get.snackbar(
+        AppStrings.cancelSubscription,
+        AppStrings.noActiveSubscription2,
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: AppColors.actionNavy,
+        colorText: AppColors.white,
+        margin: const EdgeInsets.all(16),
+      );
+      return;
+    }
+    Get.dialog<void>(
+      AlertDialog(
+        backgroundColor: AppColors.white,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        title: AppTextWidget(
+          AppStrings.cancelSubscriptionTitle,
+          fontSize: 18,
+          fontWeight: FontWeight.w600,
+        ),
+        content: AppTextWidget(
+          AppStrings.cancelSubscriptionBody,
+          fontSize: 14,
+          color: AppColors.textSecondary,
+          height: 1.4,
+        ),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Get.back<void>(),
+            child: AppTextWidget(
+              AppStrings.cancel,
+              fontSize: 14,
+              color: AppColors.textSecondary,
+            ),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              Get.back<void>();
+              _openManagement();
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.actionNavy,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(24),
+              ),
+            ),
+            child: AppTextWidget(
+              AppStrings.manageInStore,
+              fontSize: 14,
+              color: AppColors.white,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _openManagement() async {
+    final String? url = await PurchaseService.to.managementUrl();
+    final Uri uri = Uri.parse(
+      url ?? 'https://play.google.com/store/account/subscriptions',
+    );
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } else {
+      Get.snackbar(
+        AppStrings.cancelSubscription,
+        AppStrings.couldNotOpenStore,
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: AppColors.softCoral,
+        colorText: AppColors.white,
+        margin: const EdgeInsets.all(16),
+      );
+    }
   }
 
   // Booked Hotels navigation disabled — module not reachable.
