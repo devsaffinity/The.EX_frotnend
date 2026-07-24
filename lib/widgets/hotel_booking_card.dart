@@ -34,177 +34,181 @@ class HotelBookingCard extends StatelessWidget {
       onTap: onTap,
       borderRadius: BorderRadius.circular(12),
       child: Container(
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.border),
-        boxShadow: <BoxShadow>[
-          BoxShadow(
-            color: AppColors.overlay.withOpacity(0.04),
-            blurRadius: 12,
-            offset: const Offset(0, 6),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Stack(
-            children: <Widget>[
-              ClipRRect(
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
-                child: Image.asset(
-                  imagePath,
-                  width: double.infinity,
-                  height: context.hp(0.18),
-                  fit: BoxFit.cover,
-                ),
-              ),
-              Positioned(
-                left: context.wp(0.025),
-                top: context.hp(0.012),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
-                    Icon(
-                      Icons.star_rounded,
-                      size: context.wp(0.032),
-                      color: AppColors.warning,
-                    ),
-                    SizedBox(width: context.wp(0.006)),
-                    AppTextWidget(
-                      rating,
-                      fontSize: context.sp(0.026),
-                      fontWeight: FontWeight.w400,
-                      color: AppColors.white,
-                    ),
-                  ],
-                ),
-              ),
-              Positioned(
-                right: context.wp(0.025),
-                top: context.hp(0.012),
-                child: InkWell(
-                  onTap: onLikeTap,
-                  borderRadius: BorderRadius.circular(30),
-                  child: Icon(
-                    isLiked ? Icons.favorite_rounded : Icons.favorite_border_rounded,
-                    size: context.wp(0.045),
-                    color: isLiked ? AppColors.softCoral : AppColors.white,
+        decoration: BoxDecoration(
+          color: AppColors.white,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: AppColors.border),
+          boxShadow: <BoxShadow>[
+            BoxShadow(
+              color: AppColors.overlay.withOpacity(0.04),
+              blurRadius: 12,
+              offset: const Offset(0, 6),
+            ),
+          ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Stack(
+              children: <Widget>[
+                ClipRRect(
+                  borderRadius: const BorderRadius.vertical(
+                    top: Radius.circular(12),
+                  ),
+                  child: Image.asset(
+                    imagePath,
+                    width: double.infinity,
+                    height: context.hp(0.18),
+                    fit: BoxFit.cover,
                   ),
                 ),
-              ),
-            ],
-          ),
-          Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: context.wp(0.04),
-              vertical: context.hp(0.012),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Row(
-                  children: <Widget>[
-                    Expanded(
-                      child: AppTextWidget(
-                        name,
-                        fontSize: context.sp(0.038),
-                        fontWeight: FontWeight.w600,
+                Positioned(
+                  left: context.wp(0.025),
+                  top: context.hp(0.012),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      Icon(
+                        Icons.star_rounded,
+                        size: context.wp(0.032),
+                        color: AppColors.warning,
                       ),
-                    ),
-                    RichText(
-                      text: TextSpan(
-                        style: TextStyle(
-                          fontFamily: AppStrings.fontFamily,
-                          color: AppColors.textPrimary,
-                        ),
-                        children: <TextSpan>[
-                          TextSpan(
-                            text: price,
-                            style: TextStyle(
-                              fontSize: context.sp(0.043),
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                          TextSpan(
-                            text: ' / night',
-                            style: TextStyle(
-                              fontSize: context.sp(0.029),
-                              fontWeight: FontWeight.w400,
-                            ),
-                          ),
-                        ],
+                      SizedBox(width: context.wp(0.006)),
+                      AppTextWidget(
+                        rating,
+                        fontSize: context.sp(0.026),
+                        fontWeight: FontWeight.w400,
+                        color: AppColors.white,
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-                SizedBox(height: context.hp(0.008)),
-                Row(
-                  children: <Widget>[
-                    Icon(
-                      Icons.location_on_rounded,
-                      size: context.wp(0.035),
-                      color: AppColors.actionNavy,
+                Positioned(
+                  right: context.wp(0.025),
+                  top: context.hp(0.012),
+                  child: InkWell(
+                    onTap: onLikeTap,
+                    borderRadius: BorderRadius.circular(30),
+                    child: Icon(
+                      isLiked
+                          ? Icons.favorite_rounded
+                          : Icons.favorite_border_rounded,
+                      size: context.wp(0.045),
+                      color: isLiked ? AppColors.softCoral : AppColors.white,
                     ),
-                    SizedBox(width: context.wp(0.008)),
-                    AppTextWidget(
-                      distance,
-                      fontSize: context.sp(0.026),
-                      color: AppColors.textSecondary,
-                    ),
-                    SizedBox(width: context.wp(0.04)),
-                    Icon(
-                      Icons.schedule_rounded,
-                      size: context.wp(0.035),
-                      color: AppColors.actionNavy,
-                    ),
-                    SizedBox(width: context.wp(0.008)),
-                    AppTextWidget(
-                      amenities.first,
-                      fontSize: context.sp(0.026),
-                      color: AppColors.textSecondary,
-                    ),
-                  ],
-                ),
-                SizedBox(height: context.hp(0.008)),
-                Row(
-                  children: <Widget>[
-                    Expanded(
-                      child: Row(
-                        children: <Widget>[
-                          _HotelMeta(
-                            icon: Icons.bed_outlined,
-                            text: amenities.length > 1 ? amenities[1] : '',
-                          ),
-                          SizedBox(width: context.wp(0.035)),
-                          _HotelMeta(
-                            icon: Icons.bathtub_outlined,
-                            text: amenities.length > 2 ? amenities[2] : '',
-                          ),
-                        ],
-                      ),
-                    ),
-                    Container(
-                      width: context.wp(0.075),
-                      height: context.wp(0.075),
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: Border.all(color: AppColors.bg_color),
-                      ),
-                      child: Icon(
-                        Icons.arrow_forward_rounded,
-                        size: context.wp(0.045),
-                        color: AppColors.actionNavy,
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
               ],
             ),
-          ),
-        ],
-      ),
+            Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: context.wp(0.04),
+                vertical: context.hp(0.012),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Row(
+                    children: <Widget>[
+                      Expanded(
+                        child: AppTextWidget(
+                          name,
+                          fontSize: context.sp(0.038),
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      RichText(
+                        text: TextSpan(
+                          style: TextStyle(
+                            fontFamily: AppStrings.fontFamily,
+                            color: AppColors.textPrimary,
+                          ),
+                          children: <TextSpan>[
+                            TextSpan(
+                              text: price,
+                              style: TextStyle(
+                                fontSize: context.sp(0.043),
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            TextSpan(
+                              text: ' / night',
+                              style: TextStyle(
+                                fontSize: context.sp(0.029),
+                                fontWeight: FontWeight.w400,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: context.hp(0.008)),
+                  Row(
+                    children: <Widget>[
+                      Icon(
+                        Icons.location_on_rounded,
+                        size: context.wp(0.035),
+                        color: AppColors.actionNavy,
+                      ),
+                      SizedBox(width: context.wp(0.008)),
+                      AppTextWidget(
+                        distance,
+                        fontSize: context.sp(0.026),
+                        color: AppColors.textSecondary,
+                      ),
+                      SizedBox(width: context.wp(0.04)),
+                      Icon(
+                        Icons.schedule_rounded,
+                        size: context.wp(0.035),
+                        color: AppColors.actionNavy,
+                      ),
+                      SizedBox(width: context.wp(0.008)),
+                      AppTextWidget(
+                        amenities.first,
+                        fontSize: context.sp(0.026),
+                        color: AppColors.textSecondary,
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: context.hp(0.008)),
+                  Row(
+                    children: <Widget>[
+                      Expanded(
+                        child: Row(
+                          children: <Widget>[
+                            _HotelMeta(
+                              icon: Icons.bed_outlined,
+                              text: amenities.length > 1 ? amenities[1] : '',
+                            ),
+                            SizedBox(width: context.wp(0.035)),
+                            _HotelMeta(
+                              icon: Icons.bathtub_outlined,
+                              text: amenities.length > 2 ? amenities[2] : '',
+                            ),
+                          ],
+                        ),
+                      ),
+                      Container(
+                        width: context.wp(0.075),
+                        height: context.wp(0.075),
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          border: Border.all(color: AppColors.bg_color),
+                        ),
+                        child: Icon(
+                          Icons.arrow_forward_rounded,
+                          size: context.wp(0.045),
+                          color: AppColors.actionNavy,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -214,21 +218,14 @@ class _HotelMeta extends StatelessWidget {
   final IconData icon;
   final String text;
 
-  const _HotelMeta({
-    required this.icon,
-    required this.text,
-  });
+  const _HotelMeta({required this.icon, required this.text});
 
   @override
   Widget build(BuildContext context) {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        Icon(
-          icon,
-          size: context.wp(0.033),
-          color: AppColors.textSecondary,
-        ),
+        Icon(icon, size: context.wp(0.033), color: AppColors.textSecondary),
         SizedBox(width: context.wp(0.008)),
         AppTextWidget(
           text,

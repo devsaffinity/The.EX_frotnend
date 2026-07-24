@@ -15,7 +15,7 @@ class AppColors {
   static const Color overlay = Color(0x80000000);
   static const Color pink = Color(0xFFE91E63);
   static const Color blueAccent = Color(0xFF1DA1F2);
-  static const Color scaffoldBackground =Color(0xFFFFFFFF);
+  static const Color scaffoldBackground = Color(0xFFFFFFFF);
   static const Color softBlue = Color(0xFFDDE2FF);
   static const Color softText = Color(0xFF858CAA);
   static const Color divider = Color(0xFFF0F1F7);
@@ -43,17 +43,11 @@ class AppColors {
   static const LinearGradient authButtonGradient = LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
-    colors: <Color>[
-      authButtonStart,
-      authButtonEnd,
-    ],
+    colors: <Color>[authButtonStart, authButtonEnd],
   );
   static const LinearGradient subscriptionGradient = LinearGradient(
     begin: Alignment(-0.32, -0.95),
     end: Alignment(1.0, 1.25),
-    colors: <Color>[
-      dustyRose,
-      subscriptionGradientEnd,
-    ],
+    colors: <Color>[dustyRose, subscriptionGradientEnd],
   );
 }

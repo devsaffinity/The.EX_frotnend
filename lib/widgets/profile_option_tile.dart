@@ -24,18 +24,15 @@ class ProfileOptionTile extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.symmetric(
           horizontal: context.wp(0.045), // 🔥 better side spacing
-          vertical: context.hp(0.016),   // 🔥 more breathing space
+          vertical: context.hp(0.016), // 🔥 more breathing space
         ),
         decoration: BoxDecoration(
           color: AppColors.white,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(
-            color: AppColors.border.withOpacity(0.6),
-          ),
+          border: Border.all(color: AppColors.border.withOpacity(0.6)),
         ),
         child: Row(
           children: <Widget>[
-
             /// 🔹 ICON CIRCLE (IMPROVED)
             Container(
               width: context.wp(0.11),

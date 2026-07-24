@@ -10,10 +10,7 @@ import 'package:get/get.dart';
 class ContinueBookingDialog extends StatelessWidget {
   final VoidCallback onContinue;
 
-  const ContinueBookingDialog({
-    super.key,
-    required this.onContinue,
-  });
+  const ContinueBookingDialog({super.key, required this.onContinue});
 
   @override
   Widget build(BuildContext context) {
@@ -174,10 +171,7 @@ class HotelBookingConfirmedDialog extends StatelessWidget {
 class HotelBookingFailedDialog extends StatelessWidget {
   final VoidCallback onTryAgain;
 
-  const HotelBookingFailedDialog({
-    super.key,
-    required this.onTryAgain,
-  });
+  const HotelBookingFailedDialog({super.key, required this.onTryAgain});
 
   @override
   Widget build(BuildContext context) {
@@ -283,10 +277,7 @@ class _HotelBookingDialogFrame extends StatelessWidget {
                 ),
               ],
             ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: children,
-            ),
+            child: Column(mainAxisSize: MainAxisSize.min, children: children),
           ),
           Positioned(
             top: context.hp(0.012),

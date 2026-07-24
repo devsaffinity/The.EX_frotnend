@@ -54,107 +54,107 @@ class UpdatesCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-          Row(
-            children: <Widget>[
-              Container(
-                padding: EdgeInsets.symmetric(
-                  horizontal: context.wp(0.028),
-                  vertical: context.hp(0.0065),
-                ),
-                decoration: BoxDecoration(
-                  color: tagColor,
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
-                    SvgPicture.asset(
-                      iconPath,
-                      width: context.wp(0.054),
-                      height: context.wp(0.044),
-                    ),
-                    SizedBox(width: context.wp(0.012)),
-                    AppTextWidget(
-                      tag,
-                      fontSize: context.sp(0.029),
-                      fontWeight: FontWeight.w400,
-                      color: tagTextColor,
-                    ),
-                  ],
-                ),
-              ),
-              const Spacer(),
-              AppTextWidget(
-                time,
-                fontSize: context.sp(0.03),
-                color: AppColors.textSecondary,
-              ),
-            ],
-          ),
-          SizedBox(height: context.hp(0.017)),
-          AppTextWidget(
-            title,
-            fontSize: context.sp(0.046),
-            fontWeight: FontWeight.w600,
-            color: AppColors.textPrimary,
-          ),
-          SizedBox(height: context.hp(0.01)),
-          AppTextWidget(
-            body,
-            fontSize: context.sp(0.035),
-            color: AppColors.textPrimary,
-            height: 1.42,
-          ),
-          SizedBox(height: context.hp(0.018)),
-          Row(
-            children: <Widget>[
-              Container(
-                width: context.wp(0.082),
-                height: context.wp(0.082),
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: avatarColor,
-                ),
-                child: Center(
-                  child: AppTextWidget(
-                    initials,
-                    fontSize: context.sp(0.03),
-                    fontWeight: FontWeight.w600,
-                    color: avatarTextColor,
-                  ),
-                ),
-              ),
-              SizedBox(width: context.wp(0.024)),
-              Expanded(
-                child: AppTextWidget(
-                  author,
-                  fontSize: context.sp(0.036),
-                  fontWeight: FontWeight.w400,
-                ),
-              ),
-              InkWell(
-                onTap: onTap,
-                borderRadius: BorderRadius.circular(24),
-                child: Container(
+            Row(
+              children: <Widget>[
+                Container(
                   padding: EdgeInsets.symmetric(
-                    horizontal: context.wp(0.06),
-                    vertical: context.hp(0.01),
+                    horizontal: context.wp(0.028),
+                    vertical: context.hp(0.0065),
                   ),
                   decoration: BoxDecoration(
                     color: tagColor,
-                    borderRadius: BorderRadius.circular(24),
+                    borderRadius: BorderRadius.circular(20),
                   ),
-                  child: AppTextWidget(
-                    AppStrings.readMore,
-                    fontSize: context.sp(0.033),
-                    fontWeight: FontWeight.w400,
-                    color: AppColors.white,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      SvgPicture.asset(
+                        iconPath,
+                        width: context.wp(0.054),
+                        height: context.wp(0.044),
+                      ),
+                      SizedBox(width: context.wp(0.012)),
+                      AppTextWidget(
+                        tag,
+                        fontSize: context.sp(0.029),
+                        fontWeight: FontWeight.w400,
+                        color: tagTextColor,
+                      ),
+                    ],
                   ),
                 ),
-              ),
-            ],
-          ),
-        ],
+                const Spacer(),
+                AppTextWidget(
+                  time,
+                  fontSize: context.sp(0.03),
+                  color: AppColors.textSecondary,
+                ),
+              ],
+            ),
+            SizedBox(height: context.hp(0.017)),
+            AppTextWidget(
+              title,
+              fontSize: context.sp(0.046),
+              fontWeight: FontWeight.w600,
+              color: AppColors.textPrimary,
+            ),
+            SizedBox(height: context.hp(0.01)),
+            AppTextWidget(
+              body,
+              fontSize: context.sp(0.035),
+              color: AppColors.textPrimary,
+              height: 1.42,
+            ),
+            SizedBox(height: context.hp(0.018)),
+            Row(
+              children: <Widget>[
+                Container(
+                  width: context.wp(0.082),
+                  height: context.wp(0.082),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: avatarColor,
+                  ),
+                  child: Center(
+                    child: AppTextWidget(
+                      initials,
+                      fontSize: context.sp(0.03),
+                      fontWeight: FontWeight.w600,
+                      color: avatarTextColor,
+                    ),
+                  ),
+                ),
+                SizedBox(width: context.wp(0.024)),
+                Expanded(
+                  child: AppTextWidget(
+                    author,
+                    fontSize: context.sp(0.036),
+                    fontWeight: FontWeight.w400,
+                  ),
+                ),
+                InkWell(
+                  onTap: onTap,
+                  borderRadius: BorderRadius.circular(24),
+                  child: Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: context.wp(0.06),
+                      vertical: context.hp(0.01),
+                    ),
+                    decoration: BoxDecoration(
+                      color: tagColor,
+                      borderRadius: BorderRadius.circular(24),
+                    ),
+                    child: AppTextWidget(
+                      AppStrings.readMore,
+                      fontSize: context.sp(0.033),
+                      fontWeight: FontWeight.w400,
+                      color: AppColors.white,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
         ),
       ),
     );

@@ -29,8 +29,9 @@ class AppTextWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final double screenWidth = MediaQuery.sizeOf(context).width;
-    final double adaptiveScale =
-        (screenWidth / 390.0).clamp(1.0, 1.08).toDouble();
+    final double adaptiveScale = (screenWidth / 390.0)
+        .clamp(1.0, 1.08)
+        .toDouble();
 
     return Text(
       text,

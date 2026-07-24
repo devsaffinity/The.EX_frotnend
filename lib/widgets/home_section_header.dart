@@ -17,10 +17,14 @@ class HomeSectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final double titleFontSize =
-    (context.screenWidth * 0.039).clamp(14.0, 20.0);
-    final double actionFontSize =
-    (context.screenWidth * 0.028).clamp(11.0, 16.0);
+    final double titleFontSize = (context.screenWidth * 0.039).clamp(
+      14.0,
+      20.0,
+    );
+    final double actionFontSize = (context.screenWidth * 0.028).clamp(
+      11.0,
+      16.0,
+    );
 
     return Row(
       children: <Widget>[

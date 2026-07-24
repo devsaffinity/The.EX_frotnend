@@ -53,10 +53,7 @@ class SuccessPopupWidget extends StatelessWidget {
                 SizedBox(
                   width: context.screenWidth * 0.22,
                   height: context.screenWidth * 0.22,
-                  child: Image.asset(
-                    AppAssets.target,
-                    fit: BoxFit.contain,
-                  ),
+                  child: Image.asset(AppAssets.target, fit: BoxFit.contain),
                 ),
 
                 SizedBox(height: context.screenHeight * 0.022),

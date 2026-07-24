@@ -41,11 +41,7 @@ class CommunityChannelTile extends StatelessWidget {
                 shape: BoxShape.circle,
                 color: iconBackground,
               ),
-              child: Icon(
-                icon,
-                size: context.wp(0.046),
-                color: iconColor,
-              ),
+              child: Icon(icon, size: context.wp(0.046), color: iconColor),
             ),
             SizedBox(width: context.wp(0.03)),
             Expanded(

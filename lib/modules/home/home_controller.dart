@@ -4,6 +4,7 @@ import 'package:gathera/constants/app_assets.dart';
 import 'package:gathera/constants/app_strings.dart';
 import 'package:gathera/data/firestore_service.dart';
 import 'package:gathera/data/models/app_user.dart';
+import 'package:gathera/services/purchase_service.dart';
 import 'package:gathera/data/models/event_doc.dart';
 import 'package:gathera/data/models/session_doc.dart';
 import 'package:gathera/data/models/speaker_doc.dart';
@@ -209,7 +210,12 @@ class HomeController extends GetxController {
   }
 
   void onContentTap() {
-    Get.toNamed(AppRoutes.contentList);
+    // Content Library is a paid feature; unlock via the paywall first.
+    if (PurchaseService.to.isPremium.value) {
+      Get.toNamed(AppRoutes.contentList);
+    } else {
+      Get.toNamed(AppRoutes.paywall);
+    }
   }
 
   void onSpeakerTap(SpeakerDoc speaker) {

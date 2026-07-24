@@ -33,6 +33,23 @@ class AppStrings {
   static const String noSavedContentYet = 'No saved content yet';
   static const String byAuthor = 'By';
   static const String contentsLabel = 'Contents';
+  static const String contentLibraryLockedSubtitle =
+      'Premium · unlock talks & guides';
+  static const String unlock = 'Unlock';
+  // Paywall.
+  static const String unlockContentLibrary = 'Unlock Content Library';
+  static const String paywallSubtitle =
+      'Get unlimited access to expert talks, guides & resources';
+  static const String paywallFeatureOne = 'Full library of expert articles';
+  static const String paywallFeatureTwo = 'Save favourites & download as PDF';
+  static const String paywallFeatureThree = 'New content added regularly';
+  static const String subscribe = 'Subscribe';
+  static const String restorePurchases = 'Restore Purchases';
+  static const String plansUnavailable =
+      'Plans are being set up. Please check back soon.';
+  static const String contentUnlocked = 'Content Library unlocked!';
+  static const String purchasesRestored = 'Purchases restored';
+  static const String noActiveSubscription = 'No active subscription found';
   static const String preparingPdf = 'Preparing PDF…';
   // Community option feedback.
   static const String allMarkedRead = 'All channels marked as read';

@@ -7,6 +7,8 @@ import 'package:gathera/modules/content_detail/content_detail_binding.dart';
 import 'package:gathera/modules/content_detail/content_detail_screen.dart';
 import 'package:gathera/modules/content_list/content_list_binding.dart';
 import 'package:gathera/modules/content_list/content_list_screen.dart';
+import 'package:gathera/modules/paywall/paywall_binding.dart';
+import 'package:gathera/modules/paywall/paywall_screen.dart';
 import 'package:gathera/modules/saved_content/saved_content_binding.dart';
 import 'package:gathera/modules/saved_content/saved_content_screen.dart';
 import 'package:gathera/modules/community_chat/community_chat_binding.dart';
@@ -251,6 +253,11 @@ class AppPages {
       name: AppRoutes.savedContent,
       page: SavedContentScreen.new,
       binding: SavedContentBinding(),
+    ),
+    GetPage<PaywallScreen>(
+      name: AppRoutes.paywall,
+      page: PaywallScreen.new,
+      binding: PaywallBinding(),
     ),
   ];
 }

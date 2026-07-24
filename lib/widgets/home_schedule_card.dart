@@ -30,10 +30,7 @@ class HomeScheduleCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppColors.white,
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            color: AppColors.actionNavy,
-            width: 1,
-          ),
+          border: Border.all(color: AppColors.actionNavy, width: 1),
         ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -61,11 +58,7 @@ class HomeScheduleCard extends StatelessWidget {
               ),
             ),
 
-            Container(
-              width: 1,
-              height: 42,
-              color: AppColors.divider,
-            ),
+            Container(width: 1, height: 42, color: AppColors.divider),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
@@ -99,10 +92,7 @@ class HomeScheduleCard extends StatelessWidget {
               decoration: BoxDecoration(
                 color: AppColors.white,
                 borderRadius: BorderRadius.circular(999),
-                border: Border.all(
-                  color: AppColors.actionNavy,
-                  width: 1.4,
-                ),
+                border: Border.all(color: AppColors.actionNavy, width: 1.4),
               ),
               child: AppTextWidget(
                 tag,

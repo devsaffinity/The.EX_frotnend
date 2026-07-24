@@ -39,10 +39,7 @@ class NotificationItemCard extends StatelessWidget {
               iconPath,
               width: context.wp(0.031),
               height: context.wp(0.031),
-              colorFilter: ColorFilter.mode(
-                iconColor,
-                BlendMode.srcIn,
-              ),
+              colorFilter: ColorFilter.mode(iconColor, BlendMode.srcIn),
             ),
           ),
         ),

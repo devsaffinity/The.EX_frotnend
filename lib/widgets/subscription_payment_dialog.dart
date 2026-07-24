@@ -10,10 +10,7 @@ import 'package:get/get.dart';
 class ContinueSecurePaymentDialog extends StatelessWidget {
   final VoidCallback onContinue;
 
-  const ContinueSecurePaymentDialog({
-    super.key,
-    required this.onContinue,
-  });
+  const ContinueSecurePaymentDialog({super.key, required this.onContinue});
 
   @override
   Widget build(BuildContext context) {
@@ -89,10 +86,7 @@ class ContinueSecurePaymentDialog extends StatelessWidget {
 class SubscriptionActivatedDialog extends StatelessWidget {
   final VoidCallback onGoHome;
 
-  const SubscriptionActivatedDialog({
-    super.key,
-    required this.onGoHome,
-  });
+  const SubscriptionActivatedDialog({super.key, required this.onGoHome});
 
   @override
   Widget build(BuildContext context) {
@@ -149,10 +143,7 @@ class SubscriptionActivatedDialog extends StatelessWidget {
 class SubscriptionFailedDialog extends StatelessWidget {
   final VoidCallback onTryAgain;
 
-  const SubscriptionFailedDialog({
-    super.key,
-    required this.onTryAgain,
-  });
+  const SubscriptionFailedDialog({super.key, required this.onTryAgain});
 
   @override
   Widget build(BuildContext context) {
@@ -260,10 +251,7 @@ class _SubscriptionDialogFrame extends StatelessWidget {
                 ),
               ],
             ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: children,
-            ),
+            child: Column(mainAxisSize: MainAxisSize.min, children: children),
           ),
           Positioned(
             top: context.hp(0.012),

@@ -8,6 +8,7 @@ import 'package:gathera/data/models/speaker_doc.dart';
 import 'package:gathera/extension/extension.dart';
 import 'package:gathera/modules/home/home_controller.dart';
 import 'package:gathera/modules/home/home_model.dart';
+import 'package:gathera/services/purchase_service.dart';
 import 'package:gathera/widgets/app_text_widget.dart';
 import 'package:gathera/widgets/home_bottom_nav.dart';
 // Quick-action cards (Buy Ticket / Book Hotel) hidden.
@@ -97,7 +98,12 @@ class HomeScreen extends GetView<HomeController> {
                   ? const _NewUserEventCard()
                   : _HomeCountdownCard(daysLeft: controller.daysLeft),
               SizedBox(height: context.hp(0.012)),
-              _HomeContentCard(onTap: controller.onContentTap),
+              Obx(
+                () => _HomeContentCard(
+                  onTap: controller.onContentTap,
+                  locked: !PurchaseService.to.isPremium.value,
+                ),
+              ),
               // Buy Ticket / Book Hotel quick-action cards hidden.
               // Row(
               //   children: List<Widget>.generate(
@@ -198,8 +204,9 @@ class HomeScreen extends GetView<HomeController> {
 
 class _HomeContentCard extends StatelessWidget {
   final VoidCallback onTap;
+  final bool locked;
 
-  const _HomeContentCard({required this.onTap});
+  const _HomeContentCard({required this.onTap, this.locked = false});
 
   @override
   Widget build(BuildContext context) {
@@ -217,24 +224,50 @@ class _HomeContentCard extends StatelessWidget {
         ),
         child: Row(
           children: <Widget>[
-            Container(
-              width: context.wp(0.12),
-              height: context.wp(0.12),
-              decoration: const BoxDecoration(
-                shape: BoxShape.circle,
-                color: AppColors.actionNavy,
-              ),
-              child: Center(
-                child: SvgPicture.asset(
-                  AppAssets.solarLibrary,
-                  width: context.wp(0.055),
-                  height: context.wp(0.055),
-                  colorFilter: const ColorFilter.mode(
-                    AppColors.white,
-                    BlendMode.srcIn,
+            Stack(
+              clipBehavior: Clip.none,
+              children: <Widget>[
+                Container(
+                  width: context.wp(0.12),
+                  height: context.wp(0.12),
+                  decoration: const BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: AppColors.actionNavy,
+                  ),
+                  child: Center(
+                    child: SvgPicture.asset(
+                      AppAssets.solarLibrary,
+                      width: context.wp(0.055),
+                      height: context.wp(0.055),
+                      colorFilter: const ColorFilter.mode(
+                        AppColors.white,
+                        BlendMode.srcIn,
+                      ),
+                    ),
                   ),
                 ),
-              ),
+                if (locked)
+                  Positioned(
+                    right: -context.wp(0.005),
+                    bottom: -context.wp(0.005),
+                    child: Container(
+                      padding: EdgeInsets.all(context.wp(0.01)),
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: AppColors.dustyRose,
+                        border: Border.all(
+                          color: const Color(0xFFFEFBF4),
+                          width: 1.5,
+                        ),
+                      ),
+                      child: Icon(
+                        Icons.lock_rounded,
+                        size: context.wp(0.03),
+                        color: AppColors.white,
+                      ),
+                    ),
+                  ),
+              ],
             ),
             SizedBox(width: context.wp(0.035)),
             Expanded(
@@ -249,7 +282,9 @@ class _HomeContentCard extends StatelessWidget {
                   ),
                   SizedBox(height: context.hp(0.004)),
                   AppTextWidget(
-                    AppStrings.contentLibrarySubtitle,
+                    locked
+                        ? AppStrings.contentLibraryLockedSubtitle
+                        : AppStrings.contentLibrarySubtitle,
                     fontSize: context.sp(0.03),
                     color: AppColors.textSecondary,
                   ),
@@ -258,14 +293,16 @@ class _HomeContentCard extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: <Widget>[
                       AppTextWidget(
-                        AppStrings.browse,
+                        locked ? AppStrings.unlock : AppStrings.browse,
                         fontSize: context.sp(0.03),
                         fontWeight: FontWeight.w600,
                         color: AppColors.actionNavy,
                       ),
                       SizedBox(width: context.wp(0.012)),
                       Icon(
-                        Icons.arrow_forward_rounded,
+                        locked
+                            ? Icons.lock_open_rounded
+                            : Icons.arrow_forward_rounded,
                         size: context.wp(0.04),
                         color: AppColors.actionNavy,
                       ),

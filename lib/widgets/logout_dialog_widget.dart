@@ -5,10 +5,12 @@ import 'package:gathera/constants/app_colors.dart';
 import 'package:gathera/constants/app_strings.dart';
 import 'package:gathera/extension/extension.dart';
 import 'package:gathera/routes/app_routes.dart';
+import 'package:gathera/services/purchase_service.dart';
 import 'package:gathera/widgets/app_text_widget.dart';
 import 'package:get/get.dart';
 
 Future<void> _logout() async {
+  await PurchaseService.to.logoutUser();
   await FirebaseAuth.instance.signOut();
   Get.offAllNamed(AppRoutes.login);
 }

@@ -19,7 +19,8 @@ class LoginScreen extends GetView<LoginController> {
           padding: context.symmetricPadding(horizontal: 0.055, vertical: 0.02),
           child: ConstrainedBox(
             constraints: BoxConstraints(
-              minHeight: context.screenHeight -
+              minHeight:
+                  context.screenHeight -
                   MediaQuery.of(context).padding.vertical -
                   context.hp(0.04),
             ),

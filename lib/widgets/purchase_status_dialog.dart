@@ -10,10 +10,7 @@ import 'package:get/get.dart';
 class ContinuePaymentDialog extends StatelessWidget {
   final VoidCallback onContinue;
 
-  const ContinuePaymentDialog({
-    super.key,
-    required this.onContinue,
-  });
+  const ContinuePaymentDialog({super.key, required this.onContinue});
 
   @override
   Widget build(BuildContext context) {
@@ -121,10 +118,7 @@ class CheckingPaymentDialog extends StatelessWidget {
 class PurchaseConfirmedDialog extends StatelessWidget {
   final VoidCallback onViewEventDetails;
 
-  const PurchaseConfirmedDialog({
-    super.key,
-    required this.onViewEventDetails,
-  });
+  const PurchaseConfirmedDialog({super.key, required this.onViewEventDetails});
 
   @override
   Widget build(BuildContext context) {
@@ -180,10 +174,7 @@ class PurchaseConfirmedDialog extends StatelessWidget {
 class PurchaseFailedDialog extends StatelessWidget {
   final VoidCallback onTryAgain;
 
-  const PurchaseFailedDialog({
-    super.key,
-    required this.onTryAgain,
-  });
+  const PurchaseFailedDialog({super.key, required this.onTryAgain});
 
   @override
   Widget build(BuildContext context) {
@@ -261,10 +252,7 @@ class _PurchaseDialogFrame extends StatelessWidget {
   final List<Widget> children;
   final bool showClose;
 
-  const _PurchaseDialogFrame({
-    required this.children,
-    this.showClose = false,
-  });
+  const _PurchaseDialogFrame({required this.children, this.showClose = false});
 
   @override
   Widget build(BuildContext context) {
@@ -294,10 +282,7 @@ class _PurchaseDialogFrame extends StatelessWidget {
                 ),
               ],
             ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: children,
-            ),
+            child: Column(mainAxisSize: MainAxisSize.min, children: children),
           ),
           if (showClose)
             Positioned(

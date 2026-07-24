@@ -36,4 +36,5 @@ abstract class AppRoutes {
   static const String contentList = '/content-list';
   static const String contentDetail = '/content-detail';
   static const String savedContent = '/saved-content';
+  static const String paywall = '/paywall';
 }

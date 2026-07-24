@@ -5,6 +5,7 @@ import 'package:gathera/data/firestore_service.dart';
 import 'package:gathera/data/models/app_user.dart';
 import 'package:gathera/routes/app_routes.dart';
 import 'package:gathera/services/community_path_service.dart';
+import 'package:gathera/services/purchase_service.dart';
 import 'package:get/get.dart';
 
 class LoginController extends GetxController {
@@ -44,10 +45,11 @@ class LoginController extends GetxController {
 
     isLoading.value = true;
     try {
-      await _auth.signInWithEmailAndPassword(
-        email: email,
-        password: password,
-      );
+      await _auth.signInWithEmailAndPassword(email: email, password: password);
+      final String? uid = _auth.currentUser?.uid;
+      if (uid != null) {
+        await PurchaseService.to.loginUser(uid);
+      }
       // First login shows the community-path selection once; afterwards the
       // saved path is loaded and the user goes straight to home.
       final AppUser? user = await FirestoreService.to.fetchCurrentUser();
