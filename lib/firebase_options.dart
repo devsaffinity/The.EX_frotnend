@@ -51,18 +51,17 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyDn43PE4QAHZPj_4XTEEatgUcYvDK8fWGY',
-    appId: '1:488067368085:android:46bea9b6a4b97bb864079c',
+    appId: '1:488067368085:android:a0e5359c4cfba1dd64079c',
     messagingSenderId: '488067368085',
     projectId: 'theex-community',
     storageBucket: 'theex-community.firebasestorage.app',
   );
-
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyDnvFAdsTsBbRsurPjRDKoqteCxhDDD8Rg',
-    appId: '1:488067368085:ios:7f74337a0d97f2e964079c',
+    appId: '1:488067368085:ios:073f07702170a43d64079c',
     messagingSenderId: '488067368085',
     projectId: 'theex-community',
     storageBucket: 'theex-community.firebasestorage.app',
-    iosBundleId: 'com.example.gathera',
+    iosBundleId: 'com.gathera.app',
   );
 }
