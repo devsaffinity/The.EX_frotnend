@@ -108,13 +108,13 @@ class PlanDetailScreen extends GetView<PlanDetailController> {
                             ),
                             SizedBox(height: context.hp(0.01)),
                             AppTextWidget(
-                              AppStrings.totalAmountValue,
+                              controller.totalAmount,
                               fontSize: context.sp(0.06),
                               fontWeight: FontWeight.w700,
                             ),
                             SizedBox(height: context.hp(0.008)),
                             AppTextWidget(
-                              AppStrings.renewsMonthlyCancelAnytime,
+                              controller.renewalNote,
                               fontSize: context.sp(0.032),
                               fontWeight: FontWeight.w400,
                               color: AppColors.textPrimary,
@@ -157,25 +157,42 @@ class PlanDetailScreen extends GetView<PlanDetailController> {
                   },
                 ),
               ),
-              SizedBox(
-                width: double.infinity,
-                height: context.hp(0.066),
-                child: ElevatedButton(
-                  onPressed: controller.onProceedToPaymentTap,
-                  onLongPress: controller.onShowFailureTap,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.actionNavy,
-                    elevation: 0,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(32),
+              Obx(
+                () => SizedBox(
+                  width: double.infinity,
+                  height: context.hp(0.066),
+                  child: ElevatedButton(
+                    onPressed: controller.isPurchasing.value
+                        ? null
+                        : controller.onProceedToPaymentTap,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.actionNavy,
+                      disabledBackgroundColor: AppColors.actionNavy.withValues(
+                        alpha: 0.5,
+                      ),
+                      elevation: 0,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(32),
+                      ),
                     ),
-                  ),
-                  child: AppTextWidget(
-                    AppStrings.proceedToPayment,
-                    fontSize: context.sp(0.041),
-                    fontWeight: FontWeight.w500,
-                    color: AppColors.white,
-                    textAlign: TextAlign.center,
+                    child: controller.isPurchasing.value
+                        ? SizedBox(
+                            width: context.wp(0.05),
+                            height: context.wp(0.05),
+                            child: const CircularProgressIndicator(
+                              strokeWidth: 2,
+                              valueColor: AlwaysStoppedAnimation<Color>(
+                                AppColors.white,
+                              ),
+                            ),
+                          )
+                        : AppTextWidget(
+                            AppStrings.proceedToPayment,
+                            fontSize: context.sp(0.041),
+                            fontWeight: FontWeight.w500,
+                            color: AppColors.white,
+                            textAlign: TextAlign.center,
+                          ),
                   ),
                 ),
               ),

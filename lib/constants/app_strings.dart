@@ -153,6 +153,10 @@ class AppStrings {
   static const String totalAmountValue = '\$49.20';
   static const String renewsMonthlyCancelAnytime =
       'Renews monthly, cancel anytime';
+  static const String renews = 'Renews';
+  static const String cancelAnytime = 'cancel anytime';
+  static const String oneTimePaymentNote =
+      'One-time payment · lifetime access';
   static const String proceedToPayment = 'Proceed to Payment';
   static const String continueToSecurePayment = 'Continue to Secure\nPayment';
   static const String continueToSecurePaymentBody =
@@ -530,6 +534,21 @@ class AppStrings {
   static const String subscriptionReferenceId = 'SUB-2026-1458';
   static const String changePlan = 'Change Plan';
   static const String renewPlan = 'Renew Plan';
+  // Real subscription-status labels (Profile → Subscription).
+  static const String expiresOn = 'Expires on';
+  static const String lifetimeAccessLabel = 'Access';
+  static const String activeLabel = 'Active';
+  static const String trialLabel = 'Trial';
+  static const String cancelledLabel = 'Cancelling';
+  static const String lifetimeAccessValue = 'Lifetime';
+  static const String manageSubscription = 'Manage';
+  static const String manageUnavailable =
+      'Subscription management is not available for this purchase.';
+  static const String noSubscriptionTitle = 'No active subscription';
+  static const String noSubscriptionBody =
+      'You don\'t have a subscription yet. Unlock premium to access the full '
+      'content library and community.';
+  static const String statusLabel = 'Status';
   static const String bookedSessions = 'Booked Sessions';
   static const String bookedHotels = 'Booked Hotels';
   static const String notificationsSetting = 'Notification Settings';

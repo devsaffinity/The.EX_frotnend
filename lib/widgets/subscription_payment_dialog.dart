@@ -143,7 +143,14 @@ class SubscriptionActivatedDialog extends StatelessWidget {
 class SubscriptionFailedDialog extends StatelessWidget {
   final VoidCallback onTryAgain;
 
-  const SubscriptionFailedDialog({super.key, required this.onTryAgain});
+  /// Optional store/RevenueCat error to show instead of the generic body.
+  final String? message;
+
+  const SubscriptionFailedDialog({
+    super.key,
+    required this.onTryAgain,
+    this.message,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -163,7 +170,7 @@ class SubscriptionFailedDialog extends StatelessWidget {
         ),
         SizedBox(height: context.hp(0.01)),
         AppTextWidget(
-          AppStrings.subscriptionFailedBody,
+          message ?? AppStrings.subscriptionFailedBody,
           fontSize: context.sp(0.031),
           fontWeight: FontWeight.w400,
           color: AppColors.textPrimary,
@@ -245,7 +252,7 @@ class _SubscriptionDialogFrame extends StatelessWidget {
               borderRadius: BorderRadius.circular(8),
               boxShadow: <BoxShadow>[
                 BoxShadow(
-                  color: AppColors.overlay.withOpacity(0.12),
+                  color: AppColors.overlay.withValues(alpha: 0.12),
                   blurRadius: 18,
                   offset: const Offset(0, 8),
                 ),

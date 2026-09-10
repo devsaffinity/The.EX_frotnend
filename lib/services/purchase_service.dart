@@ -138,6 +138,167 @@ class PurchaseService extends GetxService {
     }
   }
 
+  /// The active subscription/entitlement for the current user, resolved into a
+  /// UI-friendly snapshot (plan name, price, renewal date, auto-renew state).
+  /// Returns null when nothing is active or the SDK isn't configured.
+  Future<SubscriptionStatus?> subscriptionStatus() async {
+    if (!RevenueCatConfig.isConfigured) {
+      return null;
+    }
+    try {
+      final CustomerInfo info = await Purchases.getCustomerInfo();
+      final Map<String, EntitlementInfo> active = info.entitlements.active;
+      if (active.isEmpty) {
+        return null;
+      }
+      // Prefer the configured entitlement; otherwise take any active one.
+      final EntitlementInfo ent =
+          active[RevenueCatConfig.entitlementId] ?? active.values.first;
+
+      // Try to enrich with store metadata (price + human label) by matching
+      // the purchased product to a package in the current offering.
+      String priceString = '';
+      String planLabel = _labelFromProductId(ent.productIdentifier);
+      String durationLabel = _durationFromProductId(ent.productIdentifier);
+      try {
+        final Offerings offerings = await Purchases.getOfferings();
+        for (final Package p
+            in offerings.current?.availablePackages ?? <Package>[]) {
+          final String id = p.storeProduct.identifier;
+          if (id == ent.productIdentifier ||
+              ent.productIdentifier.startsWith(id) ||
+              id.startsWith(ent.productIdentifier)) {
+            priceString = p.storeProduct.priceString;
+            planLabel = packageTitle(p);
+            durationLabel = packageDuration(p);
+            break;
+          }
+        }
+      } catch (_) {
+        // Offerings unreachable — fall back to the product-id derived labels.
+      }
+
+      return SubscriptionStatus(
+        isActive: ent.isActive,
+        productIdentifier: ent.productIdentifier,
+        planLabel: planLabel,
+        priceString: priceString,
+        durationLabel: durationLabel,
+        expirationDate: _parseDate(ent.expirationDate),
+        willRenew: ent.willRenew,
+        isLifetime: ent.expirationDate == null,
+        isTrial: ent.periodType == PeriodType.trial,
+        store: ent.store,
+      );
+    } catch (_) {
+      return null;
+    }
+  }
+
+  static DateTime? _parseDate(String? iso) {
+    if (iso == null || iso.isEmpty) {
+      return null;
+    }
+    return DateTime.tryParse(iso)?.toLocal();
+  }
+
+  static String _labelFromProductId(String id) {
+    final String lower = id.toLowerCase();
+    if (lower.contains('life')) {
+      return 'Lifetime';
+    }
+    if (lower.contains('year') || lower.contains('annual')) {
+      return 'Yearly';
+    }
+    if (lower.contains('quarter') || lower.contains('3month')) {
+      return 'Quarterly';
+    }
+    if (lower.contains('week')) {
+      return 'Weekly';
+    }
+    if (lower.contains('month')) {
+      return 'Monthly';
+    }
+    return 'Premium';
+  }
+
+  static String _durationFromProductId(String id) {
+    switch (_labelFromProductId(id)) {
+      case 'Yearly':
+        return '/ year';
+      case 'Quarterly':
+        return '/ quarter';
+      case 'Weekly':
+        return '/ week';
+      case 'Monthly':
+        return '/ month';
+      default:
+        return '';
+    }
+  }
+
+  // --- Static display helpers (shared by paywall + onboarding) -------------
+
+  /// A clean plan name for [package], preferring the store title and falling
+  /// back to the package type (e.g. "Monthly", "Yearly", "Lifetime").
+  static String packageTitle(Package package) {
+    final String title = package.storeProduct.title;
+    final int paren = title.indexOf('(');
+    final String cleaned = paren > 0 ? title.substring(0, paren).trim() : title;
+    if (cleaned.isNotEmpty) {
+      return cleaned;
+    }
+    switch (package.packageType) {
+      case PackageType.monthly:
+        return 'Monthly';
+      case PackageType.annual:
+        return 'Yearly';
+      case PackageType.weekly:
+        return 'Weekly';
+      case PackageType.threeMonth:
+        return 'Quarterly';
+      case PackageType.sixMonth:
+        return '6 Months';
+      case PackageType.lifetime:
+        return 'Lifetime';
+      default:
+        return 'Premium';
+    }
+  }
+
+  /// The per-period suffix for [package] (e.g. "/ month"). Empty for one-time
+  /// (lifetime) products.
+  static String packageDuration(Package package) {
+    switch (package.packageType) {
+      case PackageType.monthly:
+        return '/ month';
+      case PackageType.annual:
+        return '/ year';
+      case PackageType.weekly:
+        return '/ week';
+      case PackageType.threeMonth:
+        return '/ quarter';
+      case PackageType.sixMonth:
+        return '/ 6 mo';
+      case PackageType.lifetime:
+        return '';
+      default:
+        return '';
+    }
+  }
+
+  /// An optional highlight badge for [package] (annual plans read as the best
+  /// value). Returns null when no badge applies.
+  static String? packageBadge(Package package) {
+    if (package.packageType == PackageType.annual) {
+      return 'Best value';
+    }
+    if (package.packageType == PackageType.lifetime) {
+      return 'One-time';
+    }
+    return null;
+  }
+
   String _messageForCode(PurchasesErrorCode code) {
     switch (code) {
       case PurchasesErrorCode.purchaseNotAllowedError:
@@ -146,12 +307,43 @@ class PurchaseService extends GetxService {
         return 'Your payment is pending. It will unlock once confirmed.';
       case PurchasesErrorCode.productNotAvailableForPurchaseError:
         return 'This plan is not available right now.';
+      case PurchasesErrorCode.productAlreadyPurchasedError:
+        return 'You already own this subscription. Try Restore Purchases.';
       case PurchasesErrorCode.networkError:
         return 'Network error. Please check your connection and try again.';
+      case PurchasesErrorCode.storeProblemError:
+        return 'The app store had a problem. Please try again.';
       default:
         return 'Purchase could not be completed. Please try again.';
     }
   }
+}
+
+/// UI-friendly snapshot of the current user's active subscription.
+class SubscriptionStatus {
+  final bool isActive;
+  final String productIdentifier;
+  final String planLabel;
+  final String priceString;
+  final String durationLabel;
+  final DateTime? expirationDate;
+  final bool willRenew;
+  final bool isLifetime;
+  final bool isTrial;
+  final Store store;
+
+  const SubscriptionStatus({
+    required this.isActive,
+    required this.productIdentifier,
+    required this.planLabel,
+    required this.priceString,
+    required this.durationLabel,
+    required this.expirationDate,
+    required this.willRenew,
+    required this.isLifetime,
+    required this.isTrial,
+    required this.store,
+  });
 }
 
 class PurchaseException implements Exception {

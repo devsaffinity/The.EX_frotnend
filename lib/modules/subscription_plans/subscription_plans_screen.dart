@@ -41,8 +41,30 @@ class SubscriptionPlansScreen extends GetView<SubscriptionPlansController> {
               ),
               SizedBox(height: context.hp(0.03)),
               Expanded(
-                child: Obx(
-                  () => SingleChildScrollView(
+                child: Obx(() {
+                  if (controller.isLoading.value) {
+                    return const Center(
+                      child: CircularProgressIndicator(
+                        color: AppColors.actionNavy,
+                      ),
+                    );
+                  }
+                  if (controller.plans.isEmpty) {
+                    return Center(
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: context.wp(0.06),
+                        ),
+                        child: AppTextWidget(
+                          AppStrings.plansUnavailable,
+                          fontSize: context.sp(0.034),
+                          color: AppColors.textSecondary,
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                    );
+                  }
+                  return SingleChildScrollView(
                     physics: const BouncingScrollPhysics(),
                     child: Column(
                       children: List<Widget>.generate(controller.plans.length, (
@@ -62,27 +84,34 @@ class SubscriptionPlansScreen extends GetView<SubscriptionPlansController> {
                         );
                       }),
                     ),
-                  ),
-                ),
+                  );
+                }),
               ),
-              SizedBox(
-                width: double.infinity,
-                height: context.hp(0.066),
-                child: ElevatedButton(
-                  onPressed: controller.onSubscribeNowTap,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.actionNavy,
-                    elevation: 0,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(32),
+              Obx(
+                () => SizedBox(
+                  width: double.infinity,
+                  height: context.hp(0.066),
+                  child: ElevatedButton(
+                    onPressed: controller.plans.isEmpty
+                        ? null
+                        : controller.onSubscribeNowTap,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.actionNavy,
+                      disabledBackgroundColor: AppColors.actionNavy.withValues(
+                        alpha: 0.5,
+                      ),
+                      elevation: 0,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(32),
+                      ),
                     ),
-                  ),
-                  child: AppTextWidget(
-                    AppStrings.subscribeNow,
-                    fontSize: context.sp(0.041),
-                    fontWeight: FontWeight.w500,
-                    color: AppColors.white,
-                    textAlign: TextAlign.center,
+                    child: AppTextWidget(
+                      AppStrings.subscribeNow,
+                      fontSize: context.sp(0.041),
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.white,
+                      textAlign: TextAlign.center,
+                    ),
                   ),
                 ),
               ),

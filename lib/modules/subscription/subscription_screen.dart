@@ -3,6 +3,7 @@ import 'package:gathera/constants/app_colors.dart';
 import 'package:gathera/constants/app_strings.dart';
 import 'package:gathera/extension/extension.dart';
 import 'package:gathera/modules/subscription/subscription_controller.dart';
+import 'package:gathera/services/purchase_service.dart';
 import 'package:gathera/widgets/app_back_button.dart';
 import 'package:gathera/widgets/app_text_widget.dart';
 import 'package:get/get.dart';
@@ -23,60 +24,85 @@ class SubscriptionScreen extends GetView<SubscriptionController> {
               const _SubscriptionHeader(),
               SizedBox(height: context.hp(0.026)),
               Expanded(
-                child: ListView(
-                  padding: EdgeInsets.zero,
-                  children: <Widget>[
-                    const _PlanOverviewCard(),
-                    SizedBox(height: context.hp(0.018)),
-                    const _BenefitsCard(),
-                    SizedBox(height: context.hp(0.018)),
-                    const _PaymentDetailsCard(),
-                  ],
-                ),
-              ),
-              SizedBox(height: context.hp(0.02)),
-              Row(
-                children: <Widget>[
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: controller.onViewPlansTap,
-                      style: OutlinedButton.styleFrom(
-                        side: const BorderSide(color: AppColors.actionNavy),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(30),
-                        ),
-                        padding: EdgeInsets.symmetric(vertical: context.hp(0.019)),
-                      ),
-                      child: AppTextWidget(
-                        AppStrings.changePlan,
-                        fontSize: context.sp(0.037),
-                        fontWeight: FontWeight.w400,
+                child: Obx(() {
+                  if (controller.isLoading.value) {
+                    return const Center(
+                      child: CircularProgressIndicator(
                         color: AppColors.actionNavy,
                       ),
-                    ),
-                  ),
-                  SizedBox(width: context.wp(0.04)),
-                  Expanded(
-                    child: ElevatedButton(
-                      onPressed: controller.onViewPlansTap,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.actionNavy,
-                        elevation: 0,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(30),
-                        ),
-                        padding: EdgeInsets.symmetric(vertical: context.hp(0.019)),
-                      ),
-                      child: AppTextWidget(
-                        AppStrings.renewPlan,
-                        fontSize: context.sp(0.037),
-                        fontWeight: FontWeight.w400,
-                        color: AppColors.white,
-                      ),
-                    ),
-                  ),
-                ],
+                    );
+                  }
+                  if (!controller.hasSubscription) {
+                    return const _NoSubscriptionState();
+                  }
+                  return ListView(
+                    padding: EdgeInsets.zero,
+                    children: <Widget>[
+                      const _PlanOverviewCard(),
+                      SizedBox(height: context.hp(0.018)),
+                      const _BenefitsCard(),
+                    ],
+                  );
+                }),
               ),
+              SizedBox(height: context.hp(0.02)),
+              Obx(() {
+                if (controller.isLoading.value) {
+                  return const SizedBox.shrink();
+                }
+                if (!controller.hasSubscription) {
+                  return _PrimaryButton(
+                    label: AppStrings.viewPlans,
+                    onTap: controller.onViewPlansTap,
+                  );
+                }
+                return Row(
+                  children: <Widget>[
+                    Expanded(
+                      child: OutlinedButton(
+                        onPressed: controller.onManageTap,
+                        style: OutlinedButton.styleFrom(
+                          side: const BorderSide(color: AppColors.actionNavy),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(30),
+                          ),
+                          padding: EdgeInsets.symmetric(
+                            vertical: context.hp(0.019),
+                          ),
+                        ),
+                        child: AppTextWidget(
+                          AppStrings.manageSubscription,
+                          fontSize: context.sp(0.037),
+                          fontWeight: FontWeight.w400,
+                          color: AppColors.actionNavy,
+                        ),
+                      ),
+                    ),
+                    SizedBox(width: context.wp(0.04)),
+                    Expanded(
+                      child: ElevatedButton(
+                        onPressed: controller.onViewPlansTap,
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppColors.actionNavy,
+                          elevation: 0,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(30),
+                          ),
+                          padding: EdgeInsets.symmetric(
+                            vertical: context.hp(0.019),
+                          ),
+                        ),
+                        child: AppTextWidget(
+                          AppStrings.changePlan,
+                          fontSize: context.sp(0.037),
+                          fontWeight: FontWeight.w400,
+                          color: AppColors.white,
+                        ),
+                      ),
+                    ),
+                  ],
+                );
+              }),
             ],
           ),
         ),
@@ -104,11 +130,19 @@ class _SubscriptionHeader extends StatelessWidget {
   }
 }
 
-class _PlanOverviewCard extends StatelessWidget {
+class _PlanOverviewCard extends GetView<SubscriptionController> {
   const _PlanOverviewCard();
 
   @override
   Widget build(BuildContext context) {
+    final SubscriptionStatus? s = controller.status.value;
+    final String bigLabel = (s == null || s.priceString.isEmpty)
+        ? (s?.planLabel ?? AppStrings.premium)
+        : s.priceString;
+    final String smallLabel = (s == null || s.priceString.isEmpty)
+        ? ''
+        : s.durationLabel;
+
     return Container(
       width: double.infinity,
       padding: EdgeInsets.symmetric(
@@ -132,7 +166,7 @@ class _PlanOverviewCard extends StatelessWidget {
                     vertical: context.hp(0.005),
                   ),
                   decoration: BoxDecoration(
-                    color: AppColors.white.withOpacity(0.95),
+                    color: AppColors.white.withValues(alpha: 0.95),
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: AppTextWidget(
@@ -144,35 +178,40 @@ class _PlanOverviewCard extends StatelessWidget {
                 ),
               ),
               SizedBox(width: context.wp(0.03)),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: <Widget>[
-                  AppTextWidget(
-                    AppStrings.subscriptionPrice,
-                    fontSize: context.sp(0.062),
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.white,
-                  ),
-                  AppTextWidget(
-                    AppStrings.perMonthLabel,
-                    fontSize: context.sp(0.031),
-                    fontWeight: FontWeight.w400,
-                    color: AppColors.white,
-                  ),
-                ],
+              Flexible(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: <Widget>[
+                    AppTextWidget(
+                      bigLabel,
+                      fontSize: context.sp(0.062),
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.white,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    if (smallLabel.isNotEmpty)
+                      AppTextWidget(
+                        smallLabel,
+                        fontSize: context.sp(0.031),
+                        fontWeight: FontWeight.w400,
+                        color: AppColors.white,
+                      ),
+                  ],
+                ),
               ),
             ],
           ),
           SizedBox(height: context.hp(0.02)),
           AppTextWidget(
-            AppStrings.premium,
+            s?.planLabel ?? AppStrings.premium,
             fontSize: context.sp(0.05),
             fontWeight: FontWeight.w500,
             color: AppColors.white,
           ),
           SizedBox(height: context.hp(0.004)),
           AppTextWidget(
-            'Full access · All features',
+            AppStrings.fullAccessFeatures,
             fontSize: context.sp(0.031),
             fontWeight: FontWeight.w400,
             color: AppColors.white,
@@ -181,7 +220,7 @@ class _PlanOverviewCard extends StatelessWidget {
           Container(
             width: double.infinity,
             height: 1,
-            color: AppColors.white.withOpacity(0.45),
+            color: AppColors.white.withValues(alpha: 0.45),
           ),
           SizedBox(height: context.hp(0.024)),
           Row(
@@ -191,13 +230,15 @@ class _PlanOverviewCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   AppTextWidget(
-                    AppStrings.renewsOn,
+                    controller.expiryLeadLabel,
                     fontSize: context.sp(0.027),
                     color: AppColors.white,
                   ),
                   SizedBox(height: context.hp(0.004)),
                   AppTextWidget(
-                    AppStrings.subscriptionRenewDate,
+                    (s?.isLifetime ?? false)
+                        ? AppStrings.lifetimeAccessValue
+                        : controller.expiryDateLabel,
                     fontSize: context.sp(0.033),
                     fontWeight: FontWeight.w500,
                     color: AppColors.white,
@@ -209,7 +250,7 @@ class _PlanOverviewCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: <Widget>[
                   AppTextWidget(
-                    AppStrings.trialDaysLeft,
+                    AppStrings.statusLabel,
                     fontSize: context.sp(0.027),
                     color: AppColors.white,
                   ),
@@ -224,7 +265,7 @@ class _PlanOverviewCard extends StatelessWidget {
                       borderRadius: BorderRadius.circular(16),
                     ),
                     child: AppTextWidget(
-                      AppStrings.sevenDays,
+                      controller.statusChipLabel,
                       fontSize: context.sp(0.0255),
                       fontWeight: FontWeight.w400,
                       color: AppColors.white,
@@ -235,6 +276,84 @@ class _PlanOverviewCard extends StatelessWidget {
             ],
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _NoSubscriptionState extends StatelessWidget {
+  const _NoSubscriptionState();
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Container(
+            width: context.wp(0.2),
+            height: context.wp(0.2),
+            decoration: const BoxDecoration(
+              shape: BoxShape.circle,
+              color: AppColors.softCream,
+            ),
+            child: Icon(
+              Icons.workspace_premium_outlined,
+              size: context.wp(0.1),
+              color: AppColors.actionNavy,
+            ),
+          ),
+          SizedBox(height: context.hp(0.024)),
+          AppTextWidget(
+            AppStrings.noSubscriptionTitle,
+            fontSize: context.sp(0.046),
+            fontWeight: FontWeight.w600,
+            color: AppColors.textPrimary,
+            textAlign: TextAlign.center,
+          ),
+          SizedBox(height: context.hp(0.01)),
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: context.wp(0.06)),
+            child: AppTextWidget(
+              AppStrings.noSubscriptionBody,
+              fontSize: context.sp(0.032),
+              color: AppColors.textSecondary,
+              textAlign: TextAlign.center,
+              height: 1.4,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PrimaryButton extends StatelessWidget {
+  final String label;
+  final VoidCallback onTap;
+
+  const _PrimaryButton({required this.label, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: double.infinity,
+      child: ElevatedButton(
+        onPressed: onTap,
+        style: ElevatedButton.styleFrom(
+          backgroundColor: AppColors.actionNavy,
+          elevation: 0,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(30),
+          ),
+          padding: EdgeInsets.symmetric(vertical: context.hp(0.019)),
+        ),
+        child: AppTextWidget(
+          label,
+          fontSize: context.sp(0.037),
+          fontWeight: FontWeight.w500,
+          color: AppColors.white,
+        ),
       ),
     );
   }
@@ -267,37 +386,6 @@ class _BenefitsCard extends StatelessWidget {
           _BenefitRow(text: AppStrings.benefitFutureUpdates),
           SizedBox(height: 12),
           _BenefitRow(text: AppStrings.benefitPremiumEngagement),
-        ],
-      ),
-    );
-  }
-}
-
-class _PaymentDetailsCard extends StatelessWidget {
-  const _PaymentDetailsCard();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.symmetric(
-        horizontal: context.wp(0.04),
-        vertical: context.hp(0.018),
-      ),
-      decoration: BoxDecoration(
-        color: AppColors.softCream,
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: const <Widget>[
-          _CardTitle(title: AppStrings.paymentDetails),
-          SizedBox(height: 16),
-          _PaymentRow(label: AppStrings.paymentMethod, value: AppStrings.externalPaymentLink),
-          SizedBox(height: 14),
-          _PaymentRow(label: AppStrings.lastRenewal, value: AppStrings.lastRenewalDate),
-          SizedBox(height: 14),
-          _PaymentRow(label: AppStrings.referenceId, value: AppStrings.subscriptionReferenceId),
         ],
       ),
     );
@@ -350,42 +438,6 @@ class _BenefitRow extends StatelessWidget {
             fontSize: context.sp(0.04),
             fontWeight: FontWeight.w400,
             color: AppColors.textPrimary,
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _PaymentRow extends StatelessWidget {
-  final String label;
-  final String value;
-
-  const _PaymentRow({
-    required this.label,
-    required this.value,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: <Widget>[
-        Expanded(
-          child: AppTextWidget(
-            label,
-            fontSize: context.sp(0.031),
-            fontWeight: FontWeight.w400,
-            color: AppColors.textPrimary,
-          ),
-        ),
-        SizedBox(width: context.wp(0.04)),
-        Expanded(
-          child: AppTextWidget(
-            value,
-            fontSize: context.sp(0.031),
-            fontWeight: FontWeight.w400,
-            color: AppColors.textPrimary,
-            textAlign: TextAlign.right,
           ),
         ),
       ],

@@ -1,12 +1,16 @@
-import 'package:get/get.dart';
 import 'package:gathera/constants/app_strings.dart';
 import 'package:gathera/modules/subscription_plans/subscription_plans_controller.dart';
 import 'package:gathera/routes/app_routes.dart';
+import 'package:gathera/services/purchase_service.dart';
 import 'package:gathera/widgets/subscription_payment_dialog.dart';
+import 'package:get/get.dart';
 
 class PlanDetailController extends GetxController {
   late final SubscriptionPlanModel plan;
-  bool _isProcessing = false;
+
+  /// True while a purchase is in flight (drives the button spinner and blocks
+  /// duplicate taps).
+  final RxBool isPurchasing = false.obs;
 
   final List<String> benefits = const <String>[
     AppStrings.privateCommunityAccess,
@@ -33,44 +37,82 @@ class PlanDetailController extends GetxController {
     }
   }
 
+  /// The total charged today. For subscriptions this equals the plan price;
+  /// shown verbatim from the store so currency/format always match.
+  String get totalAmount => plan.price;
+
+  /// A renewal note tuned to the plan's billing period.
+  String get renewalNote {
+    if (plan.package == null) {
+      return AppStrings.renewsMonthlyCancelAnytime;
+    }
+    final String duration = plan.duration.trim();
+    if (duration.isEmpty) {
+      // Lifetime / one-time product.
+      return AppStrings.oneTimePaymentNote;
+    }
+    return '${AppStrings.renews} $duration · ${AppStrings.cancelAnytime}';
+  }
+
   void onProceedToPaymentTap() {
-    if (_isProcessing) {
+    if (isPurchasing.value) {
       return;
     }
     Get.dialog<void>(
-      ContinueSecurePaymentDialog(onContinue: _startSubscriptionFlow),
+      ContinueSecurePaymentDialog(onContinue: _startPurchase),
       barrierDismissible: true,
     );
   }
 
-  void _startSubscriptionFlow() {
+  Future<void> _startPurchase() async {
     if (Get.isDialogOpen ?? false) {
       Get.back<void>();
     }
-    _isProcessing = true;
-    Future<void>.delayed(const Duration(milliseconds: 250), () {
-      Get.dialog<void>(
-        SubscriptionActivatedDialog(
-          onGoHome: () {
-            if (Get.isDialogOpen ?? false) {
-              Get.back<void>();
-            }
-            Get.offAllNamed(AppRoutes.home);
-            _isProcessing = false;
-          },
-        ),
-        barrierDismissible: true,
-      );
-    });
+    if (isPurchasing.value) {
+      return;
+    }
+
+    final package = plan.package;
+    if (package == null) {
+      // No real product attached (should not happen from the plan picker).
+      _showFailure(AppStrings.plansUnavailable);
+      return;
+    }
+
+    isPurchasing.value = true;
+    try {
+      final bool unlocked = await PurchaseService.to.purchase(package);
+      if (unlocked) {
+        _showActivated();
+      }
+      // If !unlocked with no exception, the user cancelled — stay on the page.
+    } on PurchaseException catch (e) {
+      _showFailure(e.message);
+    } finally {
+      if (!isClosed) {
+        isPurchasing.value = false;
+      }
+    }
   }
 
-  void skipToHome() {
-    Get.offAllNamed(AppRoutes.home);
+  void _showActivated() {
+    Get.dialog<void>(
+      SubscriptionActivatedDialog(
+        onGoHome: () {
+          if (Get.isDialogOpen ?? false) {
+            Get.back<void>();
+          }
+          Get.offAllNamed(AppRoutes.home);
+        },
+      ),
+      barrierDismissible: false,
+    );
   }
 
-  void onShowFailureTap() {
+  void _showFailure(String message) {
     Get.dialog<void>(
       SubscriptionFailedDialog(
+        message: message,
         onTryAgain: () {
           if (Get.isDialogOpen ?? false) {
             Get.back<void>();
@@ -80,5 +122,9 @@ class PlanDetailController extends GetxController {
       ),
       barrierDismissible: true,
     );
+  }
+
+  void skipToHome() {
+    Get.offAllNamed(AppRoutes.home);
   }
 }
