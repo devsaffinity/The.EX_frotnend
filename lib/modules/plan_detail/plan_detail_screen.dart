@@ -119,6 +119,15 @@ class PlanDetailScreen extends GetView<PlanDetailController> {
                               fontWeight: FontWeight.w400,
                               color: AppColors.textPrimary,
                             ),
+                            if (controller.offerText != null) ...<Widget>[
+                              SizedBox(height: context.hp(0.006)),
+                              AppTextWidget(
+                                controller.offerText!,
+                                fontSize: context.sp(0.032),
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.successGreen,
+                              ),
+                            ],
                           ],
                         ),
                       );
@@ -195,6 +204,46 @@ class PlanDetailScreen extends GetView<PlanDetailController> {
                           ),
                   ),
                 ),
+              ),
+              SizedBox(height: context.hp(0.01)),
+              // Required on the screen where the purchase is confirmed.
+              AppTextWidget(
+                AppStrings.autoRenewNotice,
+                fontSize: context.sp(0.024),
+                fontWeight: FontWeight.w400,
+                color: AppColors.textSecondary,
+                textAlign: TextAlign.center,
+              ),
+              SizedBox(height: context.hp(0.008)),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: <Widget>[
+                  GestureDetector(
+                    onTap: controller.openLegal,
+                    child: AppTextWidget(
+                      AppStrings.termsOfUse,
+                      fontSize: context.sp(0.026),
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.actionNavy,
+                      decoration: TextDecoration.underline,
+                    ),
+                  ),
+                  AppTextWidget(
+                    '  ·  ',
+                    fontSize: context.sp(0.026),
+                    color: AppColors.textSecondary,
+                  ),
+                  GestureDetector(
+                    onTap: controller.openLegal,
+                    child: AppTextWidget(
+                      AppStrings.privacyPolicyLink,
+                      fontSize: context.sp(0.026),
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.actionNavy,
+                      decoration: TextDecoration.underline,
+                    ),
+                  ),
+                ],
               ),
             ],
           ),

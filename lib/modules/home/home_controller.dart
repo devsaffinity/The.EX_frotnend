@@ -214,7 +214,7 @@ class HomeController extends GetxController {
     if (PurchaseService.to.isPremium.value) {
       Get.toNamed(AppRoutes.contentList);
     } else {
-      Get.toNamed(AppRoutes.paywall);
+      Get.toNamed(AppRoutes.subscriptionPlansPage);
     }
   }
 

@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+import 'package:gathera/constants/app_colors.dart';
 import 'package:gathera/constants/app_strings.dart';
 import 'package:gathera/routes/app_routes.dart';
 import 'package:gathera/services/purchase_service.dart';
@@ -7,6 +9,7 @@ import 'package:purchases_flutter/purchases_flutter.dart';
 class SubscriptionPlansController extends GetxController {
   final RxInt selectedPlanIndex = 0.obs;
   final RxBool isLoading = true.obs;
+  final RxBool isRestoring = false.obs;
 
   /// Real, purchasable plans loaded from the current RevenueCat offering.
   final RxList<SubscriptionPlanModel> plans = <SubscriptionPlanModel>[].obs;
@@ -31,6 +34,9 @@ class SubscriptionPlansController extends GetxController {
   Future<void> _load() async {
     isLoading.value = true;
     final List<Package> packages = await PurchaseService.to.fetchPackages();
+    // Only advertise an intro offer to users Apple would actually grant it to.
+    final Set<String> eligible = await PurchaseService.to
+        .offerEligibleProductIds(packages);
     plans.assignAll(
       packages
           .map(
@@ -41,6 +47,9 @@ class SubscriptionPlansController extends GetxController {
               badge: PurchaseService.packageBadge(p),
               isHighlighted: p.packageType == PackageType.annual,
               package: p,
+              offerText: eligible.contains(p.storeProduct.identifier)
+                  ? PurchaseService.packageOfferText(p)
+                  : null,
             ),
           )
           .toList(),
@@ -69,6 +78,39 @@ class SubscriptionPlansController extends GetxController {
     );
   }
 
+  /// Re-applies a subscription bought on another device or a reinstall.
+  /// App Review requires this to be reachable from the purchase screen.
+  Future<void> restore() async {
+    if (isRestoring.value) {
+      return;
+    }
+    isRestoring.value = true;
+    final bool unlocked = await PurchaseService.to.restore();
+    if (!isClosed) {
+      isRestoring.value = false;
+    }
+    if (unlocked) {
+      _toast(AppStrings.purchasesRestored);
+      Get.offAllNamed(AppRoutes.home);
+    } else {
+      _toast(AppStrings.noActiveSubscription, error: true);
+    }
+  }
+
+  /// Opens the in-app Terms & Privacy screen linked from the purchase screen.
+  void openLegal() => Get.toNamed(AppRoutes.legalPolicies);
+
+  void _toast(String message, {bool error = false}) {
+    Get.snackbar(
+      AppStrings.subscriptionPlans,
+      message,
+      snackPosition: SnackPosition.BOTTOM,
+      backgroundColor: error ? AppColors.softCoral : AppColors.actionNavy,
+      colorText: AppColors.white,
+      margin: const EdgeInsets.all(16),
+    );
+  }
+
   void skipToHome() {
     Get.offAllNamed(AppRoutes.home);
   }
@@ -85,6 +127,10 @@ class SubscriptionPlanModel {
   /// hardcoded fallback (kept so old references still compile).
   final Package? package;
 
+  /// Store-derived intro offer copy (e.g. "7 days free, then $24.99 / month"),
+  /// or null when the product has no offer or the user isn't eligible.
+  final String? offerText;
+
   const SubscriptionPlanModel({
     required this.title,
     required this.price,
@@ -92,5 +138,6 @@ class SubscriptionPlanModel {
     this.isHighlighted = false,
     this.badge,
     this.package,
+    this.offerText,
   });
 }

@@ -124,6 +124,12 @@ class PlanDetailController extends GetxController {
     );
   }
 
+  /// Store-derived intro offer copy for this plan, or null when none applies.
+  String? get offerText => plan.offerText;
+
+  /// Opens the in-app Terms & Privacy screen linked from the purchase screen.
+  void openLegal() => Get.toNamed(AppRoutes.legalPolicies);
+
   void skipToHome() {
     Get.offAllNamed(AppRoutes.home);
   }

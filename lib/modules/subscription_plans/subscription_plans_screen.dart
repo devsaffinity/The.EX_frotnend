@@ -115,9 +115,87 @@ class SubscriptionPlansScreen extends GetView<SubscriptionPlansController> {
                   ),
                 ),
               ),
+              const _PurchaseFooter(),
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Restore action, auto-renew terms, and Terms/Privacy links.
+///
+/// App Review rejects subscription paywalls that omit any of these, so they
+/// live directly under the purchase button rather than buried in Settings.
+class _PurchaseFooter extends GetView<SubscriptionPlansController> {
+  const _PurchaseFooter();
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: <Widget>[
+        SizedBox(height: context.hp(0.006)),
+        Obx(
+          () => TextButton(
+            onPressed: controller.isRestoring.value
+                ? null
+                : controller.restore,
+            child: AppTextWidget(
+              AppStrings.restorePurchases,
+              fontSize: context.sp(0.032),
+              fontWeight: FontWeight.w500,
+              color: AppColors.actionNavy,
+            ),
+          ),
+        ),
+        AppTextWidget(
+          AppStrings.autoRenewNotice,
+          fontSize: context.sp(0.024),
+          fontWeight: FontWeight.w400,
+          color: AppColors.textSecondary,
+          textAlign: TextAlign.center,
+        ),
+        SizedBox(height: context.hp(0.008)),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: <Widget>[
+            _LegalLink(
+              label: AppStrings.termsOfUse,
+              onTap: controller.openLegal,
+            ),
+            AppTextWidget(
+              '  ·  ',
+              fontSize: context.sp(0.026),
+              color: AppColors.textSecondary,
+            ),
+            _LegalLink(
+              label: AppStrings.privacyPolicyLink,
+              onTap: controller.openLegal,
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _LegalLink extends StatelessWidget {
+  final String label;
+  final VoidCallback onTap;
+
+  const _LegalLink({required this.label, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: AppTextWidget(
+        label,
+        fontSize: context.sp(0.026),
+        fontWeight: FontWeight.w500,
+        color: AppColors.actionNavy,
+        decoration: TextDecoration.underline,
       ),
     );
   }
@@ -218,6 +296,15 @@ class _PlanCard extends StatelessWidget {
                 ),
               ],
             ),
+            if (plan.offerText != null) ...<Widget>[
+              SizedBox(height: context.hp(0.008)),
+              AppTextWidget(
+                plan.offerText!,
+                fontSize: context.sp(0.029),
+                fontWeight: FontWeight.w600,
+                color: AppColors.successGreen,
+              ),
+            ],
             SizedBox(height: context.hp(0.02)),
             ...features.map(
               (String feature) => Padding(

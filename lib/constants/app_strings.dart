@@ -61,6 +61,17 @@ class AppStrings {
   static const String contentUnlocked = 'Content Library unlocked!';
   static const String purchasesRestored = 'Purchases restored';
   static const String noActiveSubscription = 'No active subscription found';
+  // Subscription disclosures required by App Store Review guideline 3.1.2:
+  // the purchase screen must state the terms and link to Terms / Privacy.
+  static const String termsOfUse = 'Terms of Use';
+  static const String privacyPolicyLink = 'Privacy Policy';
+  static const String autoRenewNotice =
+      'Payment is charged to your Apple ID at confirmation of purchase. '
+      'Subscriptions renew automatically unless cancelled at least 24 hours '
+      'before the end of the current period. Manage or cancel anytime in your '
+      'App Store account settings.';
+  static const String freeSuffix = 'free';
+  static const String thenPrefix = 'then';
   static const String preparingPdf = 'Preparing PDF…';
   // Community option feedback.
   static const String allMarkedRead = 'All channels marked as read';

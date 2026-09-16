@@ -12,6 +12,7 @@ class AppTextWidget extends StatelessWidget {
   final int? maxLines;
   final TextOverflow? overflow;
   final double? letterSpacing;
+  final TextDecoration? decoration;
 
   const AppTextWidget(
     this.text, {
@@ -24,6 +25,7 @@ class AppTextWidget extends StatelessWidget {
     this.maxLines,
     this.overflow,
     this.letterSpacing,
+    this.decoration,
   });
 
   @override
@@ -45,6 +47,8 @@ class AppTextWidget extends StatelessWidget {
         color: color,
         height: height,
         letterSpacing: letterSpacing,
+        decoration: decoration,
+        decorationColor: color,
       ),
     );
   }

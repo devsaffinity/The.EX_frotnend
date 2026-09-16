@@ -151,7 +151,7 @@ class ProfileController extends GetxController {
     if (PurchaseService.to.isPremium.value) {
       Get.toNamed(AppRoutes.savedContent);
     } else {
-      Get.toNamed(AppRoutes.paywall);
+      Get.toNamed(AppRoutes.subscriptionPlansPage);
     }
   }
 

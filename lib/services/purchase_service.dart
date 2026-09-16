@@ -1,5 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:gathera/constants/app_strings.dart';
 import 'package:gathera/constants/revenuecat_config.dart';
 import 'package:get/get.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
@@ -46,12 +48,13 @@ class PurchaseService extends GetxService {
 
   void _applyCustomerInfo(CustomerInfo info) {
     final Map<String, EntitlementInfo> active = info.entitlements.active;
-    // This project gates a single paid feature (Content Library) behind a
-    // single entitlement, so any active entitlement unlocks it. This also
-    // sidesteps the dashboard identifier currently containing a non-ASCII
-    // period (U+2024) — see RevenueCatConfig.entitlementId.
+    // Release builds require the real `premium` entitlement, so a
+    // misconfigured dashboard fails closed rather than unlocking paid content.
+    // Debug builds fall back to any active entitlement because Test Store
+    // products may still be attached only to the legacy entitlement.
     isPremium.value =
-        active.containsKey(RevenueCatConfig.entitlementId) || active.isNotEmpty;
+        active.containsKey(RevenueCatConfig.entitlementId) ||
+        (kDebugMode && active.isNotEmpty);
   }
 
   /// Associates RevenueCat with the Firebase user so entitlements follow the
@@ -297,6 +300,83 @@ class PurchaseService extends GetxService {
       return 'One-time';
     }
     return null;
+  }
+
+  /// Human description of [package]'s introductory offer — e.g.
+  /// "7 days free, then $24.99 / month". Null when the product has no offer.
+  ///
+  /// App Review requires the trial length *and* the price charged afterwards
+  /// to be stated on the purchase screen. Deriving both from the store means
+  /// the copy can never drift from what Apple actually charges.
+  static String? packageOfferText(Package package) {
+    final IntroductoryPrice? intro = package.storeProduct.introductoryPrice;
+    if (intro == null) {
+      return null;
+    }
+    final String period = _introPeriodLabel(intro);
+    if (period.isEmpty) {
+      return null;
+    }
+    final String duration = packageDuration(package);
+    final String price = package.storeProduct.priceString;
+    final String after = duration.isEmpty ? price : '$price $duration';
+    if (intro.price == 0) {
+      return '$period ${AppStrings.freeSuffix}, '
+          '${AppStrings.thenPrefix} $after';
+    }
+    return '$period at ${intro.priceString}, '
+        '${AppStrings.thenPrefix} $after';
+  }
+
+  /// Apple expresses a 7-day trial as "1 week", so weeks are rendered in days
+  /// to match the wording customers expect.
+  static String _introPeriodLabel(IntroductoryPrice intro) {
+    final int n = intro.periodNumberOfUnits;
+    switch (intro.periodUnit) {
+      case PeriodUnit.day:
+        return n == 1 ? '1 day' : '$n days';
+      case PeriodUnit.week:
+        return '${n * 7} days';
+      case PeriodUnit.month:
+        return n == 1 ? '1 month' : '$n months';
+      case PeriodUnit.year:
+        return n == 1 ? '1 year' : '$n years';
+      case PeriodUnit.unknown:
+        return '';
+    }
+  }
+
+  /// Product identifiers the current user may still claim an intro offer for.
+  ///
+  /// Apple grants a trial once per subscription group, so advertising
+  /// "7 days free" to someone who already used it would be misleading.
+  /// `unknown` counts as eligible: the Test Store and Play cannot report a
+  /// status, and suppressing the offer there would hide it during testing.
+  Future<Set<String>> offerEligibleProductIds(List<Package> packages) async {
+    if (!RevenueCatConfig.isConfigured || packages.isEmpty) {
+      return <String>{};
+    }
+    try {
+      final Map<String, IntroEligibility> result =
+          await Purchases.checkTrialOrIntroductoryPriceEligibility(
+            packages
+                .map((Package p) => p.storeProduct.identifier)
+                .toList(growable: false),
+          );
+      return result.entries
+          .where(
+            (MapEntry<String, IntroEligibility> e) =>
+                e.value.status !=
+                IntroEligibilityStatus.introEligibilityStatusIneligible,
+          )
+          .map((MapEntry<String, IntroEligibility> e) => e.key)
+          .toSet();
+    } catch (_) {
+      // Eligibility is advisory; on failure let the store's own offer stand.
+      return packages
+          .map((Package p) => p.storeProduct.identifier)
+          .toSet();
+    }
   }
 
   String _messageForCode(PurchasesErrorCode code) {
