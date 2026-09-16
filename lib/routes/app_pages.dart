@@ -103,6 +103,7 @@ class AppPages {
       name: AppRoutes.community,
       page: CommunityScreen.new,
       binding: CommunityBinding(),
+      transition: Transition.noTransition,
     ),
     GetPage<CommunityChatScreen>(
       name: AppRoutes.communityChat,
@@ -118,11 +119,13 @@ class AppPages {
       name: AppRoutes.eventSchedule,
       page: EventScheduleScreen.new,
       binding: EventScheduleBinding(),
+      transition: Transition.noTransition,
     ),
     GetPage<HomeScreen>(
       name: AppRoutes.home,
       page: HomeScreen.new,
       binding: HomeBinding(),
+      transition: Transition.noTransition,
     ),
     GetPage<HomeDemoScreen>(
       name: AppRoutes.homeDemo,
@@ -153,6 +156,7 @@ class AppPages {
       name: AppRoutes.updatesPage,
       page: UpdatesScreen.new,
       binding: UpdatesBinding(),
+      transition: Transition.noTransition,
     ),
     GetPage<UpdateDetailScreen>(
       name: AppRoutes.updateDetail,
@@ -183,6 +187,7 @@ class AppPages {
       name: AppRoutes.profilePage,
       page: ProfileScreen.new,
       binding: ProfileBinding(),
+      transition: Transition.noTransition,
     ),
     GetPage<EditProfileScreen>(
       name: AppRoutes.editProfile,
