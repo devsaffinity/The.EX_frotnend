@@ -12,7 +12,7 @@ import 'package:gathera/services/purchase_service.dart';
 import 'package:gathera/widgets/app_text_widget.dart';
 import 'package:gathera/widgets/home_bottom_nav.dart';
 // Quick-action cards (Buy Ticket / Book Hotel) hidden.
-// import 'package:gathera/widgets/home_quick_action_card.dart';
+import 'package:gathera/widgets/home_quick_action_card.dart';
 import 'package:gathera/widgets/home_schedule_card.dart';
 import 'package:gathera/widgets/home_search_bar.dart';
 import 'package:gathera/widgets/home_section_header.dart';
@@ -104,35 +104,34 @@ class HomeScreen extends GetView<HomeController> {
                   locked: !PurchaseService.to.isPremium.value,
                 ),
               ),
-              // Buy Ticket / Book Hotel quick-action cards hidden.
-              // Row(
-              //   children: List<Widget>.generate(
-              //     model.quickActions.length,
-              //     (int index) {
-              //       final HomeQuickActionModel action = model.quickActions[index];
-              //       return Expanded(
-              //         child: Padding(
-              //           padding: EdgeInsets.only(
-              //             right: index == 0 ? 6 : 0,
-              //             left: index == model.quickActions.length - 1 ? 6 : 0,
-              //           ),
-              //           child: SizedBox(
-              //             height: context.hp(0.132),
-              //             child: HomeQuickActionCard(
-              //               title: action.title,
-              //               subtitle: action.subtitle,
-              //               cta: action.cta,
-              //               iconPath: action.iconPath,
-              //               onTap: index == 0
-              //                   ? controller.onBuyTicketTap
-              //                   : controller.onBookHotelTap,
-              //             ),
-              //           ),
-              //         ),
-              //       );
-              //     },
-              //   ),
-              // ),
+              SizedBox(height: context.hp(0.012)),
+              // Buy Ticket / Book Hotel quick actions (Firebase-driven).
+              SizedBox(
+                height: context.hp(0.132),
+                child: Row(
+                  children: <Widget>[
+                    Expanded(
+                      child: HomeQuickActionCard(
+                        title: AppStrings.buyTicket,
+                        subtitle: AppStrings.buyTicketSubtitle,
+                        cta: AppStrings.viewTickets,
+                        iconPath: AppAssets.ticket_bold,
+                        onTap: controller.onBuyTicketTap,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: HomeQuickActionCard(
+                        title: AppStrings.bookHotel,
+                        subtitle: AppStrings.bookHotelSubtitle,
+                        cta: AppStrings.viewHotels,
+                        iconPath: AppAssets.mingcute_hotelfill,
+                        onTap: controller.onBookHotelTap,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
               if (!controller.isNewUser.value) ...<Widget>[
                 SizedBox(height: context.hp(0.014)),
                 HomeSectionHeader(

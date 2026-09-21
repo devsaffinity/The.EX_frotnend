@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:gathera/constants/app_assets.dart';
 import 'package:gathera/constants/app_colors.dart';
 import 'package:gathera/constants/app_strings.dart';
+import 'package:gathera/data/models/hotel_doc.dart';
 import 'package:gathera/extension/extension.dart';
 import 'package:gathera/modules/hotel_detail/hotel_detail_controller.dart';
+import 'package:gathera/widgets/app_back_button.dart';
 import 'package:gathera/widgets/app_text_widget.dart';
+import 'package:gathera/widgets/booking_sections.dart';
+import 'package:gathera/widgets/hotel_location_map.dart';
 import 'package:get/get.dart';
 
 class HotelDetailScreen extends GetView<HotelDetailController> {
@@ -13,580 +15,333 @@ class HotelDetailScreen extends GetView<HotelDetailController> {
 
   @override
   Widget build(BuildContext context) {
-    final hotel = controller.hotel;
+    final HotelDoc h = controller.hotel;
+    final bool hasMap = h.eventLocation != null || h.hotelLocation != null;
 
     return Scaffold(
       backgroundColor: AppColors.white,
       body: SafeArea(
-        child: Column(
-          children: <Widget>[
-            Expanded(
-              child: ListView(
-                padding: EdgeInsets.zero,
+        child: Padding(
+          padding: context.symmetricPadding(horizontal: 0.05, vertical: 0.02),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Row(
                 children: <Widget>[
-                  Stack(
-                    children: <Widget>[
-                      ClipRRect(
-                        borderRadius: const BorderRadius.vertical(
-                          bottom: Radius.circular(0),
-                        ),
-                        child: Image.asset(
-                          hotel.imagePath,
-                          width: double.infinity,
-                          height: context.hp(0.31),
-                          fit: BoxFit.cover,
-                        ),
-                      ),
-                      Positioned(
-                        left: context.wp(0.055),
-                        top: context.hp(0.025),
-                        child: _TopCircleButton(
-                          child: SvgPicture.asset(
-                            AppAssets.backArrow,
-                            width: context.wp(0.038),
-                            height: context.wp(0.038),
-                            colorFilter: const ColorFilter.mode(
-                              AppColors.white,
-                              BlendMode.srcIn,
-                            ),
-                          ),
-                          onTap: Get.back,
-                        ),
-                      ),
-                      Positioned(
-                        top: context.hp(0.03),
-                        left: 0,
-                        right: 0,
-                        child: Center(
-                          child: AppTextWidget(
-                            AppStrings.detail,
-                            fontSize: context.sp(0.049),
-                            fontWeight: FontWeight.w400,
-                            color: AppColors.white,
-                          ),
-                        ),
-                      ),
-                      Positioned(
-                        right: context.wp(0.055),
-                        top: context.hp(0.025),
-                        child: Theme(
-                          data: Theme.of(context).copyWith(
-                            splashColor: Colors.transparent,
-                            highlightColor: Colors.transparent,
-                          ),
-                          child: const _HotelDetailMenuButton(),
-                        ),
-                      ),
-                    ],
+                  const AppBackButton(),
+                  SizedBox(width: context.wp(0.04)),
+                  Expanded(
+                    child: AppTextWidget(
+                      AppStrings.hotel,
+                      fontSize: context.sp(0.05),
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
-                  _HotelSummaryCard(rating: hotel.rating),
-                  Padding(
-                    padding: context.symmetricPadding(horizontal: 0.05, vertical: 0.012),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                ],
+              ),
+              SizedBox(height: context.hp(0.016)),
+              Expanded(
+                child: ListView(
+                  physics: const BouncingScrollPhysics(),
+                  children: <Widget>[
+                    if (h.galleryImages.isNotEmpty)
+                      _Gallery(images: h.galleryImages),
+                    SizedBox(height: context.hp(0.016)),
+                    Row(
                       children: <Widget>[
-                        AppTextWidget(
-                          AppStrings.commonFacilities,
-                          fontSize: context.sp(0.036),
-                          fontWeight: FontWeight.w600,
-                        ),
-                        SizedBox(height: context.hp(0.012)),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: const <Widget>[
-                            _FacilityItem(iconPath: AppAssets.wind, label: AppStrings.ac),
-                            _FacilityItem(iconPath: AppAssets.restaurant, label: AppStrings.restaurant),
-                            _FacilityItem(iconPath: AppAssets.swimmingPool, label: AppStrings.swimmingPool),
-                            _FacilityItem(iconPath: AppAssets.support24, label: AppStrings.frontDesk),
-                          ],
-                        ),
-                        SizedBox(height: context.hp(0.018)),
-                        AppTextWidget(
-                          AppStrings.description,
-                          fontSize: context.sp(0.036),
-                          fontWeight: FontWeight.w600,
-                        ),
-                        SizedBox(height: context.hp(0.007)),
-                        RichText(
-                          text: TextSpan(
-                            style: TextStyle(
-                              fontFamily: AppStrings.fontFamily,
-                              fontSize: context.sp(0.032),
-                              color: AppColors.textPrimary,
-                              height: 1.35,
-                            ),
-                            children: const <TextSpan>[
-                              TextSpan(text: AppStrings.hotelDetailBody),
-                              TextSpan(
-                                text: '... ',
-                                style: TextStyle(color: AppColors.textPrimary),
-                              ),
-                              TextSpan(
-                                text: AppStrings.readMoreText,
-                                style: TextStyle(
-                                  color: AppColors.bg_color,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                            ],
+                        Expanded(
+                          child: AppTextWidget(
+                            h.name,
+                            fontSize: context.sp(0.055),
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.textPrimary,
                           ),
                         ),
-                        SizedBox(height: context.hp(0.016)),
-                        Row(
-                          children: <Widget>[
-                            Expanded(
-                              child: AppTextWidget(
-                                AppStrings.location,
-                                fontSize: context.sp(0.036),
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                            AppTextWidget(
-                              AppStrings.openMap,
-                              fontSize: context.sp(0.03),
-                              fontWeight: FontWeight.w600,
-                              color: AppColors.bg_color,
-                            ),
-                          ],
-                        ),
-                        SizedBox(height: context.hp(0.01)),
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(10),
-                          child: Image.asset(
-                            AppAssets.map,
-                            width: double.infinity,
-                            height: context.hp(0.12),
-                            alignment: Alignment.center,
-                            fit: BoxFit.cover,
+                        if (h.rating != null) ...<Widget>[
+                          Icon(
+                            Icons.star_rounded,
+                            size: context.wp(0.05),
+                            color: AppColors.subscriptionGold,
                           ),
-                        ),
-                        SizedBox(height: context.hp(0.01)),
-                        Row(
-                          children: <Widget>[
-                            Icon(
-                              Icons.location_on_rounded,
-                              size: context.wp(0.038),
-                              color: AppColors.bg_color,
-                            ),
-                            SizedBox(width: context.wp(0.01)),
-                            Expanded(
-                              child: AppTextWidget(
-                                AppStrings.hotelAddress,
-                                fontSize: context.sp(0.032),
-                                color: AppColors.textPrimary,
-                              ),
-                            ),
-                          ],
-                        ),
+                          SizedBox(width: context.wp(0.01)),
+                          AppTextWidget(
+                            h.rating!.toStringAsFixed(1),
+                            fontSize: context.sp(0.036),
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.textPrimary,
+                          ),
+                        ],
                       ],
                     ),
-                  ),
-                ],
-              ),
-            ),
-            Padding(
-              padding: EdgeInsets.fromLTRB(
-                context.wp(0.05),
-                0,
-                context.wp(0.05),
-                context.hp(0.018),
-              ),
-              child: Column(
-                children: <Widget>[
-                  Row(
-                    children: <Widget>[
-                      Expanded(
-                        child: _PriceInfo(
-                          title: AppStrings.startingFrom,
-                          price: '\$120',
-                          subtitle: '/night',
-                        ),
+                    SizedBox(height: context.hp(0.008)),
+                    AppTextWidget(
+                      h.hasValidPrice
+                          ? '${controller.nightlyLabel} ${AppStrings.perNight}'
+                          : AppStrings.priceUnavailable,
+                      fontSize: context.sp(0.045),
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.textPrimary,
+                    ),
+                    if (h.description.isNotEmpty) ...<Widget>[
+                      SizedBox(height: context.hp(0.024)),
+                      BookingSectionTitle(title: AppStrings.aboutThisHotel),
+                      SizedBox(height: context.hp(0.008)),
+                      AppTextWidget(
+                        h.description,
+                        fontSize: context.sp(0.032),
+                        color: AppColors.textPrimary,
+                        height: 1.5,
                       ),
-                      Expanded(
-                        child: _PriceInfo(
-                          title: AppStrings.threeNights,
-                          price: AppStrings.totalPrice,
-                          subtitle: '',
-                          alignEnd: true,
+                    ],
+                    if (h.facilities.isNotEmpty) ...<Widget>[
+                      SizedBox(height: context.hp(0.024)),
+                      BookingSectionTitle(title: AppStrings.facilities),
+                      SizedBox(height: context.hp(0.01)),
+                      Wrap(
+                        spacing: context.wp(0.02),
+                        runSpacing: context.hp(0.008),
+                        children: h.facilities
+                            .map((String f) => _FacilityChip(label: f))
+                            .toList(),
+                      ),
+                    ],
+                    if (h.address.isNotEmpty) ...<Widget>[
+                      SizedBox(height: context.hp(0.024)),
+                      BookingSectionTitle(title: AppStrings.address),
+                      SizedBox(height: context.hp(0.008)),
+                      AppTextWidget(
+                        h.address,
+                        fontSize: context.sp(0.032),
+                        color: AppColors.textPrimary,
+                        height: 1.4,
+                      ),
+                    ],
+                    if (h.startDate.isNotEmpty || h.endDate.isNotEmpty) ...<Widget>[
+                      SizedBox(height: context.hp(0.024)),
+                      _StaySummary(controller: controller),
+                    ],
+                    if (hasMap) ...<Widget>[
+                      SizedBox(height: context.hp(0.024)),
+                      BookingSectionTitle(title: AppStrings.locationLabel),
+                      SizedBox(height: context.hp(0.01)),
+                      HotelLocationMap(
+                        eventLocation: h.eventLocation,
+                        hotelLocation: h.hotelLocation,
+                      ),
+                      SizedBox(height: context.hp(0.01)),
+                      InkWell(
+                        onTap: controller.openInMaps,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: <Widget>[
+                            Icon(
+                              Icons.map_rounded,
+                              size: context.wp(0.045),
+                              color: AppColors.actionNavy,
+                            ),
+                            SizedBox(width: context.wp(0.02)),
+                            AppTextWidget(
+                              AppStrings.openInGoogleMaps,
+                              fontSize: context.sp(0.032),
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.actionNavy,
+                            ),
+                          ],
                         ),
                       ),
                     ],
-                  ),
-                  SizedBox(height: context.hp(0.015)),
-                  SizedBox(
-                    width: double.infinity,
-                    height: context.hp(0.061),
-                    child: ElevatedButton(
-                      onPressed: controller.onBookNowTap,
-                      onLongPress: controller.showBookingFailed,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.bg_color,
-                        elevation: 0,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(28),
-                        ),
-                      ),
-                      child: AppTextWidget(
-                        AppStrings.bookNow,
-                        fontSize: context.sp(0.038),
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.white,
+                    SizedBox(height: context.hp(0.02)),
+                    InkWell(
+                      onTap: controller.onViewEventDetails,
+                      child: Row(
+                        children: <Widget>[
+                          AppTextWidget(
+                            AppStrings.viewEventDetails,
+                            fontSize: context.sp(0.034),
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.actionNavy,
+                          ),
+                          SizedBox(width: context.wp(0.01)),
+                          Icon(
+                            Icons.arrow_forward_rounded,
+                            size: context.wp(0.045),
+                            color: AppColors.actionNavy,
+                          ),
+                        ],
                       ),
                     ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _HotelDetailMenuButton extends StatefulWidget {
-  const _HotelDetailMenuButton();
-
-  @override
-  State<_HotelDetailMenuButton> createState() => _HotelDetailMenuButtonState();
-}
-
-class _HotelDetailMenuButtonState extends State<_HotelDetailMenuButton> {
-  final GlobalKey _buttonKey = GlobalKey();
-  OverlayEntry? _overlayEntry;
-
-  @override
-  Widget build(BuildContext context) {
-    return KeyedSubtree(
-      key: _buttonKey,
-      child: _TopCircleButton(
-        onTap: _toggleMenu,
-        child: Icon(
-          Icons.menu_rounded,
-          size: context.wp(0.052),
-          color: AppColors.white,
-        ),
-      ),
-    );
-  }
-
-  @override
-  void dispose() {
-    _hideMenu();
-    super.dispose();
-  }
-
-  void _toggleMenu() {
-    if (_overlayEntry != null) {
-      _hideMenu();
-      return;
-    }
-
-    final BuildContext? buttonContext = _buttonKey.currentContext;
-    if (buttonContext == null) {
-      return;
-    }
-
-    final RenderBox buttonBox = buttonContext.findRenderObject()! as RenderBox;
-    final RenderBox overlayBox =
-        Overlay.of(context).context.findRenderObject()! as RenderBox;
-    final Offset buttonTopLeft = buttonBox.localToGlobal(
-      Offset.zero,
-      ancestor: overlayBox,
-    );
-    final double menuWidth = context.wp(0.43);
-    final double left = buttonTopLeft.dx + buttonBox.size.width - menuWidth;
-    final double top = buttonTopLeft.dy + buttonBox.size.height + context.hp(0.008);
-
-    _overlayEntry = OverlayEntry(
-      builder: (BuildContext context) {
-        return Stack(
-          children: <Widget>[
-            Positioned.fill(
-              child: GestureDetector(
-                behavior: HitTestBehavior.translucent,
-                onTap: _hideMenu,
-              ),
-            ),
-            Positioned(
-              left: left,
-              top: top,
-              width: menuWidth,
-              child: Material(
-                color: AppColors.white,
-                elevation: 8,
-                borderRadius: BorderRadius.circular(8),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    _hotelMenuItem(AppStrings.viewOnMap),
-                    _hotelMenuItem(AppStrings.shareHotel),
-                    _hotelMenuItem(AppStrings.contactSupport),
                   ],
                 ),
               ),
-            ),
-          ],
-        );
-      },
-    );
-    Overlay.of(context).insert(_overlayEntry!);
-  }
-
-  Widget _hotelMenuItem(String value) {
-    return InkWell(
-      onTap: _hideMenu,
-      child: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: context.wp(0.04),
-          vertical: context.hp(0.016),
-        ),
-        child: AppTextWidget(
-          value,
-          fontSize: context.sp(0.034),
-          color: AppColors.textPrimary,
+              SizedBox(height: context.hp(0.01)),
+              Obx(
+                () => BookingActionButton(
+                  label: AppStrings.bookNow,
+                  enabled: h.canBook,
+                  busy: controller.isOpening.value,
+                  onTap: controller.onBookNow,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
-
-  void _hideMenu() {
-    _overlayEntry?.remove();
-    _overlayEntry = null;
-  }
 }
 
-class _TopCircleButton extends StatelessWidget {
-  final Widget child;
-  final VoidCallback? onTap;
+class _StaySummary extends StatelessWidget {
+  final HotelDetailController controller;
 
-  const _TopCircleButton({
-    required this.child,
-    this.onTap,
-  });
+  const _StaySummary({required this.controller});
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(30),
-      child: Container(
-        width: context.wp(0.092),
-        height: context.wp(0.092),
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: AppColors.overlay.withOpacity(0.42),
-        ),
-        child: Center(child: child),
+    final HotelDoc h = controller.hotel;
+    return Container(
+      width: double.infinity,
+      padding: context.symmetricPadding(horizontal: 0.04, vertical: 0.018),
+      decoration: BoxDecoration(
+        color: AppColors.softCream,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          if (h.startDate.isNotEmpty)
+            _Row(label: AppStrings.checkIn, value: h.startDate),
+          if (h.endDate.isNotEmpty) ...<Widget>[
+            SizedBox(height: context.hp(0.008)),
+            _Row(label: AppStrings.checkOut, value: h.endDate),
+          ],
+          if (h.nights > 0) ...<Widget>[
+            SizedBox(height: context.hp(0.008)),
+            _Row(
+              label: h.nights == 1 ? AppStrings.night : AppStrings.nights,
+              value: '${h.nights}',
+            ),
+          ],
+          if (h.hasValidPrice) ...<Widget>[
+            Padding(
+              padding: EdgeInsets.symmetric(vertical: context.hp(0.01)),
+              child: const Divider(height: 1),
+            ),
+            _Row(
+              label: AppStrings.total,
+              value: controller.totalLabel,
+              bold: true,
+            ),
+          ],
+        ],
       ),
     );
   }
 }
 
-class _HotelSummaryCard extends StatelessWidget {
-  final String rating;
+class _Row extends StatelessWidget {
+  final String label;
+  final String value;
+  final bool bold;
 
-  const _HotelSummaryCard({required this.rating});
+  const _Row({required this.label, required this.value, this.bold = false});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: <Widget>[
+        Expanded(
+          child: AppTextWidget(
+            label,
+            fontSize: context.sp(0.033),
+            fontWeight: bold ? FontWeight.w700 : FontWeight.w400,
+            color: AppColors.textPrimary,
+          ),
+        ),
+        AppTextWidget(
+          value,
+          fontSize: context.sp(0.033),
+          fontWeight: bold ? FontWeight.w700 : FontWeight.w500,
+          color: AppColors.textPrimary,
+        ),
+      ],
+    );
+  }
+}
+
+class _FacilityChip extends StatelessWidget {
+  final String label;
+
+  const _FacilityChip({required this.label});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: EdgeInsets.zero,
-      padding: EdgeInsets.symmetric(
-        horizontal: context.wp(0.055),
-        vertical: context.hp(0.02),
-      ),
+      padding: context.symmetricPadding(horizontal: 0.03, vertical: 0.008),
       decoration: BoxDecoration(
         color: AppColors.white,
-        borderRadius: const BorderRadius.vertical(
-          top: Radius.circular(16),
-        ),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: AppColors.border),
       ),
-      child: Column(
-        children: <Widget>[
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: <Widget>[
-              Expanded(
-                child: AppTextWidget(
-                  AppStrings.theAstonVillaHotel,
-                  fontSize: context.sp(0.041),
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              RichText(
-                text: TextSpan(
-                  style: TextStyle(
-                    fontFamily: AppStrings.fontFamily,
-                    color: AppColors.textPrimary,
-                  ),
-                  children: <TextSpan>[
-                    TextSpan(
-                      text: '\$49',
-                      style: TextStyle(
-                        fontSize: context.sp(0.04),
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                      TextSpan(
-                        text: ' /night',
-                        style: TextStyle(
-                        fontSize: context.sp(0.033),
-                        fontWeight: FontWeight.w400,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height: context.hp(0.012)),
-          Row(
-            children: <Widget>[
-              Icon(
-                Icons.location_on_rounded,
-                size: context.wp(0.036),
-                color: AppColors.bg_color,
-              ),
-              SizedBox(width: context.wp(0.01)),
-              AppTextWidget(
-                AppStrings.nearVenue,
-                fontSize: context.sp(0.026),
-                fontWeight: FontWeight.w400,
-                color: AppColors.textPrimary,
-              ),
-              SizedBox(width: context.wp(0.03)),
-              Icon(
-                Icons.schedule_rounded,
-                size: context.wp(0.036),
-                color: AppColors.bg_color,
-              ),
-              SizedBox(width: context.wp(0.01)),
-              AppTextWidget(
-                AppStrings.hotelAmenityWifi,
-                fontSize: context.sp(0.026),
-                fontWeight: FontWeight.w400,
-                color: AppColors.textPrimary,
-              ),
-              SizedBox(width: context.wp(0.03)),
-              Icon(
-                Icons.star_rounded,
-                size: context.wp(0.04),
-                color: AppColors.warmYellow,
-              ),
-              SizedBox(width: context.wp(0.01)),
-              AppTextWidget(
-                '4.6',
-                fontSize: context.sp(0.026),
-                fontWeight: FontWeight.w400,
-                color: AppColors.textPrimary,
-              ),
-            ],
-          ),
-        ],
+      child: AppTextWidget(
+        label,
+        fontSize: context.sp(0.03),
+        color: AppColors.textPrimary,
       ),
     );
   }
 }
 
-class _FacilityItem extends StatelessWidget {
-  final String iconPath;
-  final String label;
+class _Gallery extends StatelessWidget {
+  final List<String> images;
 
-  const _FacilityItem({
-    required this.iconPath,
-    required this.label,
-  });
+  const _Gallery({required this.images});
 
   @override
   Widget build(BuildContext context) {
+    final double h = context.hp(0.2);
     return SizedBox(
-      width: context.wp(0.19),
-      child: Column(
-        children: <Widget>[
-          Container(
-            width: context.wp(0.108),
-            height: context.wp(0.108),
-            decoration: const BoxDecoration(
-              shape: BoxShape.circle,
-              color: AppColors.cardBackground,
-            ),
-            child: Center(
-              child: SvgPicture.asset(
-                iconPath,
-                width: context.wp(0.043),
-                height: context.wp(0.043),
-                colorFilter: const ColorFilter.mode(
-                  AppColors.textPrimary,
-                  BlendMode.srcIn,
-                ),
-              ),
-            ),
-          ),
-          SizedBox(height: context.hp(0.006)),
-          AppTextWidget(
-            label,
-            fontSize: context.sp(0.024),
-            textAlign: TextAlign.center,
-            height: 1.15,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _PriceInfo extends StatelessWidget {
-  final String title;
-  final String price;
-  final String subtitle;
-  final bool alignEnd;
-
-  const _PriceInfo({
-    required this.title,
-    required this.price,
-    required this.subtitle,
-    this.alignEnd = false,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: alignEnd ? CrossAxisAlignment.end : CrossAxisAlignment.start,
-      children: <Widget>[
-        AppTextWidget(
-          title,
-          fontSize: context.sp(0.034),
-          color: AppColors.textSecondary,
-        ),
-        SizedBox(height: context.hp(0.002)),
-        RichText(
-          text: TextSpan(
-            style: TextStyle(
-              fontFamily: AppStrings.fontFamily,
-              color: AppColors.textPrimary,
-            ),
-            children: <TextSpan>[
-              TextSpan(
-                text: price,
-                style: TextStyle(
-                  fontSize: context.sp(0.045),
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              if (subtitle.isNotEmpty)
-                TextSpan(
-                  text: ' $subtitle',
-                  style: TextStyle(
-                    fontSize: context.sp(0.029),
-                    fontWeight: FontWeight.w400,
+      height: h,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        physics: const BouncingScrollPhysics(),
+        itemCount: images.length,
+        separatorBuilder: (_, __) => SizedBox(width: context.wp(0.02)),
+        itemBuilder: (BuildContext c, int i) {
+          return ClipRRect(
+            borderRadius: BorderRadius.circular(12),
+            child: Image.network(
+              images[i],
+              width: context.wp(0.7),
+              height: h,
+              fit: BoxFit.cover,
+              loadingBuilder:
+                  (BuildContext c, Widget child, ImageChunkEvent? p) {
+                    if (p == null) return child;
+                    return Container(
+                      width: context.wp(0.7),
+                      color: AppColors.softCream,
+                      child: const Center(
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: AppColors.actionNavy,
+                        ),
+                      ),
+                    );
+                  },
+              errorBuilder: (BuildContext c, Object e, StackTrace? s) =>
+                  Container(
+                    width: context.wp(0.7),
+                    color: AppColors.softCream,
+                    child: Icon(
+                      Icons.broken_image_outlined,
+                      color: AppColors.textSecondary,
+                      size: context.wp(0.1),
+                    ),
                   ),
-                ),
-            ],
-          ),
-        ),
-      ],
+            ),
+          );
+        },
+      ),
     );
   }
 }

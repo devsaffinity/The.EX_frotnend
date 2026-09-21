@@ -3,6 +3,7 @@ import 'package:gathera/data/firestore_service.dart';
 import 'package:gathera/data/models/app_user.dart';
 import 'package:gathera/routes/app_routes.dart';
 import 'package:gathera/services/community_path_service.dart';
+import 'package:gathera/services/session_guard_service.dart';
 import 'package:get/get.dart';
 
 class SplashController extends GetxController {
@@ -17,8 +18,21 @@ class SplashController extends GetxController {
     if (isClosed) {
       return;
     }
-    if (FirebaseAuth.instance.currentUser == null) {
+    final User? authUser = FirebaseAuth.instance.currentUser;
+    if (authUser == null) {
       Get.offNamed(AppRoutes.login);
+      return;
+    }
+    // Enforce single active session: if another device has taken over, sign out
+    // and send the user back to login.
+    final bool ownsSession = await SessionGuardService.to.validateOnStartup(
+      authUser.uid,
+    );
+    if (!ownsSession) {
+      if (isClosed) {
+        return;
+      }
+      await SessionGuardService.to.forceLogout();
       return;
     }
     // Signed-in already: load the saved community path and route accordingly.

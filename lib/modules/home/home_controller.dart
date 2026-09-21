@@ -275,7 +275,9 @@ class HomeController extends GetxController {
   }
 
   void onStayConnectedTap() {
-    Get.toNamed(AppRoutes.membershipPage);
+    // Subscription is only reachable via the Content Library gate now: show the
+    // paywall for non-subscribers, or the library for subscribers.
+    onContentTap();
   }
 
   void resetToHomeTab() {

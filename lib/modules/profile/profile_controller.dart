@@ -146,8 +146,9 @@ class ProfileController extends GetxController {
   }
 
   void openSavedContent() {
-    // Saved content is part of the paid Content Library; gate it so lapsed /
-    // non-subscribers don't see saved articles.
+    // Saved content is part of the paid Content Library. Subscription is only
+    // offered via the Content Library card on Home, so non-subscribers get a
+    // hint here rather than a paywall.
     if (PurchaseService.to.isPremium.value) {
       Get.toNamed(AppRoutes.savedContent);
     } else {

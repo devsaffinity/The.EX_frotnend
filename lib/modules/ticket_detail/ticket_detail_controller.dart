@@ -1,59 +1,92 @@
-import 'package:get/get.dart';
+import 'package:flutter/material.dart';
+import 'package:gathera/constants/app_colors.dart';
+import 'package:gathera/constants/app_strings.dart';
+import 'package:gathera/data/booking_link.dart';
+import 'package:gathera/data/firestore_service.dart';
+import 'package:gathera/data/models/ticket_doc.dart';
+import 'package:gathera/data/money.dart';
 import 'package:gathera/modules/event_schedule/event_schedule_binding.dart';
 import 'package:gathera/modules/event_schedule/event_schedule_screen.dart';
-import 'package:gathera/modules/ticket_purchase/ticket_purchase_model.dart';
-import 'package:gathera/widgets/purchase_status_dialog.dart';
+import 'package:gathera/widgets/booking_review_dialog.dart';
+import 'package:get/get.dart';
 
+/// Ticket detail. No in-app payment: the user reviews the selection, then is
+/// handed off to the provider's external `purchaseUrl`.
 class TicketDetailController extends GetxController {
-  late final TicketPurchaseModel ticket;
+  late final TicketDoc ticket;
+  final RxBool isOpening = false.obs;
 
   @override
   void onInit() {
     super.onInit();
-    ticket = Get.arguments as TicketPurchaseModel;
+    ticket = Get.arguments as TicketDoc;
   }
 
-  void onPurchaseTap() {
+  String get priceLabel => Money.format(ticket.price, ticket.currency);
+
+  /// Review then open the external purchase page.
+  void onContinueToPayment() {
+    if (!ticket.canPurchase) {
+      _toast(AppStrings.ticketUnavailable, error: true);
+      return;
+    }
     Get.dialog<void>(
-      ContinuePaymentDialog(onContinue: _showCheckingStatus),
+      BookingReviewDialog(
+        title: AppStrings.reviewSelection,
+        itemName: ticket.name,
+        priceLabel: priceLabel,
+        actionLabel: AppStrings.continueToPayment,
+        onConfirm: _openExternal,
+      ),
       barrierDismissible: true,
     );
   }
 
-  void _showCheckingStatus() {
-    Get.back<void>();
-    Get.dialog<void>(
-      const CheckingPaymentDialog(),
-      barrierDismissible: false,
-    );
-    Future<void>.delayed(const Duration(seconds: 2), () {
-      if (Get.isDialogOpen ?? false) {
-        Get.back<void>();
-      }
-      Get.dialog<void>(
-        PurchaseConfirmedDialog(onViewEventDetails: _openEventDetails),
-        barrierDismissible: true,
-      );
-    });
-  }
-
-  void showPurchaseFailed() {
+  Future<void> _openExternal() async {
     if (Get.isDialogOpen ?? false) {
       Get.back<void>();
     }
-    Get.dialog<void>(
-      PurchaseFailedDialog(onTryAgain: _showCheckingStatus),
-      barrierDismissible: true,
-    );
+    if (isOpening.value) {
+      return;
+    }
+    isOpening.value = true;
+    final bool launched = await BookingLink.open(ticket.purchaseUrl);
+    isOpening.value = false;
+    if (!launched) {
+      _toast(AppStrings.couldNotOpenPurchase, error: true);
+    }
   }
 
-  void _openEventDetails() {
-    if (Get.isDialogOpen ?? false) {
-      Get.back<void>();
+  Future<void> onViewEventDetails() async {
+    final dynamic event = await FirestoreService.to.fetchEvent(ticket.eventId);
+    if (event == null) {
+      _toast(AppStrings.eventUnavailable, error: true);
+      return;
     }
     Get.to(
       () => const EventScheduleScreen(),
       binding: EventScheduleBinding(),
+    );
+  }
+
+  Future<void> onShare() => _openOptional(ticket.shareUrl);
+  Future<void> onSupport() => _openOptional(ticket.supportUrl);
+
+  Future<void> _openOptional(String url) async {
+    final bool launched = await BookingLink.open(url);
+    if (!launched) {
+      _toast(AppStrings.couldNotOpenLink, error: true);
+    }
+  }
+
+  void _toast(String message, {bool error = false}) {
+    Get.snackbar(
+      AppStrings.ticket,
+      message,
+      snackPosition: SnackPosition.BOTTOM,
+      backgroundColor: error ? AppColors.softCoral : AppColors.actionNavy,
+      colorText: AppColors.white,
+      margin: const EdgeInsets.all(16),
     );
   }
 }

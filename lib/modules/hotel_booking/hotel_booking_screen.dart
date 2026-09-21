@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:gathera/constants/app_assets.dart';
 import 'package:gathera/constants/app_colors.dart';
 import 'package:gathera/constants/app_strings.dart';
+import 'package:gathera/data/models/hotel_doc.dart';
+import 'package:gathera/data/money.dart';
 import 'package:gathera/extension/extension.dart';
 import 'package:gathera/modules/hotel_booking/hotel_booking_controller.dart';
-import 'package:gathera/modules/hotel_booking/hotel_booking_model.dart';
+import 'package:gathera/widgets/app_back_button.dart';
 import 'package:gathera/widgets/app_text_widget.dart';
-import 'package:gathera/widgets/hotel_booking_card.dart';
+import 'package:gathera/widgets/booking_states.dart';
 import 'package:get/get.dart';
 
 class HotelBookingScreen extends GetView<HotelBookingController> {
@@ -21,131 +21,229 @@ class HotelBookingScreen extends GetView<HotelBookingController> {
         child: Padding(
           padding: context.symmetricPadding(horizontal: 0.05, vertical: 0.02),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               Row(
                 children: <Widget>[
-                  InkWell(
-                    onTap: Get.back,
-                    borderRadius: BorderRadius.circular(40),
-                    child: Container(
-                      width: context.wp(0.09),
-                      height: context.wp(0.09),
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: Border.all(color: AppColors.bg_color),
-                      ),
-                      child: Center(
-                        child: SvgPicture.asset(
-                          AppAssets.backArrow,
-                          width: context.wp(0.038),
-                          height: context.wp(0.038),
-                          colorFilter: const ColorFilter.mode(
-                            AppColors.bg_color,
-                            BlendMode.srcIn,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                  SizedBox(width: context.wp(0.03)),
-                  Expanded(
-                    child: AppTextWidget(
-                      AppStrings.hotelBooking,
-                      fontSize: context.sp(0.038),
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  PopupMenuButton<String>(
-                    color: AppColors.white,
-                    elevation: 8,
-                    padding: EdgeInsets.zero,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    offset: Offset(-context.wp(0.03), context.hp(0.05)),
-                    itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
-                      PopupMenuItem<String>(
-                        value: AppStrings.bookingInstructions,
-                        child: SizedBox(
-                          width: context.wp(0.32),
-                          child: AppTextWidget(
-                            AppStrings.bookingInstructions,
-                            fontSize: context.sp(0.03),
-                          ),
-                        ),
-                      ),
-                      PopupMenuItem<String>(
-                        value: AppStrings.contactSupport,
-                        child: SizedBox(
-                          width: context.wp(0.32),
-                          child: AppTextWidget(
-                            AppStrings.contactSupport,
-                            fontSize: context.sp(0.03),
-                          ),
-                        ),
-                      ),
-                    ],
-                    child: Container(
-                      width: context.wp(0.095),
-                      height: context.wp(0.095),
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: Border.all(color: AppColors.bg_color),
-                      ),
-                      child: Icon(
-                        Icons.menu_rounded,
-                        size: context.wp(0.052),
-                        color: AppColors.bg_color,
-                      ),
-                    ),
+                  const AppBackButton(),
+                  SizedBox(width: context.wp(0.04)),
+                  AppTextWidget(
+                    AppStrings.hotels,
+                    fontSize: context.sp(0.05),
+                    fontWeight: FontWeight.w600,
                   ),
                 ],
               ),
-              SizedBox(height: context.hp(0.032)),
-              AppTextWidget(
-                AppStrings.chooseHotel,
-                fontSize: context.sp(0.056),
-                fontWeight: FontWeight.w600,
-                textAlign: TextAlign.center,
-              ),
-              SizedBox(height: context.hp(0.008)),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: context.wp(0.06)),
-                child: AppTextWidget(
-                  AppStrings.hotelBookingSubtitle,
-                  fontSize: context.sp(0.031),
-                  color: AppColors.textPrimary,
-                  textAlign: TextAlign.center,
-                  height: 1.35,
-                ),
-              ),
-              SizedBox(height: context.hp(0.025)),
+              SizedBox(height: context.hp(0.02)),
               Expanded(
-                child: Obx(
-                  () => ListView.separated(
+                child: Obx(() {
+                  if (controller.isLoading.value) {
+                    return const BookingLoading();
+                  }
+                  if (controller.hasError.value) {
+                    return BookingError(onRetry: controller.retry);
+                  }
+                  if (controller.hotels.isEmpty) {
+                    return const BookingEmpty(
+                      message: AppStrings.noHotelsAvailable,
+                    );
+                  }
+                  return ListView.separated(
+                    physics: const BouncingScrollPhysics(),
+                    padding: EdgeInsets.only(bottom: context.hp(0.02)),
                     itemCount: controller.hotels.length,
-                    separatorBuilder: (_, __) => SizedBox(height: context.hp(0.018)),
+                    separatorBuilder: (_, __) =>
+                        SizedBox(height: context.hp(0.018)),
                     itemBuilder: (BuildContext context, int index) {
-                      final HotelBookingModel hotel = controller.hotels[index];
-                      return HotelBookingCard(
-                        imagePath: hotel.imagePath,
-                        name: hotel.name,
-                        distance: hotel.distance,
-                        price: hotel.price,
-                        rating: hotel.rating,
-                        amenities: hotel.amenities,
-                        isLiked: hotel.isLiked,
-                        onLikeTap: () => controller.toggleLike(index),
-                        onTap: () => controller.openHotelDetail(hotel),
+                      final HotelDoc h = controller.hotels[index];
+                      return _HotelCard(
+                        hotel: h,
+                        onTap: () => controller.openHotelDetail(h),
                       );
                     },
-                  ),
-                ),
+                  );
+                }),
               ),
             ],
           ),
         ),
       ),
+    );
+  }
+}
+
+class _HotelCard extends StatelessWidget {
+  final HotelDoc hotel;
+  final VoidCallback onTap;
+
+  const _HotelCard({required this.hotel, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(14),
+      child: Container(
+        decoration: BoxDecoration(
+          color: const Color(0xFFFFFDF8),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: AppColors.border),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            _Cover(url: hotel.coverImage),
+            Padding(
+              padding: context.symmetricPadding(
+                horizontal: 0.04,
+                vertical: 0.016,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Row(
+                    children: <Widget>[
+                      Expanded(
+                        child: AppTextWidget(
+                          hotel.name,
+                          fontSize: context.sp(0.042),
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.textPrimary,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      if (hotel.rating != null) ...<Widget>[
+                        Icon(
+                          Icons.star_rounded,
+                          size: context.wp(0.045),
+                          color: AppColors.subscriptionGold,
+                        ),
+                        SizedBox(width: context.wp(0.01)),
+                        AppTextWidget(
+                          hotel.rating!.toStringAsFixed(1),
+                          fontSize: context.sp(0.032),
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.textPrimary,
+                        ),
+                      ],
+                    ],
+                  ),
+                  SizedBox(height: context.hp(0.006)),
+                  Wrap(
+                    spacing: context.wp(0.03),
+                    runSpacing: context.hp(0.004),
+                    children: <Widget>[
+                      _MetaItem(
+                        icon: Icons.bed_rounded,
+                        text: '${hotel.beds} ${AppStrings.bedsLabel}',
+                      ),
+                      _MetaItem(
+                        icon: Icons.bathtub_rounded,
+                        text: '${hotel.bathrooms} ${AppStrings.bathroomsLabel}',
+                      ),
+                      if (hotel.proximityLabel.isNotEmpty)
+                        _MetaItem(
+                          icon: Icons.place_rounded,
+                          text: hotel.proximityLabel,
+                        ),
+                      if (hotel.travelMinutes != null)
+                        _MetaItem(
+                          icon: Icons.directions_walk_rounded,
+                          text: '${hotel.travelMinutes} min',
+                        ),
+                    ],
+                  ),
+                  SizedBox(height: context.hp(0.01)),
+                  AppTextWidget(
+                    hotel.hasValidPrice
+                        ? '${Money.format(hotel.nightlyPrice, hotel.currency)} ${AppStrings.perNight}'
+                        : AppStrings.priceUnavailable,
+                    fontSize: context.sp(0.04),
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.textPrimary,
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Cover extends StatelessWidget {
+  final String url;
+
+  const _Cover({required this.url});
+
+  @override
+  Widget build(BuildContext context) {
+    final double h = context.hp(0.16);
+    if (url.isEmpty) {
+      return Container(
+        height: h,
+        width: double.infinity,
+        color: AppColors.softCream,
+        child: Icon(
+          Icons.image_outlined,
+          size: context.wp(0.1),
+          color: AppColors.textSecondary,
+        ),
+      );
+    }
+    return Image.network(
+      url,
+      height: h,
+      width: double.infinity,
+      fit: BoxFit.cover,
+      loadingBuilder: (BuildContext c, Widget child, ImageChunkEvent? p) {
+        if (p == null) return child;
+        return Container(
+          height: h,
+          color: AppColors.softCream,
+          child: const Center(
+            child: CircularProgressIndicator(
+              strokeWidth: 2,
+              color: AppColors.actionNavy,
+            ),
+          ),
+        );
+      },
+      errorBuilder: (BuildContext c, Object e, StackTrace? s) => Container(
+        height: h,
+        color: AppColors.softCream,
+        child: Icon(
+          Icons.broken_image_outlined,
+          size: context.wp(0.1),
+          color: AppColors.textSecondary,
+        ),
+      ),
+    );
+  }
+}
+
+class _MetaItem extends StatelessWidget {
+  final IconData icon;
+  final String text;
+
+  const _MetaItem({required this.icon, required this.text});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        Icon(icon, size: context.wp(0.04), color: AppColors.textSecondary),
+        SizedBox(width: context.wp(0.012)),
+        AppTextWidget(
+          text,
+          fontSize: context.sp(0.03),
+          color: AppColors.textSecondary,
+        ),
+      ],
     );
   }
 }

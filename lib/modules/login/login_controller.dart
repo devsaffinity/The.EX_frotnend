@@ -6,6 +6,7 @@ import 'package:gathera/data/models/app_user.dart';
 import 'package:gathera/routes/app_routes.dart';
 import 'package:gathera/services/community_path_service.dart';
 import 'package:gathera/services/purchase_service.dart';
+import 'package:gathera/services/session_guard_service.dart';
 import 'package:get/get.dart';
 
 class LoginController extends GetxController {
@@ -48,6 +49,9 @@ class LoginController extends GetxController {
       await _auth.signInWithEmailAndPassword(email: email, password: password);
       final String? uid = _auth.currentUser?.uid;
       if (uid != null) {
+        // Claim this device as the single active session (kicks any other
+        // device that was signed in with the same account).
+        await SessionGuardService.to.claimSession(uid);
         await PurchaseService.to.loginUser(uid);
       }
       // First login shows the community-path selection once; afterwards the

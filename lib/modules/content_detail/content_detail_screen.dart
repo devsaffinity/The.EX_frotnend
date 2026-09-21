@@ -110,6 +110,8 @@ class ContentDetailScreen extends GetView<ContentDetailController> {
                   ],
                 ),
               ),
+              // PDF download disabled per client request.
+              /*
               SizedBox(
                 width: double.infinity,
                 height: context.hp(0.066),
@@ -153,6 +155,7 @@ class ContentDetailScreen extends GetView<ContentDetailController> {
                   ),
                 ),
               ),
+              */
             ],
           ),
         ),

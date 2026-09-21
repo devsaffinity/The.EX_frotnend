@@ -1,62 +1,62 @@
-import 'package:get/get.dart';
-import 'package:gathera/constants/app_assets.dart';
-import 'package:gathera/constants/app_colors.dart';
-import 'package:gathera/constants/app_strings.dart';
+import 'dart:async';
+
+import 'package:gathera/data/firestore_service.dart';
+import 'package:gathera/data/models/ticket_doc.dart';
 import 'package:gathera/modules/ticket_detail/ticket_detail_binding.dart';
 import 'package:gathera/modules/ticket_detail/ticket_detail_screen.dart';
-import 'package:gathera/modules/ticket_purchase/ticket_purchase_model.dart';
+import 'package:get/get.dart';
 
+/// Lists the published ticket catalog for the active event, streamed from
+/// Firestore (`tickets`). Purchasing happens on the provider's external site.
 class TicketPurchaseController extends GetxController {
-  final RxInt selectedIndex = 0.obs;
+  final RxList<TicketDoc> tickets = <TicketDoc>[].obs;
+  final RxBool isLoading = true.obs;
+  final RxBool hasError = false.obs;
 
-  final List<TicketPurchaseModel> tickets = <TicketPurchaseModel>[
-    TicketPurchaseModel(
-      title: AppStrings.generalTicket,
-      availability: AppStrings.generalTicketAvailability,
-      price: AppStrings.generalTicketPrice,
-      description: AppStrings.generalTicketDescription,
-      backgroundColor: AppColors.softYellowBackground,
-      borderColor: AppColors.warmYellowBorder,
-      priceColor: AppColors.warmYellow,
-      iconBackgroundColor: AppColors.softYellowSurface,
-      availabilityDotColor: AppColors.warmYellow,
-      iconPath: AppAssets.goldenTicket,
-    ),
-    TicketPurchaseModel(
-      title: AppStrings.vipTicket,
-      availability: AppStrings.vipTicketAvailability,
-      price: AppStrings.vipTicketPrice,
-      description: AppStrings.vipTicketDescription,
-      backgroundColor: AppColors.softSkyBackground,
-      borderColor: AppColors.softSkyBorder,
-      priceColor: AppColors.skyBlue,
-      iconBackgroundColor: AppColors.white,
-      availabilityDotColor: AppColors.skyBlue,
-      iconPath: AppAssets.vipTicket,
-    ),
-    TicketPurchaseModel(
-      title: AppStrings.groupTicket,
-      availability: AppStrings.groupTicketAvailability,
-      price: AppStrings.groupTicketPrice,
-      description: AppStrings.groupTicketDescription,
-      backgroundColor: AppColors.softCoralBackground,
-      borderColor: AppColors.softCoralBorder,
-      priceColor: AppColors.softCoral,
-      iconBackgroundColor: AppColors.white,
-      availabilityDotColor: AppColors.softCoral,
-      iconPath: AppAssets.groupTicket,
-    ),
-  ];
+  StreamSubscription<List<TicketDoc>>? _sub;
 
-  void selectTicket(int index) {
-    selectedIndex.value = index;
+  @override
+  void onInit() {
+    super.onInit();
+    _load();
   }
 
-  void onContinueTap() {
+  Future<void> _load() async {
+    isLoading.value = true;
+    hasError.value = false;
+    final String eventId = await FirestoreService.to.activeEventId();
+    if (eventId.isEmpty) {
+      isLoading.value = false;
+      tickets.clear();
+      return;
+    }
+    _sub?.cancel();
+    _sub = FirestoreService.to.tickets(eventId).listen(
+      (List<TicketDoc> list) {
+        tickets.assignAll(list);
+        isLoading.value = false;
+        hasError.value = false;
+      },
+      onError: (Object _) {
+        isLoading.value = false;
+        hasError.value = true;
+      },
+    );
+  }
+
+  Future<void> retry() => _load();
+
+  void openTicketDetail(TicketDoc ticket) {
     Get.to(
       () => const TicketDetailScreen(),
       binding: TicketDetailBinding(),
-      arguments: tickets[selectedIndex.value],
+      arguments: ticket,
     );
+  }
+
+  @override
+  void onClose() {
+    _sub?.cancel();
+    super.onClose();
   }
 }

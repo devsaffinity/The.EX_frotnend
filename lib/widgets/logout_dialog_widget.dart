@@ -6,10 +6,14 @@ import 'package:gathera/constants/app_strings.dart';
 import 'package:gathera/extension/extension.dart';
 import 'package:gathera/routes/app_routes.dart';
 import 'package:gathera/services/purchase_service.dart';
+import 'package:gathera/services/session_guard_service.dart';
 import 'package:gathera/widgets/app_text_widget.dart';
 import 'package:get/get.dart';
 
 Future<void> _logout() async {
+  // Release the single-device session claim (only if it's still ours) and stop
+  // guarding before signing out.
+  await SessionGuardService.to.endSession();
   await PurchaseService.to.logoutUser();
   await FirebaseAuth.instance.signOut();
   Get.offAllNamed(AppRoutes.login);

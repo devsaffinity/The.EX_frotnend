@@ -8,12 +8,16 @@ import 'package:gathera/data/storage_service.dart';
 import 'package:gathera/firebase_options.dart';
 import 'package:gathera/routes/app_pages.dart';
 import 'package:gathera/services/purchase_service.dart';
+import 'package:gathera/services/session_guard_service.dart';
+import 'package:get_storage/get_storage.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  await GetStorage.init();
   Get.put<FirestoreService>(FirestoreService(), permanent: true);
   Get.put<StorageService>(StorageService(), permanent: true);
+  Get.put<SessionGuardService>(SessionGuardService(), permanent: true);
   await Get.putAsync<PurchaseService>(
     () => PurchaseService().init(),
     permanent: true,

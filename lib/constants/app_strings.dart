@@ -72,6 +72,11 @@ class AppStrings {
       'App Store account settings.';
   static const String freeSuffix = 'free';
   static const String thenPrefix = 'then';
+  static const String savedContentLocked =
+      'Unlock the Content Library from Home to save and view articles.';
+  static const String signedOutTitle = 'Signed out';
+  static const String signedOutOtherDevice =
+      'Your account was signed in on another device.';
   static const String preparingPdf = 'Preparing PDF…';
   // Community option feedback.
   static const String allMarkedRead = 'All channels marked as read';
@@ -107,6 +112,22 @@ class AppStrings {
   static const String enterAccessCode = 'Enter Access Code';
   static const String chooseYourPath = 'Choose Your Path';
   static const String selectYourGroup = 'Select your group to continue';
+  // First-login welcome / content preview.
+  static const String welcomeAboard = 'Welcome aboard';
+  static const String welcomePreviewSubtitle = 'Here\'s what\'s waiting for you inside';
+  static const String previewAnnouncementsTitle = 'Announcements';
+  static const String previewAnnouncementsBody =
+      'Stay on top of the latest event updates and news.';
+  static const String previewCommunityTitle = 'Community';
+  static const String previewCommunityBody =
+      'Connect with your private circle and cohort discussions.';
+  static const String previewContentTitle = 'Content Library';
+  static const String previewContentBody =
+      'Expert talks, guides and resources in one place.';
+  static const String previewScheduleTitle = 'Schedule & Speakers';
+  static const String previewScheduleBody =
+      'Browse sessions and get to know the featured speakers.';
+  static const String getStarted = 'Get Started';
   static const String mensPath = 'Men\'s Path';
   static const String mensPathSubtitle = 'Access for men cohort';
   static const String womensPath = 'Women\'s Path';
@@ -689,4 +710,50 @@ class AppStrings {
   static const String startingFrom = 'Starting from';
   static const String threeNights = '3 nights';
   static const String totalPrice = '\$360 total';
+
+  // ---- Hotel & ticket booking (Firebase-driven) --------------------------
+  static const String ticket = 'Ticket';
+  static const String hotel = 'Hotel';
+  static const String tickets = 'Tickets';
+  static const String hotels = 'Hotels';
+  static const String ticketUnavailable =
+      'This ticket is not available right now.';
+  static const String hotelUnavailable =
+      'This hotel is not available right now.';
+  static const String reviewSelection = 'Review Selection';
+  static const String reviewStay = 'Review Your Stay';
+  static const String externalRedirectNote =
+      'You\'ll be taken to the provider\'s site to complete this securely. '
+      'Payment is handled there, not in the app.';
+  static const String couldNotOpenPurchase =
+      'Could not open the purchase page. Please try again.';
+  static const String couldNotOpenBooking =
+      'Could not open the booking page. Please try again.';
+  static const String couldNotOpenLink = 'Could not open the link.';
+  static const String eventUnavailable = 'Event details are unavailable.';
+  static const String total = 'Total';
+  static const String night = 'night';
+  static const String nights = 'nights';
+  static const String perNight = '/ night';
+  static const String retry = 'Retry';
+  static const String bookingLoadError =
+      'Something went wrong loading this. Please try again.';
+  static const String noHotelsAvailable = 'No hotels available yet.';
+  static const String noTicketsAvailable = 'No tickets available yet.';
+  static const String soldOutLabel = 'Sold Out';
+  static const String priceUnavailable = 'Price unavailable';
+  static const String facilities = 'Facilities';
+  static const String address = 'Address';
+  static const String whatsIncluded = 'What\'s Included';
+  static const String dateAndTime = 'Date & Time';
+  static const String checkIn = 'Check-in';
+  static const String checkOut = 'Checkout';
+  static const String locationLabel = 'Location';
+  static const String eventPinLabel = 'Event';
+  static const String hotelPinLabel = 'Hotel';
+  static const String openInGoogleMaps = 'Open in Google Maps';
+  static const String bedsLabel = 'Beds';
+  static const String bathroomsLabel = 'Baths';
+  static const String viewTickets = 'View tickets';
+  static const String viewHotels = 'View hotels';
 }

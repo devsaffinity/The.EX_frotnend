@@ -1,39 +1,52 @@
-import 'package:get/get.dart';
-import 'package:gathera/constants/app_assets.dart';
-import 'package:gathera/constants/app_strings.dart';
+import 'dart:async';
+
+import 'package:gathera/data/firestore_service.dart';
+import 'package:gathera/data/models/hotel_doc.dart';
 import 'package:gathera/modules/hotel_detail/hotel_detail_binding.dart';
 import 'package:gathera/modules/hotel_detail/hotel_detail_screen.dart';
-import 'package:gathera/modules/hotel_booking/hotel_booking_model.dart';
+import 'package:get/get.dart';
 
+/// Lists the published hotel catalog for the active event, streamed from
+/// Firestore (`hotelBookings`). No in-app reservations are created here.
 class HotelBookingController extends GetxController {
-  final RxList<HotelBookingModel> hotels = <HotelBookingModel>[
-    HotelBookingModel(
-      imagePath: AppAssets.hotelBook1,
-      name: AppStrings.serenHotel,
-      distance: AppStrings.hotelDistanceOne,
-      price: AppStrings.hotelPriceOne,
-      rating: AppStrings.hotelRatingOne,
-      amenities: <String>[
-        AppStrings.hotelAmenityWifi,
-        AppStrings.hotelAmenityBreakfast,
-        AppStrings.hotelAmenityShuttle,
-      ],
-    ),
-    HotelBookingModel(
-      imagePath: AppAssets.hotelBook2,
-      name: AppStrings.novaSuites,
-      distance: AppStrings.hotelDistanceTwo,
-      price: AppStrings.hotelPriceTwo,
-      rating: AppStrings.hotelRatingTwo,
-      amenities: <String>[
-        AppStrings.hotelAmenityWifi,
-        AppStrings.hotelAmenityBreakfast,
-        AppStrings.hotelAmenityShuttle,
-      ],
-    ),
-  ].obs;
+  final RxList<HotelDoc> hotels = <HotelDoc>[].obs;
+  final RxBool isLoading = true.obs;
+  final RxBool hasError = false.obs;
 
-  void openHotelDetail(HotelBookingModel hotel) {
+  StreamSubscription<List<HotelDoc>>? _sub;
+
+  @override
+  void onInit() {
+    super.onInit();
+    _load();
+  }
+
+  Future<void> _load() async {
+    isLoading.value = true;
+    hasError.value = false;
+    final String eventId = await FirestoreService.to.activeEventId();
+    if (eventId.isEmpty) {
+      isLoading.value = false;
+      hotels.clear();
+      return;
+    }
+    _sub?.cancel();
+    _sub = FirestoreService.to.hotels(eventId).listen(
+      (List<HotelDoc> list) {
+        hotels.assignAll(list);
+        isLoading.value = false;
+        hasError.value = false;
+      },
+      onError: (Object _) {
+        isLoading.value = false;
+        hasError.value = true;
+      },
+    );
+  }
+
+  Future<void> retry() => _load();
+
+  void openHotelDetail(HotelDoc hotel) {
     Get.to(
       () => const HotelDetailScreen(),
       binding: HotelDetailBinding(),
@@ -41,8 +54,9 @@ class HotelBookingController extends GetxController {
     );
   }
 
-  void toggleLike(int index) {
-    hotels[index].isLiked = !hotels[index].isLiked;
-    hotels.refresh();
+  @override
+  void onClose() {
+    _sub?.cancel();
+    super.onClose();
   }
 }

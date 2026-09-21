@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:gathera/constants/app_assets.dart';
 import 'package:gathera/constants/app_colors.dart';
 import 'package:gathera/constants/app_strings.dart';
+import 'package:gathera/data/models/ticket_doc.dart';
+import 'package:gathera/data/money.dart';
 import 'package:gathera/extension/extension.dart';
 import 'package:gathera/modules/ticket_purchase/ticket_purchase_controller.dart';
-import 'package:gathera/modules/ticket_purchase/ticket_purchase_model.dart';
+import 'package:gathera/widgets/app_back_button.dart';
 import 'package:gathera/widgets/app_text_widget.dart';
-import 'package:gathera/widgets/ticket_option_card.dart';
+import 'package:gathera/widgets/booking_states.dart';
 import 'package:get/get.dart';
 
 class TicketPurchaseScreen extends GetView<TicketPurchaseController> {
@@ -21,109 +21,163 @@ class TicketPurchaseScreen extends GetView<TicketPurchaseController> {
         child: Padding(
           padding: context.symmetricPadding(horizontal: 0.05, vertical: 0.02),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               Row(
                 children: <Widget>[
-                  InkWell(
-                    onTap: Get.back,
-                    borderRadius: BorderRadius.circular(40),
-                    child: Container(
-                      width: context.wp(0.1),
-                      height: context.wp(0.1),
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: Border.all(color: AppColors.bg_color),
-                      ),
-                      child: Center(
-                        child: SvgPicture.asset(
-                          AppAssets.backArrow,
-                          width: context.wp(0.04),
-                          height: context.wp(0.04),
-                          colorFilter: const ColorFilter.mode(
-                            AppColors.bg_color,
-                            BlendMode.srcIn,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                  SizedBox(width: context.wp(0.03)),
-                  Expanded(
-                    child: AppTextWidget(
-                      AppStrings.ticketPurchase,
-                      fontSize: context.sp(0.04),
-                      fontWeight: FontWeight.w600,
-                    ),
+                  const AppBackButton(),
+                  SizedBox(width: context.wp(0.04)),
+                  AppTextWidget(
+                    AppStrings.tickets,
+                    fontSize: context.sp(0.05),
+                    fontWeight: FontWeight.w600,
                   ),
                 ],
               ),
-              SizedBox(height: context.hp(0.045)),
-              AppTextWidget(
-                AppStrings.chooseATicket,
-                fontSize: context.sp(0.064),
-                fontWeight: FontWeight.w600,
-                textAlign: TextAlign.center,
-              ),
-              SizedBox(height: context.hp(0.01)),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: context.wp(0.08)),
-                child: AppTextWidget(
-                  AppStrings.ticketPurchaseSubtitle,
-                  fontSize: context.sp(0.033),
-                  color: AppColors.textPrimary,
-                  textAlign: TextAlign.center,
-                  height: 1.45,
-                ),
-              ),
-              SizedBox(height: context.hp(0.03)),
+              SizedBox(height: context.hp(0.02)),
               Expanded(
-                child: ListView.separated(
-                  itemCount: controller.tickets.length,
-                  separatorBuilder: (_, __) => SizedBox(height: context.hp(0.018)),
-                  itemBuilder: (BuildContext context, int index) {
-                    final TicketPurchaseModel item = controller.tickets[index];
-                    return Obx(
-                          () => TicketOptionCard(
-                        title: item.title,
-                        availability: item.availability,
-                        price: item.price,
-                        description: item.description,
-                        backgroundColor: item.backgroundColor,
-                        borderColor: item.borderColor,
-                        priceColor: item.priceColor,
-                        iconBackgroundColor: item.iconBackgroundColor,
-                        availabilityDotColor: item.availabilityDotColor,
-                        iconPath: item.iconPath,
-                        isSelected: controller.selectedIndex.value == index,
-                        onTap: () => controller.selectTicket(index),
-                      ),
+                child: Obx(() {
+                  if (controller.isLoading.value) {
+                    return const BookingLoading();
+                  }
+                  if (controller.hasError.value) {
+                    return BookingError(onRetry: controller.retry);
+                  }
+                  if (controller.tickets.isEmpty) {
+                    return const BookingEmpty(
+                      message: AppStrings.noTicketsAvailable,
                     );
-                  },
-                ),
-              ),
-              SizedBox(
-                width: double.infinity,
-                height: context.hp(0.067),
-                child: ElevatedButton(
-                  onPressed: controller.onContinueTap,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.bg_color,
-                    elevation: 0,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(36),
-                    ),
-                  ),
-                  child: AppTextWidget(
-                    AppStrings.continueText,
-                    fontSize: context.sp(0.037),
-                    fontWeight: FontWeight.w400,
-                    color: AppColors.white,
-                  ),
-                ),
+                  }
+                  return ListView.separated(
+                    physics: const BouncingScrollPhysics(),
+                    padding: EdgeInsets.only(bottom: context.hp(0.02)),
+                    itemCount: controller.tickets.length,
+                    separatorBuilder: (_, __) =>
+                        SizedBox(height: context.hp(0.016)),
+                    itemBuilder: (BuildContext context, int index) {
+                      final TicketDoc t = controller.tickets[index];
+                      return _TicketCard(
+                        ticket: t,
+                        onTap: () => controller.openTicketDetail(t),
+                      );
+                    },
+                  );
+                }),
               ),
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _TicketCard extends StatelessWidget {
+  final TicketDoc ticket;
+  final VoidCallback onTap;
+
+  const _TicketCard({required this.ticket, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final bool soldOut = ticket.isSoldOut;
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(14),
+      child: Container(
+        padding: context.symmetricPadding(horizontal: 0.04, vertical: 0.02),
+        decoration: BoxDecoration(
+          color: const Color(0xFFFFFDF8),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: AppColors.border),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Row(
+              children: <Widget>[
+                Expanded(
+                  child: AppTextWidget(
+                    ticket.name,
+                    fontSize: context.sp(0.04),
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.textPrimary,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                if (ticket.type.isNotEmpty)
+                  Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: context.wp(0.03),
+                      vertical: context.hp(0.004),
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.softCream,
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(color: AppColors.border),
+                    ),
+                    child: AppTextWidget(
+                      ticket.type,
+                      fontSize: context.sp(0.026),
+                      color: AppColors.textPrimary,
+                    ),
+                  ),
+              ],
+            ),
+            SizedBox(height: context.hp(0.01)),
+            Row(
+              children: <Widget>[
+                AppTextWidget(
+                  ticket.price == null
+                      ? AppStrings.priceUnavailable
+                      : Money.format(ticket.price, ticket.currency),
+                  fontSize: context.sp(0.042),
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.textPrimary,
+                ),
+                const Spacer(),
+                _AvailabilityPill(soldOut: soldOut, ticket: ticket),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _AvailabilityPill extends StatelessWidget {
+  final bool soldOut;
+  final TicketDoc ticket;
+
+  const _AvailabilityPill({required this.soldOut, required this.ticket});
+
+  @override
+  Widget build(BuildContext context) {
+    final String label = soldOut
+        ? AppStrings.soldOutLabel
+        : (ticket.availability.isNotEmpty
+              ? ticket.availability
+              : (ticket.remaining != null ? '${ticket.remaining} left' : ''));
+    if (label.isEmpty) {
+      return const SizedBox.shrink();
+    }
+    final Color color = soldOut ? AppColors.softCoral : AppColors.successGreen;
+    return Container(
+      padding: EdgeInsets.symmetric(
+        horizontal: context.wp(0.03),
+        vertical: context.hp(0.004),
+      ),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: AppTextWidget(
+        label,
+        fontSize: context.sp(0.026),
+        fontWeight: FontWeight.w500,
+        color: color,
       ),
     );
   }
