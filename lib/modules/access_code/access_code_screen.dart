@@ -251,15 +251,17 @@ class _BrandIntroPage extends GetView<AccessCodeController> {
                                       textAlign: TextAlign.center,
                                       letterSpacing: 1.2,
                                     ),
-                                    if (brand.isMen)
-                                      const Spacer(flex: 5)
-                                    else
-                                      // GAL.EX's plate carries its burgundy
-                                      // panel lower than MAN.EX's navy one,
-                                      // and the satin fold above it is light.
-                                      // Drop the heading onto the panel rather
-                                      // than letting it straddle the fold.
-                                      SizedBox(height: context.hp(0.23)),
+                                    // Both plates carry their panel well down
+                                    // the frame — MAN.EX's navy on a diagonal,
+                                    // GAL.EX's burgundy below a pale satin
+                                    // fold. Measured against each plate, the
+                                    // heading drops onto the panel instead of
+                                    // straddling the edge above it.
+                                    SizedBox(
+                                      height: context.hp(
+                                        brand.isMen ? 0.215 : 0.23,
+                                      ),
+                                    ),
                                     AppTextWidget(
                                       AppStrings.welcomeToPrefix,
                                       fontSize: context.sp(0.06),
