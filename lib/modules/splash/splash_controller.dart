@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:gathera/data/firestore_service.dart';
 import 'package:gathera/data/models/app_user.dart';
@@ -13,8 +15,25 @@ class SplashController extends GetxController {
     _goNext();
   }
 
+  /// Completed by the splash once the opening has played out — the end of the
+  /// brand video, or of the built-in animation.
+  final Completer<void> _opening = Completer<void>();
+
+  /// Called by the splash when the opening finishes.
+  void markOpeningComplete() {
+    if (!_opening.isCompleted) {
+      _opening.complete();
+    }
+  }
+
   Future<void> _goNext() async {
-    await Future<void>.delayed(const Duration(seconds: 2));
+    // Wait for the opening rather than a fixed delay, so neither the
+    // animation nor a longer brand film gets cut off. The timeout keeps
+    // startup safe if a video stalls or fails to report completion.
+    await Future.any(<Future<void>>[
+      _opening.future,
+      Future<void>.delayed(const Duration(seconds: 8)),
+    ]);
     if (isClosed) {
       return;
     }

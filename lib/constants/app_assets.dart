@@ -85,6 +85,9 @@ class AppAssets {
   // Onboarding backdrops. Stand-ins under the Unsplash licence (free for
   // commercial use) until the client supplies the photography from her
   // designs; each is tinted behind a scrim so text keeps its contrast.
+  /// The client's opening film. Optional: the splash plays it when the file
+  /// is present and falls back to the animated logo reveal when it is not.
+  static const String introVideo = 'assets/video/intro.mp4';
   static const String bgTheEx = 'assets/images/bg_theex.jpg';
   static const String bgManEx = 'assets/images/bg_manex.jpg';
   static const String bgGalEx = 'assets/images/bg_galex.jpg';
