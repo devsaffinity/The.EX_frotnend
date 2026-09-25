@@ -251,7 +251,15 @@ class _BrandIntroPage extends GetView<AccessCodeController> {
                                       textAlign: TextAlign.center,
                                       letterSpacing: 1.2,
                                     ),
-                                    Spacer(flex: brand.isMen ? 5 : 7),
+                                    if (brand.isMen)
+                                      const Spacer(flex: 5)
+                                    else
+                                      // GAL.EX's plate carries its burgundy
+                                      // panel lower than MAN.EX's navy one,
+                                      // and the satin fold above it is light.
+                                      // Drop the heading onto the panel rather
+                                      // than letting it straddle the fold.
+                                      SizedBox(height: context.hp(0.23)),
                                     AppTextWidget(
                                       AppStrings.welcomeToPrefix,
                                       fontSize: context.sp(0.06),
@@ -342,6 +350,25 @@ class _WelcomeAboardPage extends GetView<AccessCodeController> {
           // screen's copy does — white type would land on the light header.
           // Bring the panel up to just under the logo, as the client's design
           // has it. GAL.EX has its own pale plate and needs no help.
+          // MAN.EX's plate puts a dark book top-left, exactly where the mark
+          // now sits, so lift that band enough for the wordmark to read.
+          if (brand.isMen)
+            Positioned.fill(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: RadialGradient(
+                    center: const Alignment(-0.75, -0.92),
+                    radius: 0.62,
+                    colors: <Color>[
+                      AppColors.white.withValues(alpha: 0.88),
+                      AppColors.white.withValues(alpha: 0.55),
+                      Colors.transparent,
+                    ],
+                    stops: const <double>[0.0, 0.45, 1.0],
+                  ),
+                ),
+              ),
+            ),
           Positioned.fill(
             child: DecoratedBox(
               decoration: BoxDecoration(
@@ -384,12 +411,10 @@ class _WelcomeAboardPage extends GetView<AccessCodeController> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   SizedBox(height: context.hp(0.01)),
-                  Center(
-                    child: Image.asset(
-                      brand.logo,
-                      height: context.hp(0.07),
-                      fit: BoxFit.contain,
-                    ),
+                  Image.asset(
+                    brand.logo,
+                    height: context.hp(0.095),
+                    fit: BoxFit.contain,
                   ),
                   SizedBox(height: context.hp(0.018)),
                   AppTextWidget(
@@ -588,7 +613,7 @@ class _PreviewCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: EdgeInsets.only(bottom: context.hp(0.012)),
+      margin: EdgeInsets.only(bottom: context.hp(0.005)),
       padding: context.symmetricPadding(horizontal: 0.04, vertical: 0.026),
       decoration: BoxDecoration(
         color: brand.previewCard,
