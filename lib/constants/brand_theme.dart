@@ -26,17 +26,25 @@ class BrandTheme {
   String get about => isMen ? AppStrings.manExAbout : AppStrings.galExAbout;
   String get logo => isMen ? AppAssets.manExLogo : AppAssets.galExLogo;
 
-  /// Photographic backdrop for the brand pages.
+  /// Backdrop for the "Welcome to MAN.EX / GAL.EX" intro. These are the
+  /// client's own plates: a light styled header over the brand-coloured panel
+  /// the body copy sits on, so they need no scrim.
   String get background => isMen ? AppAssets.bgManEx : AppAssets.bgGalEx;
 
-  /// Tint laid over [background] on the dark brand intro. Heavy enough that
-  /// white body copy stays legible over the photograph.
-  Color get introScrim => (isMen ? AppColors.manExBg : AppColors.galExBg)
-      .withValues(alpha: 0.80);
+  /// Backdrop for the welcome-aboard page. MAN.EX reuses the navy plate;
+  /// GAL.EX uses the pale marble one its design calls for.
+  String get previewBackground =>
+      isMen ? AppAssets.bgManEx : AppAssets.bgGalExLight;
 
-  /// Tint laid over [background] on the welcome-aboard page, which uses the
-  /// lighter preview ground.
-  Color get previewScrim => previewBg.withValues(alpha: 0.86);
+  /// Gap between the tagline and the heading on the brand intro. The two
+  /// plates break from header to panel at slightly different heights, so this
+  /// is what keeps the white heading off the light styled header.
+  double get headingTopGap => isMen ? 0.125 : 0.175;
+
+  /// Tagline colour on the brand intro. It sits on the plate's light styled
+  /// header, so the light accent has too little contrast there.
+  Color get taglineOnHeader =>
+      isMen ? AppColors.manExGoldDeep : AppColors.galExBg;
 
   // Dark brand background (used on the "Welcome to MAN.EX/GAL.EX" intro).
   Color get bg => isMen ? AppColors.manExBg : AppColors.galExBg;

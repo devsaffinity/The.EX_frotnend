@@ -28,7 +28,9 @@ class AccessCodeScreen extends GetView<AccessCodeController> {
             children: <Widget>[
               const _TheExIntroPage(),
               _BrandIntroPage(key: ValueKey<bool>(BrandTheme.current().isMen)),
-              _WelcomeAboardPage(key: ValueKey<bool>(BrandTheme.current().isMen)),
+              _WelcomeAboardPage(
+                key: ValueKey<bool>(BrandTheme.current().isMen),
+              ),
             ],
           );
         },
@@ -49,14 +51,8 @@ class _TheExIntroPage extends GetView<AccessCodeController> {
       decoration: BoxDecoration(
         color: AppColors.theExCream,
         image: DecorationImage(
-          image: const AssetImage(AppAssets.bgTheEx),
+          image: AssetImage(AppAssets.bgTheEx),
           fit: BoxFit.cover,
-          // Cream is the ground here, so the scrim is light and the navy
-          // body copy keeps its contrast over the leaf shadows.
-          colorFilter: ColorFilter.mode(
-            AppColors.theExCream.withValues(alpha: 0.68),
-            BlendMode.srcOver,
-          ),
         ),
       ),
       child: SafeArea(
@@ -175,15 +171,10 @@ class _BrandIntroPage extends GetView<AccessCodeController> {
     final String prefix = brand.name.split('.').first; // MAN / GAL
     return Container(
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: <Color>[brand.bg, brand.bgDeep],
-        ),
+        color: brand.bgDeep,
         image: DecorationImage(
           image: AssetImage(brand.background),
           fit: BoxFit.cover,
-          colorFilter: ColorFilter.mode(brand.introScrim, BlendMode.srcOver),
         ),
       ),
       child: SafeArea(
@@ -197,35 +188,23 @@ class _BrandIntroPage extends GetView<AccessCodeController> {
                   child: Column(
                     children: <Widget>[
                       SizedBox(height: context.hp(0.02)),
-                      // Both brand marks are drawn in dark ink for light
-                      // backgrounds, so they vanish against the dark gradient.
-                      // The client's design sits them on a light header; this
-                      // plate reproduces that.
-                      Container(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: context.wp(0.07),
-                          vertical: context.hp(0.018),
-                        ),
-                        decoration: BoxDecoration(
-                          color: brand.previewCard,
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: Image.asset(
-                          brand.logo,
-                          height: context.hp(0.09),
-                          fit: BoxFit.contain,
-                        ),
+                      Image.asset(
+                        brand.logo,
+                        height: context.hp(0.09),
+                        fit: BoxFit.contain,
                       ),
                       SizedBox(height: context.hp(0.016)),
                       AppTextWidget(
                         brand.tagline,
                         fontSize: context.sp(0.028),
                         fontWeight: FontWeight.w600,
-                        color: brand.accent,
+                        color: brand.taglineOnHeader,
                         textAlign: TextAlign.center,
                         letterSpacing: 1.2,
                       ),
-                      SizedBox(height: context.hp(0.03)),
+                      // Drop the heading clear of the plate's light header so
+                      // the white type lands on the brand-coloured panel.
+                      SizedBox(height: context.hp(brand.headingTopGap)),
                       AppTextWidget(
                         AppStrings.welcomeToPrefix,
                         fontSize: context.sp(0.06),
@@ -301,105 +280,114 @@ class _WelcomeAboardPage extends GetView<AccessCodeController> {
       decoration: BoxDecoration(
         color: brand.previewBg,
         image: DecorationImage(
-          image: AssetImage(brand.background),
+          image: AssetImage(brand.previewBackground),
           fit: BoxFit.cover,
-          colorFilter: ColorFilter.mode(brand.previewScrim, BlendMode.srcOver),
         ),
       ),
-      child: SafeArea(
-        child: Padding(
-          padding: context.symmetricPadding(horizontal: 0.055, vertical: 0.02),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              SizedBox(height: context.hp(0.01)),
-              Center(
-                // GAL.EX previews on a light ground where the burgundy mark
-                // reads fine; MAN.EX previews on navy, where its dark ink
-                // needs a light plate behind it.
-                child: brand.isMen
-                    ? Container(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: context.wp(0.06),
-                          vertical: context.hp(0.014),
-                        ),
-                        decoration: BoxDecoration(
-                          color: brand.previewCard,
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                        child: Image.asset(
-                          brand.logo,
-                          height: context.hp(0.06),
-                          fit: BoxFit.contain,
-                        ),
-                      )
-                    : Image.asset(
-                        brand.logo,
-                        height: context.hp(0.07),
-                        fit: BoxFit.contain,
-                      ),
-              ),
-              SizedBox(height: context.hp(0.018)),
-              AppTextWidget(
-                controller.firstName.isEmpty
-                    ? '${AppStrings.welcomeAboard}!'
-                    : '${AppStrings.welcomeAboard}, ${controller.firstName}!',
-                fontSize: context.sp(0.058),
-                fontWeight: FontWeight.w700,
-                color: brand.previewTitle,
-              ),
-              SizedBox(height: context.hp(0.006)),
-              AppTextWidget(
-                '${AppStrings.welcomePreviewInsidePrefix} ${brand.name}',
-                fontSize: context.sp(0.034),
-                color: brand.previewSubtitle,
-              ),
-              SizedBox(height: context.hp(0.024)),
-              Expanded(
-                child: ListView(
-                  physics: const BouncingScrollPhysics(),
-                  padding: EdgeInsets.zero,
-                  children: <Widget>[
-                    _PreviewCard(
-                      brand: brand,
-                      icon: Icons.campaign_rounded,
-                      title: AppStrings.previewAnnouncementsTitle,
-                      body: AppStrings.previewAnnouncementsBody,
-                    ),
-                    _PreviewCard(
-                      brand: brand,
-                      icon: Icons.groups_rounded,
-                      title: AppStrings.previewCommunityTitle,
-                      body: AppStrings.previewCommunityBody,
-                    ),
-                    _PreviewCard(
-                      brand: brand,
-                      icon: Icons.menu_book_rounded,
-                      title: AppStrings.previewContentTitle,
-                      body: AppStrings.previewContentBody,
-                    ),
-                    _PreviewCard(
-                      brand: brand,
-                      icon: Icons.event_rounded,
-                      title: AppStrings.previewScheduleTitle,
-                      body: AppStrings.previewScheduleBody,
-                    ),
-                  ],
+      child: Stack(
+        children: <Widget>[
+          // MAN.EX reuses the intro plate, whose panel starts lower than this
+          // screen's copy does — white type would land on the light header.
+          // Bring the panel up to just under the logo, as the client's design
+          // has it. GAL.EX has its own pale plate and needs no help.
+          if (brand.isMen)
+            Positioned.fill(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: <Color>[
+                      Colors.transparent,
+                      Colors.transparent,
+                      brand.previewBg.withValues(alpha: 0.97),
+                      brand.previewBg,
+                    ],
+                    stops: const <double>[0.0, 0.14, 0.26, 0.45],
+                  ),
                 ),
               ),
-              SizedBox(height: context.hp(0.01)),
-              Obx(
-                () => _GetStartedButton(
-                  color: brand.buttonColor,
-                  textColor: brand.buttonTextColor,
-                  busy: controller.isSaving.value,
-                  onTap: controller.finish,
-                ),
+            ),
+          SafeArea(
+            child: Padding(
+              padding: context.symmetricPadding(
+                horizontal: 0.055,
+                vertical: 0.02,
               ),
-              SizedBox(height: context.hp(0.006)),
-            ],
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  SizedBox(height: context.hp(0.01)),
+                  Center(
+                    child: Image.asset(
+                      brand.logo,
+                      height: context.hp(0.07),
+                      fit: BoxFit.contain,
+                    ),
+                  ),
+                  SizedBox(height: context.hp(0.018)),
+                  AppTextWidget(
+                    controller.firstName.isEmpty
+                        ? '${AppStrings.welcomeAboard}!'
+                        : '${AppStrings.welcomeAboard}, ${controller.firstName}!',
+                    fontSize: context.sp(0.058),
+                    fontWeight: FontWeight.w700,
+                    color: brand.previewTitle,
+                  ),
+                  SizedBox(height: context.hp(0.006)),
+                  AppTextWidget(
+                    '${AppStrings.welcomePreviewInsidePrefix} ${brand.name}',
+                    fontSize: context.sp(0.034),
+                    color: brand.previewSubtitle,
+                  ),
+                  SizedBox(height: context.hp(0.024)),
+                  Expanded(
+                    child: ListView(
+                      physics: const BouncingScrollPhysics(),
+                      padding: EdgeInsets.zero,
+                      children: <Widget>[
+                        _PreviewCard(
+                          brand: brand,
+                          icon: Icons.campaign_rounded,
+                          title: AppStrings.previewAnnouncementsTitle,
+                          body: AppStrings.previewAnnouncementsBody,
+                        ),
+                        _PreviewCard(
+                          brand: brand,
+                          icon: Icons.groups_rounded,
+                          title: AppStrings.previewCommunityTitle,
+                          body: AppStrings.previewCommunityBody,
+                        ),
+                        _PreviewCard(
+                          brand: brand,
+                          icon: Icons.menu_book_rounded,
+                          title: AppStrings.previewContentTitle,
+                          body: AppStrings.previewContentBody,
+                        ),
+                        _PreviewCard(
+                          brand: brand,
+                          icon: Icons.event_rounded,
+                          title: AppStrings.previewScheduleTitle,
+                          body: AppStrings.previewScheduleBody,
+                        ),
+                      ],
+                    ),
+                  ),
+                  SizedBox(height: context.hp(0.01)),
+                  Obx(
+                    () => _GetStartedButton(
+                      color: brand.buttonColor,
+                      textColor: brand.buttonTextColor,
+                      busy: controller.isSaving.value,
+                      onTap: controller.finish,
+                    ),
+                  ),
+                  SizedBox(height: context.hp(0.006)),
+                ],
+              ),
+            ),
           ),
-        ),
+        ],
       ),
     );
   }
@@ -617,7 +605,11 @@ class _GetStartedButton extends StatelessWidget {
                     color: textColor,
                   ),
                   SizedBox(width: context.wp(0.02)),
-                  Icon(Icons.arrow_forward_rounded, color: textColor, size: context.wp(0.05)),
+                  Icon(
+                    Icons.arrow_forward_rounded,
+                    color: textColor,
+                    size: context.wp(0.05),
+                  ),
                 ],
               ),
       ),
