@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:gathera/constants/app_assets.dart';
 import 'package:gathera/constants/app_colors.dart';
 import 'package:gathera/constants/app_strings.dart';
+import 'package:gathera/constants/brand_theme.dart';
 import 'package:gathera/extension/extension.dart';
 import 'package:gathera/widgets/app_text_widget.dart';
 import 'package:get/get.dart';
 
 import 'access_code_controller.dart';
 
-/// First-login welcome screen: previews the sections the user will find inside
-/// the app. Gender/path is derived automatically from the account, so there is
-/// no selection to make here.
+/// First-login onboarding: a 3-page branded intro
+/// (THE.EX → MAN.EX/GAL.EX → Welcome aboard). Gender/community is derived, not
+/// chosen, so there is no selection here.
 class AccessCodeScreen extends GetView<AccessCodeController> {
   const AccessCodeScreen({super.key});
 
@@ -17,57 +19,310 @@ class AccessCodeScreen extends GetView<AccessCodeController> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      body: SafeArea(
+      body: GetBuilder<AccessCodeController>(
+        builder: (AccessCodeController c) {
+          return PageView(
+            controller: c.pageController,
+            onPageChanged: c.onPageChanged,
+            physics: const BouncingScrollPhysics(),
+            children: <Widget>[
+              const _TheExIntroPage(),
+              _BrandIntroPage(key: ValueKey<bool>(BrandTheme.current().isMen)),
+              _WelcomeAboardPage(key: ValueKey<bool>(BrandTheme.current().isMen)),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Page 1 — Welcome to THE.EX (what the platform is)
+// ---------------------------------------------------------------------------
+class _TheExIntroPage extends GetView<AccessCodeController> {
+  const _TheExIntroPage();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      color: AppColors.theExCream,
+      child: SafeArea(
         child: Padding(
-          padding: EdgeInsets.fromLTRB(
-            context.wp(0.055),
-            context.hp(0.03),
-            context.wp(0.055),
-            context.hp(0.018),
+          padding: context.symmetricPadding(horizontal: 0.07, vertical: 0.02),
+          child: Column(
+            children: <Widget>[
+              Expanded(
+                child: SingleChildScrollView(
+                  physics: const BouncingScrollPhysics(),
+                  child: Column(
+                    children: <Widget>[
+                      SizedBox(height: context.hp(0.02)),
+                      Image.asset(
+                        AppAssets.theExLogo,
+                        height: context.hp(0.09),
+                        fit: BoxFit.contain,
+                      ),
+                      SizedBox(height: context.hp(0.014)),
+                      AppTextWidget(
+                        AppStrings.theExTagline,
+                        fontSize: context.sp(0.028),
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.theExNavy,
+                        textAlign: TextAlign.center,
+                        letterSpacing: 1.2,
+                      ),
+                      SizedBox(height: context.hp(0.03)),
+                      AppTextWidget(
+                        AppStrings.welcomeToPrefix,
+                        fontSize: context.sp(0.06),
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.theExNavy,
+                        textAlign: TextAlign.center,
+                      ),
+                      _twoToneBrand(
+                        context,
+                        'THE',
+                        '.EX',
+                        AppColors.theExNavy,
+                        AppColors.theExRose,
+                        context.sp(0.09),
+                      ),
+                      SizedBox(height: context.hp(0.024)),
+                      AppTextWidget(
+                        AppStrings.theExAbout,
+                        fontSize: context.sp(0.036),
+                        color: AppColors.theExNavy,
+                        textAlign: TextAlign.center,
+                        height: 1.5,
+                      ),
+                      SizedBox(height: context.hp(0.036)),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Expanded(
+                            child: _Pillar(
+                              icon: Icons.groups_rounded,
+                              label: AppStrings.pillarPeople,
+                              sub: AppStrings.pillarPeopleSub,
+                              circleColor: AppColors.theExRose,
+                              iconColor: AppColors.white,
+                              labelColor: AppColors.theExNavy,
+                            ),
+                          ),
+                          Expanded(
+                            child: _Pillar(
+                              icon: Icons.menu_book_rounded,
+                              label: AppStrings.pillarPurpose,
+                              sub: AppStrings.pillarPurposeSub,
+                              circleColor: AppColors.theExNavy,
+                              iconColor: AppColors.white,
+                              labelColor: AppColors.theExNavy,
+                            ),
+                          ),
+                          Expanded(
+                            child: _Pillar(
+                              icon: Icons.trending_up_rounded,
+                              label: AppStrings.pillarProcess,
+                              sub: AppStrings.pillarProcessSub,
+                              circleColor: AppColors.subscriptionGold,
+                              iconColor: AppColors.white,
+                              labelColor: AppColors.theExNavy,
+                            ),
+                          ),
+                        ],
+                      ),
+                      SizedBox(height: context.hp(0.02)),
+                    ],
+                  ),
+                ),
+              ),
+              _GetStartedButton(
+                color: AppColors.theExNavy,
+                textColor: AppColors.white,
+                onTap: controller.next,
+              ),
+              SizedBox(height: context.hp(0.01)),
+            ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Page 2 — Welcome to MAN.EX / GAL.EX (the user's community)
+// ---------------------------------------------------------------------------
+class _BrandIntroPage extends GetView<AccessCodeController> {
+  const _BrandIntroPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final BrandTheme brand = BrandTheme.current();
+    final String prefix = brand.name.split('.').first; // MAN / GAL
+    return Container(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: <Color>[brand.bg, brand.bgDeep],
+        ),
+      ),
+      child: SafeArea(
+        child: Padding(
+          padding: context.symmetricPadding(horizontal: 0.07, vertical: 0.02),
+          child: Column(
+            children: <Widget>[
+              Expanded(
+                child: SingleChildScrollView(
+                  physics: const BouncingScrollPhysics(),
+                  child: Column(
+                    children: <Widget>[
+                      SizedBox(height: context.hp(0.02)),
+                      Image.asset(
+                        brand.logo,
+                        height: context.hp(0.1),
+                        fit: BoxFit.contain,
+                      ),
+                      SizedBox(height: context.hp(0.012)),
+                      AppTextWidget(
+                        brand.tagline,
+                        fontSize: context.sp(0.028),
+                        fontWeight: FontWeight.w600,
+                        color: brand.accent,
+                        textAlign: TextAlign.center,
+                        letterSpacing: 1.2,
+                      ),
+                      SizedBox(height: context.hp(0.03)),
+                      AppTextWidget(
+                        AppStrings.welcomeToPrefix,
+                        fontSize: context.sp(0.06),
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.white,
+                        textAlign: TextAlign.center,
+                      ),
+                      _twoToneBrand(
+                        context,
+                        prefix,
+                        '.EX',
+                        brand.accent,
+                        AppColors.white,
+                        context.sp(0.095),
+                      ),
+                      SizedBox(height: context.hp(0.024)),
+                      AppTextWidget(
+                        brand.about,
+                        fontSize: context.sp(0.036),
+                        color: AppColors.white,
+                        textAlign: TextAlign.center,
+                        height: 1.5,
+                      ),
+                      SizedBox(height: context.hp(0.036)),
+                      Row(
+                        children: brand.pillars
+                            .map(
+                              (BrandPillar p) => Expanded(
+                                child: _Pillar(
+                                  icon: p.icon,
+                                  label: p.label,
+                                  circleColor: brand.accent.withValues(
+                                    alpha: 0.15,
+                                  ),
+                                  iconColor: brand.accent,
+                                  labelColor: AppColors.white,
+                                  outlined: true,
+                                  outlineColor: brand.accent,
+                                ),
+                              ),
+                            )
+                            .toList(),
+                      ),
+                      SizedBox(height: context.hp(0.02)),
+                    ],
+                  ),
+                ),
+              ),
+              _GetStartedButton(
+                color: brand.buttonColor,
+                textColor: brand.buttonTextColor,
+                onTap: controller.next,
+              ),
+              SizedBox(height: context.hp(0.01)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Page 3 — Welcome aboard (feature preview), themed per community
+// ---------------------------------------------------------------------------
+class _WelcomeAboardPage extends GetView<AccessCodeController> {
+  const _WelcomeAboardPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final BrandTheme brand = BrandTheme.current();
+    return Container(
+      color: brand.previewBg,
+      child: SafeArea(
+        child: Padding(
+          padding: context.symmetricPadding(horizontal: 0.055, vertical: 0.02),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              SizedBox(height: context.hp(0.02)),
-              Obx(
-                () => AppTextWidget(
-                  controller.firstName.isEmpty
-                      ? '${AppStrings.welcomeAboard}!'
-                      : '${AppStrings.welcomeAboard}, ${controller.firstName}!',
-                  fontSize: context.wp(0.062),
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.textPrimary,
+              SizedBox(height: context.hp(0.01)),
+              Center(
+                child: Image.asset(
+                  brand.logo,
+                  height: context.hp(0.07),
+                  fit: BoxFit.contain,
                 ),
               ),
-              SizedBox(height: context.hp(0.008)),
+              SizedBox(height: context.hp(0.018)),
               AppTextWidget(
-                AppStrings.welcomePreviewSubtitle,
-                fontSize: context.wp(0.034),
-                fontWeight: FontWeight.w400,
-                color: AppColors.textSecondary,
+                controller.firstName.isEmpty
+                    ? '${AppStrings.welcomeAboard}!'
+                    : '${AppStrings.welcomeAboard}, ${controller.firstName}!',
+                fontSize: context.sp(0.058),
+                fontWeight: FontWeight.w700,
+                color: brand.previewTitle,
               ),
-              SizedBox(height: context.hp(0.03)),
+              SizedBox(height: context.hp(0.006)),
+              AppTextWidget(
+                '${AppStrings.welcomePreviewInsidePrefix} ${brand.name}',
+                fontSize: context.sp(0.034),
+                color: brand.previewSubtitle,
+              ),
+              SizedBox(height: context.hp(0.024)),
               Expanded(
                 child: ListView(
                   physics: const BouncingScrollPhysics(),
                   padding: EdgeInsets.zero,
-                  children: const <Widget>[
+                  children: <Widget>[
                     _PreviewCard(
+                      brand: brand,
                       icon: Icons.campaign_rounded,
                       title: AppStrings.previewAnnouncementsTitle,
                       body: AppStrings.previewAnnouncementsBody,
                     ),
                     _PreviewCard(
+                      brand: brand,
                       icon: Icons.groups_rounded,
                       title: AppStrings.previewCommunityTitle,
                       body: AppStrings.previewCommunityBody,
                     ),
                     _PreviewCard(
+                      brand: brand,
                       icon: Icons.menu_book_rounded,
                       title: AppStrings.previewContentTitle,
                       body: AppStrings.previewContentBody,
                     ),
                     _PreviewCard(
+                      brand: brand,
                       icon: Icons.event_rounded,
                       title: AppStrings.previewScheduleTitle,
                       body: AppStrings.previewScheduleBody,
@@ -76,43 +331,12 @@ class AccessCodeScreen extends GetView<AccessCodeController> {
                 ),
               ),
               SizedBox(height: context.hp(0.01)),
-              SizedBox(
-                width: double.infinity,
-                height: context.hp(0.062),
-                child: Obx(
-                  () => ElevatedButton(
-                    onPressed: controller.isSaving.value
-                        ? null
-                        : controller.onGetStartedTap,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.actionNavy,
-                      disabledBackgroundColor: AppColors.actionNavy.withValues(
-                        alpha: 0.5,
-                      ),
-                      elevation: 0,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(32),
-                      ),
-                    ),
-                    child: controller.isSaving.value
-                        ? SizedBox(
-                            width: context.wp(0.05),
-                            height: context.wp(0.05),
-                            child: const CircularProgressIndicator(
-                              strokeWidth: 2,
-                              valueColor: AlwaysStoppedAnimation<Color>(
-                                AppColors.white,
-                              ),
-                            ),
-                          )
-                        : AppTextWidget(
-                            AppStrings.getStarted,
-                            fontSize: context.wp(0.038),
-                            fontWeight: FontWeight.w500,
-                            color: AppColors.white,
-                            textAlign: TextAlign.center,
-                          ),
-                  ),
+              Obx(
+                () => _GetStartedButton(
+                  color: brand.buttonColor,
+                  textColor: brand.buttonTextColor,
+                  busy: controller.isSaving.value,
+                  onTap: controller.finish,
                 ),
               ),
               SizedBox(height: context.hp(0.006)),
@@ -124,12 +348,110 @@ class AccessCodeScreen extends GetView<AccessCodeController> {
   }
 }
 
+// ---------------------------------------------------------------------------
+// Shared pieces
+// ---------------------------------------------------------------------------
+Widget _twoToneBrand(
+  BuildContext context,
+  String first,
+  String second,
+  Color firstColor,
+  Color secondColor,
+  double size,
+) {
+  return Text.rich(
+    TextSpan(
+      children: <TextSpan>[
+        TextSpan(
+          text: first,
+          style: TextStyle(color: firstColor),
+        ),
+        TextSpan(
+          text: second,
+          style: TextStyle(color: secondColor),
+        ),
+      ],
+      style: TextStyle(
+        fontFamily: AppStrings.fontFamily,
+        fontSize: size,
+        fontWeight: FontWeight.w800,
+        height: 1.05,
+      ),
+    ),
+    textAlign: TextAlign.center,
+  );
+}
+
+class _Pillar extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final String? sub;
+  final Color circleColor;
+  final Color iconColor;
+  final Color labelColor;
+  final bool outlined;
+  final Color? outlineColor;
+
+  const _Pillar({
+    required this.icon,
+    required this.label,
+    required this.circleColor,
+    required this.iconColor,
+    required this.labelColor,
+    this.sub,
+    this.outlined = false,
+    this.outlineColor,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: <Widget>[
+        Container(
+          width: context.wp(0.14),
+          height: context.wp(0.14),
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: circleColor,
+            border: outlined && outlineColor != null
+                ? Border.all(color: outlineColor!, width: 1.4)
+                : null,
+          ),
+          child: Icon(icon, color: iconColor, size: context.wp(0.07)),
+        ),
+        SizedBox(height: context.hp(0.008)),
+        AppTextWidget(
+          label,
+          fontSize: context.sp(0.03),
+          fontWeight: FontWeight.w700,
+          color: labelColor,
+          textAlign: TextAlign.center,
+          letterSpacing: 1,
+        ),
+        if (sub != null) ...<Widget>[
+          SizedBox(height: context.hp(0.002)),
+          AppTextWidget(
+            sub!,
+            fontSize: context.sp(0.022),
+            fontWeight: FontWeight.w500,
+            color: labelColor.withValues(alpha: 0.8),
+            textAlign: TextAlign.center,
+            height: 1.2,
+          ),
+        ],
+      ],
+    );
+  }
+}
+
 class _PreviewCard extends StatelessWidget {
+  final BrandTheme brand;
   final IconData icon;
   final String title;
   final String body;
 
   const _PreviewCard({
+    required this.brand,
     required this.icon,
     required this.title,
     required this.body,
@@ -138,30 +460,25 @@ class _PreviewCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: double.infinity,
       margin: EdgeInsets.only(bottom: context.hp(0.016)),
-      padding: EdgeInsets.symmetric(
-        horizontal: context.wp(0.04),
-        vertical: context.hp(0.018),
-      ),
+      padding: context.symmetricPadding(horizontal: 0.04, vertical: 0.018),
       decoration: BoxDecoration(
-        color: AppColors.softCream,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.border),
+        color: brand.previewCard,
+        borderRadius: BorderRadius.circular(14),
       ),
       child: Row(
         children: <Widget>[
           Container(
-            width: context.wp(0.12),
-            height: context.wp(0.12),
-            decoration: const BoxDecoration(
+            width: context.wp(0.13),
+            height: context.wp(0.13),
+            decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: AppColors.actionNavy,
+              color: brand.previewCardIconBg,
             ),
             child: Icon(
               icon,
-              size: context.wp(0.06),
-              color: AppColors.white,
+              color: brand.previewCardIcon,
+              size: context.wp(0.065),
             ),
           ),
           SizedBox(width: context.wp(0.035)),
@@ -171,22 +488,81 @@ class _PreviewCard extends StatelessWidget {
               children: <Widget>[
                 AppTextWidget(
                   title,
-                  fontSize: context.wp(0.043),
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.textPrimary,
+                  fontSize: context.sp(0.042),
+                  fontWeight: FontWeight.w700,
+                  color: brand.previewCardTitle,
                 ),
-                SizedBox(height: context.hp(0.005)),
+                SizedBox(height: context.hp(0.004)),
                 AppTextWidget(
                   body,
-                  fontSize: context.wp(0.032),
-                  fontWeight: FontWeight.w400,
+                  fontSize: context.sp(0.03),
                   color: AppColors.textSecondary,
-                  height: 1.35,
+                  height: 1.3,
                 ),
               ],
             ),
           ),
+          Icon(
+            Icons.chevron_right_rounded,
+            color: brand.previewCardTitle,
+            size: context.wp(0.06),
+          ),
         ],
+      ),
+    );
+  }
+}
+
+class _GetStartedButton extends StatelessWidget {
+  final Color color;
+  final Color textColor;
+  final bool busy;
+  final VoidCallback onTap;
+
+  const _GetStartedButton({
+    required this.color,
+    required this.textColor,
+    required this.onTap,
+    this.busy = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: double.infinity,
+      height: context.hp(0.066),
+      child: ElevatedButton(
+        onPressed: busy ? null : onTap,
+        style: ElevatedButton.styleFrom(
+          backgroundColor: color,
+          disabledBackgroundColor: color.withValues(alpha: 0.6),
+          elevation: 0,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(32),
+          ),
+        ),
+        child: busy
+            ? SizedBox(
+                width: context.wp(0.05),
+                height: context.wp(0.05),
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  valueColor: AlwaysStoppedAnimation<Color>(textColor),
+                ),
+              )
+            : Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: <Widget>[
+                  AppTextWidget(
+                    AppStrings.getStarted,
+                    fontSize: context.sp(0.041),
+                    fontWeight: FontWeight.w600,
+                    color: textColor,
+                  ),
+                  SizedBox(width: context.wp(0.02)),
+                  Icon(Icons.arrow_forward_rounded, color: textColor, size: context.wp(0.05)),
+                ],
+              ),
       ),
     );
   }

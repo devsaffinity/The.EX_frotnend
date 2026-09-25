@@ -40,6 +40,22 @@ class AppColors {
   static const Color subscriptionGradientEnd = Color(0xFFFFE6E6);
   static const Color subscriptionGold = Color(0xFFC9A84C);
   static const Color softCream = Color(0xFFFCFAF3);
+
+  // ---- Brand palettes (onboarding: THE.EX / MAN.EX / GAL.EX) --------------
+  // MAN.EX — navy + gold.
+  static const Color manExBg = Color(0xFF0E1B33);
+  static const Color manExBgDeep = Color(0xFF0A1428);
+  static const Color manExGold = Color(0xFFC9A84C);
+  static const Color manExCard = Color(0xFFF7F1E1);
+  // GAL.EX — maroon + pink.
+  static const Color galExBg = Color(0xFF5E1226);
+  static const Color galExBgDeep = Color(0xFF470D1D);
+  static const Color galExPink = Color(0xFFF2B8C6);
+  static const Color galExCard = Color(0xFFFBE9EE);
+  // THE.EX — cream + navy + rose (the "what is THE.EX" section).
+  static const Color theExCream = Color(0xFFF2ECE3);
+  static const Color theExNavy = Color(0xFF12233F);
+  static const Color theExRose = Color(0xFFC98A86);
   static const LinearGradient authButtonGradient = LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,

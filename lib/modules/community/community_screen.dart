@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:gathera/constants/app_assets.dart';
 import 'package:gathera/constants/app_colors.dart';
 import 'package:gathera/constants/app_strings.dart';
+import 'package:gathera/constants/brand_theme.dart';
 import 'package:gathera/extension/extension.dart';
 import 'package:gathera/modules/community/community_controller.dart';
 import 'package:gathera/modules/community/community_model.dart';
@@ -126,6 +127,8 @@ class CommunityScreen extends GetView<CommunityController> {
                 borderRadius: BorderRadius.circular(16),
                 child: _CommunityHeaderCard(),
               ),
+              SizedBox(height: context.hp(0.014)),
+              const _CommunityIntroCard(),
               SizedBox(height: context.hp(0.02)),
               Expanded(
                 child: ListView.builder(
@@ -327,6 +330,59 @@ class _Bubble extends StatelessWidget {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: color ?? AppColors.softBlue.withValues(alpha: 0.8),
+      ),
+    );
+  }
+}
+
+/// A short "what this community is" introduction shown at the top of the
+/// community tab, themed for MAN.EX / GAL.EX. Copy is placeholder pending the
+/// client's final content.
+class _CommunityIntroCard extends StatelessWidget {
+  const _CommunityIntroCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final BrandTheme brand = BrandTheme.current();
+    return Container(
+      width: double.infinity,
+      padding: context.symmetricPadding(horizontal: 0.045, vertical: 0.02),
+      decoration: BoxDecoration(
+        color: brand.bg,
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Row(
+            children: <Widget>[
+              AppTextWidget(
+                brand.name,
+                fontSize: context.sp(0.042),
+                fontWeight: FontWeight.w700,
+                color: brand.accent,
+              ),
+              SizedBox(width: context.wp(0.02)),
+              Expanded(
+                child: AppTextWidget(
+                  brand.tagline,
+                  fontSize: context.sp(0.026),
+                  fontWeight: FontWeight.w500,
+                  color: AppColors.white.withValues(alpha: 0.85),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: context.hp(0.01)),
+          AppTextWidget(
+            brand.about,
+            fontSize: context.sp(0.03),
+            color: AppColors.white,
+            height: 1.45,
+          ),
+        ],
       ),
     );
   }

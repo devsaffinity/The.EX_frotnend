@@ -1,19 +1,26 @@
+import 'package:flutter/widgets.dart';
 import 'package:gathera/data/firestore_service.dart';
 import 'package:gathera/data/models/app_user.dart';
 import 'package:gathera/routes/app_routes.dart';
 import 'package:gathera/services/community_path_service.dart';
 import 'package:get/get.dart';
 
-/// First-login welcome screen. The user's group is already implied by the event
-/// they applied to on the website (stored on their `applicant` document as
-/// MAN.EX / GAL.EX), so we no longer ask them to pick a path — we derive it,
-/// mirror the gender onto their `users` doc, and just preview what's inside.
+/// First-login onboarding. A 3-step branded intro:
+///   1. Welcome to THE.EX (what the platform is)
+///   2. Welcome to MAN.EX / GAL.EX (the user's community, derived from the
+///      event they applied to)
+///   3. Welcome aboard (feature preview), themed per community
+/// Gender/community is derived from the applicant record, not chosen here.
 class AccessCodeController extends GetxController {
   final Rxn<AppUser> user = Rxn<AppUser>();
   final RxBool isSaving = false.obs;
+  final RxInt page = 0.obs;
+  final PageController pageController = PageController();
+
+  static const int lastPage = 2;
 
   /// Gender resolved from the account / applicant record ("Male" / "Female" /
-  /// "" when unknown). Saved to the users doc on continue.
+  /// "" when unknown). Saved to the users doc on finish.
   String _resolvedGender = '';
 
   @override
@@ -26,8 +33,6 @@ class AccessCodeController extends GetxController {
     final AppUser? u = await FirestoreService.to.fetchCurrentUser();
     user.value = u;
 
-    // Prefer a gender already on the users doc; otherwise fall back to the
-    // applicant record (which stores the applied event: MAN.EX / GAL.EX).
     String gender = u?.gender.trim() ?? '';
     if (gender.isEmpty && u != null && u.applicantId.isNotEmpty) {
       final Map<String, dynamic>? applicant = await FirestoreService.to
@@ -38,10 +43,10 @@ class AccessCodeController extends GetxController {
     }
     _resolvedGender = gender;
     CommunityPathService.selectPath(_pathIndexForGender(gender));
+    // Rebuild brand-dependent pages now that the community is known.
+    update();
   }
 
-  /// Resolves a gender from an applicant document: an explicit gender field if
-  /// present, otherwise inferred from the applied event (MAN.EX / GAL.EX).
   String _genderFromApplicant(Map<String, dynamic> applicant) {
     final Object? explicit = applicant['gender'] ?? applicant['Gender'];
     final String g = (explicit ?? '').toString().trim();
@@ -60,8 +65,6 @@ class AccessCodeController extends GetxController {
     return '';
   }
 
-  /// Maps a gender to a community path index
-  /// (0 = GAL.EX / women, 1 = MAN.EX / men). Defaults to 0 when unknown.
   int _pathIndexForGender(String gender) {
     final String g = gender.trim().toLowerCase();
     if (g.startsWith('f') ||
@@ -84,7 +87,6 @@ class AccessCodeController extends GetxController {
     return 0;
   }
 
-  /// First name for the greeting, empty when unknown.
   String get firstName {
     final String name = user.value?.name.trim() ?? '';
     if (name.isEmpty) {
@@ -93,15 +95,31 @@ class AccessCodeController extends GetxController {
     return name.split(RegExp(r'\s+')).first;
   }
 
-  Future<void> onGetStartedTap() async {
+  /// Advances to the next intro page.
+  void next() {
+    if (page.value >= lastPage) {
+      finish();
+      return;
+    }
+    page.value += 1;
+    pageController.animateToPage(
+      page.value,
+      duration: const Duration(milliseconds: 320),
+      curve: Curves.easeOut,
+    );
+  }
+
+  void onPageChanged(int index) => page.value = index;
+
+  /// Persists the derived community path (so onboarding shows only once) and
+  /// mirrors the resolved gender onto the users doc, then enters the app.
+  Future<void> finish() async {
     if (isSaving.value) {
       return;
     }
     isSaving.value = true;
     final int index = CommunityPathService.selectedPathIndex;
     try {
-      // Persist the path (so this screen shows only once) and mirror the
-      // resolved gender onto the users doc for future use.
       await FirestoreService.to.updateCurrentUser(<String, dynamic>{
         'communityPathIndex': index,
         if (_resolvedGender.isNotEmpty) 'gender': _resolvedGender,
@@ -113,8 +131,12 @@ class AccessCodeController extends GetxController {
         isSaving.value = false;
       }
     }
-    // No subscription step during onboarding — go straight to Home. The paywall
-    // is only reachable later via the Content Library card.
     Get.offAllNamed(AppRoutes.home);
+  }
+
+  @override
+  void onClose() {
+    pageController.dispose();
+    super.onClose();
   }
 }

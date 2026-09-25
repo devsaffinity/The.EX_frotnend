@@ -128,6 +128,48 @@ class AppStrings {
   static const String previewScheduleBody =
       'Browse sessions and get to know the featured speakers.';
   static const String getStarted = 'Get Started';
+  // ---- Branded onboarding: THE.EX / MAN.EX / GAL.EX ----------------------
+  static const String welcomeToPrefix = 'Welcome to';
+  static const String brandTheEx = 'THE.EX';
+  static const String brandManEx = 'MAN.EX';
+  static const String brandGalEx = 'GAL.EX';
+  // THE.EX "what is this" section.
+  static const String theExTagline = 'A MOVEMENT WHERE GROWTH HAPPENS TOGETHER';
+  static const String theExAbout =
+      'THE.EX is a purpose-driven platform designed to help you know who you '
+      'are, grow in your identity, and walk boldly in your God-given purpose. '
+      'Through community, teaching, practical tools, and real conversations, '
+      'THE.EX creates intentional spaces for women, men, and the next '
+      'generation to grow — together.';
+  static const String pillarPeople = 'PEOPLE';
+  static const String pillarPeopleSub = 'REAL COMMUNITY';
+  static const String pillarPurpose = 'PURPOSE';
+  static const String pillarPurposeSub = 'PRACTICAL TEACHING';
+  static const String pillarProcess = 'PROCESS';
+  static const String pillarProcessSub = 'TOOLS FOR GROWTH';
+  // MAN.EX brand intro.
+  static const String manExTagline = 'WHERE PURPOSE IS BUILT';
+  static const String manExAbout =
+      'MAN.EX is a space for men to be equipped, challenged, and supported to '
+      'walk boldly in their God-given purpose. Through real conversations, '
+      'practical tools, and a community of like-minded men, MAN.EX helps you '
+      'build a stronger foundation — in your faith, your family, your '
+      'character, and your future.';
+  static const String pillarBuild = 'BUILD';
+  static const String pillarGrow = 'GROW';
+  static const String pillarLead = 'LEAD';
+  // GAL.EX brand intro.
+  static const String galExTagline = 'WHERE PURPOSE BLOOMS';
+  static const String galExAbout =
+      'GAL.EX is a space for women to be seen, supported, and equipped to walk '
+      'boldly in their God-given purpose. Through real conversations, practical '
+      'tools, and a faith-centered community, GAL.EX helps you heal, grow, and '
+      'bloom into the woman you were created to be.';
+  static const String pillarHeal = 'HEAL';
+  static const String pillarBloom = 'BLOOM';
+  // Welcome-aboard preview (branded).
+  static const String welcomePreviewInsidePrefix =
+      'Here\'s what\'s waiting for you inside';
   static const String mensPath = 'Men\'s Path';
   static const String mensPathSubtitle = 'Access for men cohort';
   static const String womensPath = 'Women\'s Path';
