@@ -46,7 +46,19 @@ class _TheExIntroPage extends GetView<AccessCodeController> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: AppColors.theExCream,
+      decoration: BoxDecoration(
+        color: AppColors.theExCream,
+        image: DecorationImage(
+          image: const AssetImage(AppAssets.bgTheEx),
+          fit: BoxFit.cover,
+          // Cream is the ground here, so the scrim is light and the navy
+          // body copy keeps its contrast over the leaf shadows.
+          colorFilter: ColorFilter.mode(
+            AppColors.theExCream.withValues(alpha: 0.68),
+            BlendMode.srcOver,
+          ),
+        ),
+      ),
       child: SafeArea(
         child: Padding(
           padding: context.symmetricPadding(horizontal: 0.07, vertical: 0.02),
@@ -168,6 +180,11 @@ class _BrandIntroPage extends GetView<AccessCodeController> {
           end: Alignment.bottomCenter,
           colors: <Color>[brand.bg, brand.bgDeep],
         ),
+        image: DecorationImage(
+          image: AssetImage(brand.background),
+          fit: BoxFit.cover,
+          colorFilter: ColorFilter.mode(brand.introScrim, BlendMode.srcOver),
+        ),
       ),
       child: SafeArea(
         child: Padding(
@@ -281,7 +298,14 @@ class _WelcomeAboardPage extends GetView<AccessCodeController> {
   Widget build(BuildContext context) {
     final BrandTheme brand = BrandTheme.current();
     return Container(
-      color: brand.previewBg,
+      decoration: BoxDecoration(
+        color: brand.previewBg,
+        image: DecorationImage(
+          image: AssetImage(brand.background),
+          fit: BoxFit.cover,
+          colorFilter: ColorFilter.mode(brand.previewScrim, BlendMode.srcOver),
+        ),
+      ),
       child: SafeArea(
         child: Padding(
           padding: context.symmetricPadding(horizontal: 0.055, vertical: 0.02),

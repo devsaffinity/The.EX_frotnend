@@ -82,6 +82,12 @@ class AppAssets {
   static const String logout = 'assets/images/Logout.png';
   static const String iconoir_qr_code = 'assets/images/iconoir_qr-code.png';
   static const String theExLogo = 'assets/images/the_ex_logo.png';
+  // Onboarding backdrops. Stand-ins under the Unsplash licence (free for
+  // commercial use) until the client supplies the photography from her
+  // designs; each is tinted behind a scrim so text keeps its contrast.
+  static const String bgTheEx = 'assets/images/bg_theex.jpg';
+  static const String bgManEx = 'assets/images/bg_manex.jpg';
+  static const String bgGalEx = 'assets/images/bg_galex.jpg';
   static const String galExLogo = 'assets/images/gal.ex.png';
   static const String manExLogo = 'assets/images/manex.png';
 }

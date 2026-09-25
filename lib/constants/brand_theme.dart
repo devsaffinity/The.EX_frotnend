@@ -26,6 +26,18 @@ class BrandTheme {
   String get about => isMen ? AppStrings.manExAbout : AppStrings.galExAbout;
   String get logo => isMen ? AppAssets.manExLogo : AppAssets.galExLogo;
 
+  /// Photographic backdrop for the brand pages.
+  String get background => isMen ? AppAssets.bgManEx : AppAssets.bgGalEx;
+
+  /// Tint laid over [background] on the dark brand intro. Heavy enough that
+  /// white body copy stays legible over the photograph.
+  Color get introScrim => (isMen ? AppColors.manExBg : AppColors.galExBg)
+      .withValues(alpha: 0.80);
+
+  /// Tint laid over [background] on the welcome-aboard page, which uses the
+  /// lighter preview ground.
+  Color get previewScrim => previewBg.withValues(alpha: 0.86);
+
   // Dark brand background (used on the "Welcome to MAN.EX/GAL.EX" intro).
   Color get bg => isMen ? AppColors.manExBg : AppColors.galExBg;
   Color get bgDeep => isMen ? AppColors.manExBgDeep : AppColors.galExBgDeep;
