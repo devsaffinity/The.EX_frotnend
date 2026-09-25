@@ -72,6 +72,10 @@ class AppStrings {
       'App Store account settings.';
   static const String freeSuffix = 'free';
   static const String thenPrefix = 'then';
+  /// Shown after a successful purchase: the subscription and the Content
+  /// Library are the same thing to the user, so the confirmation leads there
+  /// rather than dropping them back on Home.
+  static const String exploreContentLibrary = 'Explore Content Library';
   static const String savedContentLocked =
       'Unlock the Content Library from Home to save and view articles.';
   static const String signedOutTitle = 'Signed out';

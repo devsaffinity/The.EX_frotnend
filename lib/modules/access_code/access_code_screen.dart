@@ -180,12 +180,26 @@ class _BrandIntroPage extends GetView<AccessCodeController> {
                   child: Column(
                     children: <Widget>[
                       SizedBox(height: context.hp(0.02)),
-                      Image.asset(
-                        brand.logo,
-                        height: context.hp(0.1),
-                        fit: BoxFit.contain,
+                      // Both brand marks are drawn in dark ink for light
+                      // backgrounds, so they vanish against the dark gradient.
+                      // The client's design sits them on a light header; this
+                      // plate reproduces that.
+                      Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: context.wp(0.07),
+                          vertical: context.hp(0.018),
+                        ),
+                        decoration: BoxDecoration(
+                          color: brand.previewCard,
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: Image.asset(
+                          brand.logo,
+                          height: context.hp(0.09),
+                          fit: BoxFit.contain,
+                        ),
                       ),
-                      SizedBox(height: context.hp(0.012)),
+                      SizedBox(height: context.hp(0.016)),
                       AppTextWidget(
                         brand.tagline,
                         fontSize: context.sp(0.028),
@@ -276,11 +290,30 @@ class _WelcomeAboardPage extends GetView<AccessCodeController> {
             children: <Widget>[
               SizedBox(height: context.hp(0.01)),
               Center(
-                child: Image.asset(
-                  brand.logo,
-                  height: context.hp(0.07),
-                  fit: BoxFit.contain,
-                ),
+                // GAL.EX previews on a light ground where the burgundy mark
+                // reads fine; MAN.EX previews on navy, where its dark ink
+                // needs a light plate behind it.
+                child: brand.isMen
+                    ? Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: context.wp(0.06),
+                          vertical: context.hp(0.014),
+                        ),
+                        decoration: BoxDecoration(
+                          color: brand.previewCard,
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        child: Image.asset(
+                          brand.logo,
+                          height: context.hp(0.06),
+                          fit: BoxFit.contain,
+                        ),
+                      )
+                    : Image.asset(
+                        brand.logo,
+                        height: context.hp(0.07),
+                        fit: BoxFit.contain,
+                      ),
               ),
               SizedBox(height: context.hp(0.018)),
               AppTextWidget(

@@ -86,7 +86,16 @@ class ContinueSecurePaymentDialog extends StatelessWidget {
 class SubscriptionActivatedDialog extends StatelessWidget {
   final VoidCallback onGoHome;
 
-  const SubscriptionActivatedDialog({super.key, required this.onGoHome});
+  /// Label for the confirm button. Defaults to "Go to Home"; the purchase
+  /// flow overrides it to send the new subscriber straight to the content
+  /// their subscription just unlocked.
+  final String actionLabel;
+
+  const SubscriptionActivatedDialog({
+    super.key,
+    required this.onGoHome,
+    this.actionLabel = AppStrings.goToHome,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -128,7 +137,7 @@ class SubscriptionActivatedDialog extends StatelessWidget {
               padding: EdgeInsets.symmetric(vertical: context.hp(0.013)),
             ),
             child: AppTextWidget(
-              AppStrings.goToHome,
+              actionLabel,
               fontSize: context.sp(0.032),
               fontWeight: FontWeight.w500,
               color: AppColors.white,

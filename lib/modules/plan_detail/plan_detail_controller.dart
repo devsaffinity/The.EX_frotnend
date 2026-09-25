@@ -98,11 +98,15 @@ class PlanDetailController extends GetxController {
   void _showActivated() {
     Get.dialog<void>(
       SubscriptionActivatedDialog(
+        actionLabel: AppStrings.exploreContentLibrary,
         onGoHome: () {
           if (Get.isDialogOpen ?? false) {
             Get.back<void>();
           }
+          // Land the new subscriber in the content they just paid for, with
+          // Home underneath so Back behaves normally.
           Get.offAllNamed(AppRoutes.home);
+          Get.toNamed(AppRoutes.contentList);
         },
       ),
       barrierDismissible: false,
