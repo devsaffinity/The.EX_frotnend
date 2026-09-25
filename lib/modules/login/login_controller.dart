@@ -54,15 +54,15 @@ class LoginController extends GetxController {
         await SessionGuardService.to.claimSession(uid);
         await PurchaseService.to.loginUser(uid);
       }
-      // First login shows the community-path selection once; afterwards the
-      // saved path is loaded and the user goes straight to home.
+      // There is no sign-up in this app, so the branded intro is the only
+      // place a member is told what THE.EX and their community are. Show it
+      // on every login rather than only the first, seeding the saved path so
+      // the brand pages render correctly straight away.
       final AppUser? user = await FirestoreService.to.fetchCurrentUser();
       if (user != null && user.hasCommunityPath) {
         CommunityPathService.selectPath(user.communityPathIndex);
-        Get.offAllNamed(AppRoutes.home);
-      } else {
-        Get.offAllNamed(AppRoutes.accessCode);
       }
+      Get.offAllNamed(AppRoutes.accessCode);
     } on FirebaseAuthException catch (e) {
       _showError(_messageForCode(e.code));
     } catch (_) {

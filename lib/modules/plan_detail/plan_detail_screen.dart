@@ -5,7 +5,6 @@ import 'package:gathera/extension/extension.dart';
 import 'package:gathera/modules/plan_detail/plan_detail_controller.dart';
 import 'package:gathera/widgets/app_back_button.dart';
 import 'package:gathera/widgets/app_text_widget.dart';
-import 'package:gathera/widgets/skip_button.dart';
 import 'package:get/get.dart';
 
 class PlanDetailScreen extends GetView<PlanDetailController> {
@@ -21,7 +20,7 @@ class PlanDetailScreen extends GetView<PlanDetailController> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              _HeaderRow(onSkip: controller.skipToHome),
+              const _HeaderRow(),
               SizedBox(height: context.hp(0.04)),
               AppTextWidget(
                 controller.plan.title,
@@ -254,9 +253,7 @@ class PlanDetailScreen extends GetView<PlanDetailController> {
 }
 
 class _HeaderRow extends StatelessWidget {
-  final VoidCallback onSkip;
-
-  const _HeaderRow({required this.onSkip});
+  const _HeaderRow();
 
   @override
   Widget build(BuildContext context) {
@@ -271,7 +268,6 @@ class _HeaderRow extends StatelessWidget {
           color: AppColors.textPrimary,
         ),
         const Spacer(),
-        SkipButton(onTap: onSkip),
       ],
     );
   }
