@@ -29,15 +29,17 @@ class CommunityMessageModel {
   final List<CommunityMessageReactionModel>? _reactions;
 
   Color get avatarBackgroundColor {
-    if (_avatarBackgroundColor != null) {
-      return _avatarBackgroundColor!;
+    final Color? color = _avatarBackgroundColor;
+    if (color != null) {
+      return color;
     }
     return isCurrentUser ? AppColors.dustyRose : const Color(0xFFEAF3FF);
   }
 
   Color get avatarTextColor {
-    if (_avatarTextColor != null) {
-      return _avatarTextColor!;
+    final Color? color = _avatarTextColor;
+    if (color != null) {
+      return color;
     }
     return isCurrentUser ? AppColors.white : const Color(0xFF5F91D7);
   }
