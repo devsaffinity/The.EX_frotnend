@@ -389,7 +389,7 @@ class _FeaturedBubble extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: const Color(0xFFF4E5DE).withOpacity(0.92),
+        color: const Color(0xFFF4E5DE).withValues(alpha: 0.92),
       ),
     );
   }

@@ -40,7 +40,7 @@ class HotelBookingCard extends StatelessWidget {
           border: Border.all(color: AppColors.border),
           boxShadow: <BoxShadow>[
             BoxShadow(
-              color: AppColors.overlay.withOpacity(0.04),
+              color: AppColors.overlay.withValues(alpha: 0.04),
               blurRadius: 12,
               offset: const Offset(0, 6),
             ),

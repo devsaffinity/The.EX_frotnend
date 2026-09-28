@@ -563,7 +563,7 @@ class _CardBubble extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: const Color(0xFFF3E2DB).withOpacity(0.9),
+        color: const Color(0xFFF3E2DB).withValues(alpha: 0.9),
       ),
     );
   }

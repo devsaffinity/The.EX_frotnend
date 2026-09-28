@@ -301,7 +301,7 @@ class _DashedDivider extends StatelessWidget {
               child: Container(
                 height: 1.1,
                 margin: EdgeInsets.only(right: context.wp(0.007)),
-                color: AppColors.bg_color.withOpacity(0.42),
+                color: AppColors.bg_color.withValues(alpha: 0.42),
               ),
             ),
           ),

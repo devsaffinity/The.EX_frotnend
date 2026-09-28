@@ -789,7 +789,7 @@ class _DecorBubble extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: color ?? AppColors.softBlue.withOpacity(0.6),
+        color: color ?? AppColors.softBlue.withValues(alpha: 0.6),
       ),
     );
   }

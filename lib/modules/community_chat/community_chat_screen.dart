@@ -471,7 +471,7 @@ class _ActionCircleButton extends StatelessWidget {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: AppColors.white,
-        border: Border.all(color: AppColors.actionNavy.withOpacity(0.6)),
+        border: Border.all(color: AppColors.actionNavy.withValues(alpha: 0.6)),
       ),
       child: Icon(icon, size: size * 0.5, color: AppColors.actionNavy),
     );

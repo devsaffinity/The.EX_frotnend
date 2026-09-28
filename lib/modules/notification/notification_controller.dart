@@ -15,7 +15,7 @@ class NotificationController extends GetxController {
       body: AppStrings.accessApprovedBody,
       time: '1m ago',
       isToday: true,
-      backgroundColor: const Color(0xFFFFF6DE),
+      backgroundColor: Color(0xFFFFF6DE),
       iconColor: AppColors.warmYellow,
     ),
     NotificationModel(
@@ -24,7 +24,7 @@ class NotificationController extends GetxController {
       body: AppStrings.newEventUpdateBody,
       time: '1m ago',
       isToday: true,
-      backgroundColor: const Color(0xFFFFF1F1),
+      backgroundColor: Color(0xFFFFF1F1),
       iconColor: AppColors.softCoral,
     ),
     NotificationModel(
@@ -33,7 +33,7 @@ class NotificationController extends GetxController {
       body: AppStrings.sessionReminderBody,
       time: '1m ago',
       isToday: true,
-      backgroundColor: const Color(0xFFF2F5FF),
+      backgroundColor: Color(0xFFF2F5FF),
       iconColor: AppColors.actionNavy,
     ),
     NotificationModel(
@@ -42,7 +42,7 @@ class NotificationController extends GetxController {
       body: AppStrings.newCommunityMessageBody,
       time: '10 hrs ago',
       isToday: false,
-      backgroundColor: const Color(0xFFEAF8EE),
+      backgroundColor: Color(0xFFEAF8EE),
       iconColor: AppColors.greenAccent,
     ),
     NotificationModel(
@@ -51,7 +51,7 @@ class NotificationController extends GetxController {
       body: AppStrings.ticketConfirmedBody,
       time: '15 hrs ago',
       isToday: false,
-      backgroundColor: const Color(0xFFFFF6DE),
+      backgroundColor: Color(0xFFFFF6DE),
       iconColor: AppColors.warmYellow,
     ),
     NotificationModel(
@@ -60,7 +60,7 @@ class NotificationController extends GetxController {
       body: AppStrings.hotelBookingAvailableBody,
       time: '1m ago',
       isToday: false,
-      backgroundColor: const Color(0xFFF9F1F1),
+      backgroundColor: Color(0xFFF9F1F1),
       iconColor: AppColors.softCoral,
     ),
     NotificationModel(
@@ -69,7 +69,7 @@ class NotificationController extends GetxController {
       body: AppStrings.speakerUpdateBody,
       time: '10 hrs ago',
       isToday: false,
-      backgroundColor: const Color(0xFFF3F7FF),
+      backgroundColor: Color(0xFFF3F7FF),
       iconColor: AppColors.skyBlue,
     ),
     NotificationModel(
@@ -78,7 +78,7 @@ class NotificationController extends GetxController {
       body: AppStrings.subscriberReminderBody,
       time: '15 hrs ago',
       isToday: false,
-      backgroundColor: const Color(0xFFEFFAF0),
+      backgroundColor: Color(0xFFEFFAF0),
       iconColor: AppColors.greenAccent,
     ),
     NotificationModel(
@@ -87,7 +87,7 @@ class NotificationController extends GetxController {
       body: AppStrings.cohortAnnouncementBody,
       time: '1m ago',
       isToday: false,
-      backgroundColor: const Color(0xFFFFF6DE),
+      backgroundColor: Color(0xFFFFF6DE),
       iconColor: AppColors.warning,
     ),
     NotificationModel(
@@ -96,7 +96,7 @@ class NotificationController extends GetxController {
       body: AppStrings.scheduleChangedBody,
       time: '10 hrs ago',
       isToday: false,
-      backgroundColor: const Color(0xFFFFF1F1),
+      backgroundColor: Color(0xFFFFF1F1),
       iconColor: AppColors.softCoral,
     ),
   ];
