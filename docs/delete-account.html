@@ -141,6 +141,34 @@
     margin-top: 2px;
   }
 
+  .shots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin: 28px 0 8px;
+  }
+  .shots figure { margin: 0; }
+  .shots img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    background: var(--card);
+  }
+  .shots figcaption {
+    font-family: Outfit, system-ui, sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--muted);
+    margin-top: 10px;
+  }
+  .shots b {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
   .callout {
     background: var(--card);
     border-left: 3px solid var(--burgundy);
@@ -233,6 +261,19 @@
     <li>Scroll to the bottom of the menu and tap <strong>Delete Account</strong>.</li>
     <li>Read the warning, enter your password to confirm, then tap <strong>Delete Account</strong>.</li>
   </ol>
+  <div class="shots">
+    <figure>
+      <img src="assets/delete-step-menu.png"
+           alt="The THE.EX profile menu, with Delete Account as the last row below Help &amp; Support.">
+      <figcaption><b>Step 3.</b> Delete Account sits at the bottom of the profile menu.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/delete-step-dialog.png"
+           alt="The confirmation dialog: Delete your account? with a password field, a Cancel button and a Delete Account button.">
+      <figcaption><b>Step 4.</b> The confirmation asks for your password before anything is removed.</figcaption>
+    </figure>
+  </div>
+
   <p>
     You are signed out straight away and your account is gone. There is no undo and no
     grace period.
