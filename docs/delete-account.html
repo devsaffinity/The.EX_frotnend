@@ -1,0 +1,355 @@
+<title>Delete Your THE.EX Account</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #FBF8F3;
+    --card: #FFFFFF;
+    --ink: #151A26;
+    --muted: #666C7A;
+    --navy: #0E1B33;
+    --burgundy: #5E1226;
+    --rule: #E2DBD0;
+    --mark: #F0E4D4;
+    --step: #EFE7DB;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --paper: #12151C;
+      --card: #191D26;
+      --ink: #EDEAE4;
+      --muted: #9AA0AD;
+      --navy: #C8D4EC;
+      --burgundy: #E8A9B8;
+      --rule: #2A2F3A;
+      --mark: #33291C;
+      --step: #232833;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #12151C;
+    --card: #191D26;
+    --ink: #EDEAE4;
+    --muted: #9AA0AD;
+    --navy: #C8D4EC;
+    --burgundy: #E8A9B8;
+    --rule: #2A2F3A;
+    --mark: #33291C;
+    --step: #232833;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 17px;
+    line-height: 1.65;
+    padding-inline: 20px;
+    padding-block: 0;
+  }
+  .wrap { max-width: 680px; margin-inline: auto; padding-block: 56px 80px; }
+
+  .eyebrow {
+    font-family: Outfit, system-ui, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--burgundy);
+    margin: 0 0 14px;
+  }
+  h1 {
+    font-family: Outfit, system-ui, sans-serif;
+    font-size: clamp(32px, 7vw, 46px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    margin: 0 0 16px;
+    color: var(--navy);
+  }
+  .lede {
+    font-size: 19px;
+    line-height: 1.6;
+    margin: 0 0 40px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--rule);
+  }
+  h2 {
+    font-family: Outfit, system-ui, sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    color: var(--navy);
+    margin: 48px 0 6px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+  }
+  p { margin: 14px 0; }
+  ul { margin: 14px 0; padding-left: 22px; }
+  li { margin: 8px 0; }
+  a { color: var(--burgundy); text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--burgundy); outline-offset: 3px; border-radius: 3px; }
+  strong { font-weight: 600; }
+
+  .fill {
+    background: var(--mark);
+    font-family: Outfit, system-ui, sans-serif;
+    font-size: 0.88em;
+    font-weight: 500;
+    padding: 1px 6px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+
+  /* The in-app route is an ordered procedure, so the numbering carries meaning. */
+  ol.steps {
+    list-style: none;
+    counter-reset: step;
+    margin: 24px 0;
+    padding: 0;
+    display: grid;
+    gap: 2px;
+  }
+  ol.steps li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    gap: 14px;
+    align-items: start;
+    background: var(--card);
+    padding: 16px 18px;
+    margin: 0;
+  }
+  ol.steps li:first-child { border-radius: 10px 10px 0 0; }
+  ol.steps li:last-child { border-radius: 0 0 10px 10px; }
+  ol.steps li::before {
+    content: counter(step);
+    font-family: Outfit, system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--burgundy);
+    background: var(--step);
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    margin-top: 2px;
+  }
+
+  .callout {
+    background: var(--card);
+    border-left: 3px solid var(--burgundy);
+    border-radius: 0 8px 8px 0;
+    padding: 18px 22px;
+    margin: 28px 0;
+  }
+  .callout p:first-child { margin-top: 0; }
+  .callout p:last-child { margin-bottom: 0; }
+
+  .email-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin: 20px 0;
+  }
+  .email-row code {
+    font-family: Outfit, system-ui, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+    word-break: break-all;
+  }
+  button.copy {
+    font-family: Outfit, system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--paper);
+    background: var(--navy);
+    border: 0;
+    border-radius: 999px;
+    padding: 8px 16px;
+    cursor: pointer;
+    margin-left: auto;
+  }
+  button.copy:focus-visible { outline: 2px solid var(--burgundy); outline-offset: 2px; }
+
+  .tablewrap { overflow-x: auto; margin: 20px 0; }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 460px;
+    font-family: Outfit, system-ui, sans-serif;
+    font-size: 14px;
+  }
+  th, td {
+    text-align: left;
+    vertical-align: top;
+    padding: 11px 14px 11px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  th {
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  footer {
+    margin-top: 64px;
+    padding-top: 28px;
+    border-top: 1px solid var(--rule);
+    font-family: Outfit, system-ui, sans-serif;
+    font-size: 14px;
+    color: var(--muted);
+  }
+</style>
+
+<div class="wrap">
+  <p class="eyebrow">THE.EX &middot; MAN.EX &middot; GAL.EX</p>
+  <h1>Delete your account</h1>
+
+  <p class="lede">
+    You can delete your THE.EX account and its data at any time, either from inside the
+    app or by asking us. This page explains both routes and exactly what gets removed.
+  </p>
+
+  <h2>Delete it in the app</h2>
+  <p>This is immediate and needs nothing from us.</p>
+  <ol class="steps">
+    <li>Open THE.EX and sign in.</li>
+    <li>Tap <strong>Profile</strong> in the bottom bar.</li>
+    <li>Scroll to the bottom of the menu and tap <strong>Delete Account</strong>.</li>
+    <li>Read the warning, enter your password to confirm, then tap <strong>Delete Account</strong>.</li>
+  </ol>
+  <p>
+    You are signed out straight away and your account is gone. There is no undo and no
+    grace period.
+  </p>
+
+  <h2>Ask us instead</h2>
+  <p>
+    If you have lost access to the app or cannot sign in, email us from the address on
+    your account and write <strong>Delete my account</strong> in the subject line.
+  </p>
+  <div class="email-row">
+    <code id="addr">[privacy@yourdomain.com]</code>
+    <button class="copy" id="copy" type="button">Copy</button>
+  </div>
+  <p>
+    We confirm the request is genuine, delete the account, and email you when it is
+    done. This takes up to 30 days, and usually far less.
+  </p>
+
+  <h2>What is deleted, and what is kept</h2>
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr><th>Data</th><th>What happens</th><th>Kept for</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Login and password</td>
+          <td>Deleted</td>
+          <td>&mdash;</td>
+        </tr>
+        <tr>
+          <td>Name, email, profile photo</td>
+          <td>Deleted</td>
+          <td>&mdash;</td>
+        </tr>
+        <tr>
+          <td>Community and cohort membership</td>
+          <td>Deleted</td>
+          <td>&mdash;</td>
+        </tr>
+        <tr>
+          <td>Saved sessions and saved content</td>
+          <td>Deleted</td>
+          <td>&mdash;</td>
+        </tr>
+        <tr>
+          <td>Messages you posted in community channels</td>
+          <td>Detached from your account. Ask us and we will remove specific posts.</td>
+          <td>Community record</td>
+        </tr>
+        <tr>
+          <td>Purchase and subscription records</td>
+          <td>Kept, as tax and accounting law requires</td>
+          <td>Typically 6 years</td>
+        </tr>
+        <tr>
+          <td>Encrypted backups</td>
+          <td>Overwritten on the normal backup cycle</td>
+          <td>Up to 30 days</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Cancel your subscription separately</h2>
+  <div class="callout">
+    <p>
+      <strong>Deleting your account does not cancel your subscription.</strong> Membership
+      is billed by Apple or Google, not by us, so it keeps renewing until you cancel it in
+      your store account.
+    </p>
+    <p>
+      <strong>iPhone and iPad:</strong> Settings &rarr; your name &rarr; Subscriptions &rarr; THE.EX &rarr; Cancel Subscription.<br>
+      <strong>Android:</strong> Google Play &rarr; your profile &rarr; Payments &amp; subscriptions &rarr; Subscriptions &rarr; THE.EX &rarr; Cancel.
+    </p>
+    <p>Cancel before you delete your account, while you can still find the app.</p>
+  </div>
+
+  <h2>Questions</h2>
+  <p>
+    How we handle your information is set out in the
+    <a href="https://claude.ai/artifact/Q1CENqa3Tyxf4tdErmY2d5">THE.EX Privacy Policy</a>.
+    For anything else, write to <span class="fill">[privacy@yourdomain.com]</span>.
+  </p>
+
+  <footer>
+    THE.EX &mdash; a purpose-driven platform for women, men and the next generation.
+  </footer>
+</div>
+
+<script>
+  (function () {
+    var btn = document.getElementById('copy');
+    var addr = document.getElementById('addr');
+    if (!btn || !addr) return;
+    btn.addEventListener('click', function () {
+      var text = addr.textContent.trim();
+      var done = function () {
+        btn.textContent = 'Copied';
+        setTimeout(function () { btn.textContent = 'Copy'; }, 1800);
+      };
+      try {
+        navigator.clipboard.writeText(text).then(done, select);
+      } catch (e) {
+        select();
+      }
+      function select() {
+        var r = document.createRange();
+        r.selectNodeContents(addr);
+        var s = window.getSelection();
+        s.removeAllRanges();
+        s.addRange(r);
+        btn.textContent = 'Select and copy';
+        setTimeout(function () { btn.textContent = 'Copy'; }, 2400);
+      }
+    });
+  })();
+</script>

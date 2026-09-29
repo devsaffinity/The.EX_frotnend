@@ -228,6 +228,17 @@ class FirestoreService extends GetxService {
     }, SetOptions(merge: true));
   }
 
+  /// Deletes the signed-in user's `users/{uid}` document. Called as part of
+  /// in-app account deletion, before the Firebase Auth user itself is removed.
+  /// No-op when not authenticated.
+  Future<void> deleteCurrentUserDoc() async {
+    final String? uid = currentUid;
+    if (uid == null) {
+      return;
+    }
+    await _users.doc(uid).delete();
+  }
+
   // ---- Single-device session ("last login wins") -------------------------
 
   /// Writes the active-session fields onto `users/{uid}` (merged). Used when a

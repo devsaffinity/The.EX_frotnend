@@ -802,4 +802,22 @@ class AppStrings {
   static const String bathroomsLabel = 'Baths';
   static const String viewTickets = 'View tickets';
   static const String viewHotels = 'View hotels';
+
+  // Account deletion (App Store Guideline 5.1.1(v)).
+  static const String deleteAccount = 'Delete Account';
+  static const String deleteAccountTitle = 'Delete your account?';
+  static const String deleteAccountBody =
+      'This permanently deletes your account, your profile and your saved '
+      'sessions and content. It cannot be undone.\n\nAn active subscription is '
+      'billed by the App Store and is not cancelled by deleting your account — '
+      'cancel it separately from Cancel Subscription.';
+  static const String deleteAccountConfirmPassword =
+      'Enter your password to confirm.';
+  static const String deleteAccountPasswordHint = 'Password';
+  static const String deleteAccountConfirm = 'Delete Account';
+  static const String deleteAccountWrongPassword =
+      'That password is not correct.';
+  static const String deleteAccountFailed =
+      'Could not delete your account. Please try again.';
+  static const String deleteAccountDone = 'Your account has been deleted.';
 }

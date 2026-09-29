@@ -152,6 +152,8 @@ class ProfileScreen extends GetView<ProfileController> {
                           ? controller.openLegalPolicies
                           : item.title == AppStrings.helpSupport
                           ? controller.openHelpSupport
+                          : item.title == AppStrings.deleteAccount
+                          ? controller.openDeleteAccount
                           : null,
                     );
                   },

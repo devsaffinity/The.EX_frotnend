@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:gathera/constants/app_assets.dart';
@@ -27,6 +28,7 @@ import 'package:gathera/modules/saved_sessions/saved_sessions_screen.dart';
 import 'package:gathera/modules/subscription/subscription_binding.dart';
 import 'package:gathera/modules/subscription/subscription_screen.dart';
 import 'package:gathera/services/purchase_service.dart';
+import 'package:gathera/services/session_guard_service.dart';
 import 'package:gathera/widgets/app_text_widget.dart';
 import 'package:gathera/widgets/logout_dialog_widget.dart';
 import 'package:gathera/routes/app_routes.dart';
@@ -69,6 +71,7 @@ class ProfileController extends GetxController {
   @override
   void onClose() {
     _userSub?.cancel();
+    deletePasswordController.dispose();
     super.onClose();
   }
 
@@ -110,6 +113,10 @@ class ProfileController extends GetxController {
     ProfileOptionModel(
       title: AppStrings.helpSupport,
       iconPath: AppAssets.profileHelpAndSupport,
+    ),
+    ProfileOptionModel(
+      title: AppStrings.deleteAccount,
+      iconPath: AppAssets.profileDeleteAccount,
     ),
   ];
 
@@ -255,6 +262,143 @@ class ProfileController extends GetxController {
 
   void openHelpSupport() {
     Get.to(() => const HelpSupportScreen(), binding: HelpSupportBinding());
+  }
+
+  final RxBool isDeleting = false.obs;
+  final TextEditingController deletePasswordController =
+      TextEditingController();
+
+  /// Account deletion, reachable in-app as the App Store requires. Firebase
+  /// only allows `User.delete()` shortly after a sign-in, so the dialog takes
+  /// the password and re-authenticates first rather than failing on a stale
+  /// session.
+  void openDeleteAccount() {
+    deletePasswordController.clear();
+    Get.dialog<void>(
+      AlertDialog(
+        backgroundColor: AppColors.white,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        title: AppTextWidget(
+          AppStrings.deleteAccountTitle,
+          fontSize: 18,
+          fontWeight: FontWeight.w600,
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            AppTextWidget(
+              AppStrings.deleteAccountBody,
+              fontSize: 14,
+              color: AppColors.textSecondary,
+              height: 1.4,
+            ),
+            const SizedBox(height: 16),
+            AppTextWidget(
+              AppStrings.deleteAccountConfirmPassword,
+              fontSize: 13,
+              color: AppColors.textSecondary,
+            ),
+            const SizedBox(height: 8),
+            TextField(
+              controller: deletePasswordController,
+              obscureText: true,
+              decoration: InputDecoration(
+                hintText: AppStrings.deleteAccountPasswordHint,
+                isDense: true,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+              ),
+            ),
+          ],
+        ),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Get.back<void>(),
+            child: AppTextWidget(
+              AppStrings.cancel,
+              fontSize: 14,
+              color: AppColors.textSecondary,
+            ),
+          ),
+          Obx(
+            () => ElevatedButton(
+              onPressed: isDeleting.value ? null : _deleteAccount,
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.softCoral,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(24),
+                ),
+              ),
+              child: AppTextWidget(
+                AppStrings.deleteAccountConfirm,
+                fontSize: 14,
+                color: AppColors.white,
+              ),
+            ),
+          ),
+        ],
+      ),
+      barrierDismissible: false,
+    );
+  }
+
+  Future<void> _deleteAccount() async {
+    final User? current = FirebaseAuth.instance.currentUser;
+    final String? email = current?.email;
+    if (current == null || email == null) {
+      return;
+    }
+    isDeleting.value = true;
+    try {
+      await current.reauthenticateWithCredential(
+        EmailAuthProvider.credential(
+          email: email,
+          password: deletePasswordController.text,
+        ),
+      );
+      // Release the device claim and the purchase identity before the account
+      // is gone, otherwise both are left pointing at a deleted uid.
+      await SessionGuardService.to.endSession();
+      await PurchaseService.to.logoutUser();
+      await FirestoreService.to.deleteCurrentUserDoc();
+      await current.delete();
+
+      Get.back<void>();
+      Get.offAllNamed(AppRoutes.login);
+      Get.snackbar(
+        AppStrings.deleteAccount,
+        AppStrings.deleteAccountDone,
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: AppColors.actionNavy,
+        colorText: AppColors.white,
+        margin: const EdgeInsets.all(16),
+      );
+    } on FirebaseAuthException catch (e) {
+      _showDeleteError(
+        e.code == 'wrong-password' || e.code == 'invalid-credential'
+            ? AppStrings.deleteAccountWrongPassword
+            : AppStrings.deleteAccountFailed,
+      );
+    } catch (_) {
+      _showDeleteError(AppStrings.deleteAccountFailed);
+    } finally {
+      if (!isClosed) {
+        isDeleting.value = false;
+      }
+    }
+  }
+
+  void _showDeleteError(String message) {
+    Get.snackbar(
+      AppStrings.deleteAccount,
+      message,
+      snackPosition: SnackPosition.BOTTOM,
+      backgroundColor: AppColors.softCoral,
+      colorText: AppColors.white,
+      margin: const EdgeInsets.all(16),
+    );
   }
 
   void showLogoutDialog() {

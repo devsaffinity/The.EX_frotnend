@@ -122,19 +122,28 @@ Thank you for being part of the first chapter. We're building this with you.
 
 ---
 
-## 7. URLs — **you must fill these in**
+## 7. URLs
 
 | Field | Value | Required? |
 |---|---|---|
-| Support URL | `https://<your-domain>/support` | **Required** |
-| Marketing URL | `https://<your-domain>` | Optional |
-| Privacy Policy URL | `https://<your-domain>/privacy` | **Required** |
+| Privacy Policy URL | `https://claude.ai/artifact/Q1CENqa3Tyxf4tdErmY2d5` | **Required (App Store + Play)** |
+| Account Deletion URL | `https://claude.ai/artifact/793oro52hSymv229E29dQ6` | **Required (Play; useful for App Store)** |
+| Support URL | `<your-support-page-or-mailto>` | **Required (App Store)** |
+| Marketing URL | `<optional>` | Optional |
 
-> The privacy policy URL is a hard blocker — App Store Connect will not let you
-> submit without one, and it must be a live, publicly reachable page (no login wall).
-> The same URL should match what "Legal & Policies" opens inside the app.
+Both pages are live and written for this app. Two things to do before you paste them:
 
----
+1. **Make each one public.** They publish private by default — open each link, use the
+   page's **Share** menu and switch it to anyone-with-the-link. A reviewer who hits a
+   sign-in wall will reject the submission.
+2. **Fill in the highlighted placeholders.** Each page marks them in a tinted box:
+   legal entity name, country, postal address, and the contact email. Tell me the
+   values and I'll update both pages, or edit `docs/privacy.html` and
+   `docs/delete-account.html` and I'll republish.
+
+The same two URLs go in the Play Console: Privacy Policy under **App content > Privacy
+policy**, and the deletion URL under **App content > Data safety > Account deletion**.
+Google requires the deletion URL as a separate field, which is why it is its own page.
 
 ## 8. App Review Information — **critical**
 
@@ -170,8 +179,10 @@ The demo account already has an active entitlement, so no purchase is needed to
 review the gated content.
 
 ACCOUNT DELETION
-<Describe where account deletion lives, e.g. "Profile > Help & Support > Delete
-Account" — see the note below.>
+Profile > Delete Account (last row of the profile menu). The dialog explains what is
+removed, asks for the account password to re-authenticate, and deletes the Firebase
+Auth user and the Firestore user record. A web route is also available at
+https://claude.ai/artifact/793oro52hSymv229E29dQ6
 
 CONTACT
 <your name>, <your email>, <your phone>
@@ -183,21 +194,13 @@ CONTACT
 
 These are the items most likely to get this build bounced. Work through them in order.
 
-1. **Account deletion (Guideline 5.1.1(v)) — the most likely rejection.**
-   I searched the whole `lib/` tree: there is **no** account-deletion path anywhere in
-   the app. The profile menu has Subscription, Cancel Subscription, Booked Sessions,
-   Saved Content, Notification Settings, Legal & Policies, Help & Support and Logout.
-
-   The guideline is written for apps that *support account creation*, and this app has
-   no sign-up — accounts are provisioned by your organisation. That is a genuine
-   argument, and some reviewers accept it. But it is an argument you have to win at
-   review time, and reviewers frequently apply the rule to any app holding a user
-   account regardless of who created it.
-
-   Safest fix, cheapest version: add a "Delete Account" row to the profile menu that
-   opens a mailto: or a web form for the deletion request, and say so in the review
-   notes. A full in-app delete is better. Pick one before submitting rather than
-   gambling on the reviewer.
+1. **Account deletion — done.**
+   Profile now ends with a **Delete Account** row. It opens a dialog that states what is
+   removed, warns that an App Store subscription is billed separately and is not
+   cancelled by deleting the account, takes the password to re-authenticate (Firebase
+   refuses `User.delete()` on a stale session), then deletes the Firestore user document
+   and the Auth user and returns to login. A web deletion page backs it up for anyone
+   who cannot sign in.
 
 2. **Submit the subscriptions *with* this build.**
    In-app purchases you have configured in App Store Connect are not reviewed
@@ -220,10 +223,13 @@ These are the items most likely to get this build bounced. Work through them in 
    in Xcode (Settings > Accounts > Manage Certificates > + > Apple Distribution) under
    team **FBJ5PHS9DX**, then archive and upload from Xcode Organizer.
 
-6. **Content library test data.**
-   The top row of the Content Library reads "nnnnnnnnn" by "awais dev". That record is
-   visible in screenshot `07_content_library.png` and to reviewers. Clean it up in
-   Firestore before submitting, and I'll retake the shot.
+6. **Content library test data — done.** The placeholder record is gone and
+   `07_content_library.png` has been retaken.
+
+7. **Keep the in-app policy text in step with the published one.**
+   `Profile > Legal & Policies` renders its own static text and does not link out. Once
+   the privacy page is public, either point that screen at the published URL or make
+   sure its wording matches, so a reviewer comparing the two does not find a conflict.
 
 ---
 

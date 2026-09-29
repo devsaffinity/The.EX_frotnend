@@ -1,0 +1,354 @@
+<title>THE.EX Privacy Policy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #FBF8F3;
+    --card: #FFFFFF;
+    --ink: #151A26;
+    --muted: #666C7A;
+    --navy: #0E1B33;
+    --burgundy: #5E1226;
+    --rule: #E2DBD0;
+    --mark: #F0E4D4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --paper: #12151C;
+      --card: #191D26;
+      --ink: #EDEAE4;
+      --muted: #9AA0AD;
+      --navy: #C8D4EC;
+      --burgundy: #E8A9B8;
+      --rule: #2A2F3A;
+      --mark: #33291C;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #12151C;
+    --card: #191D26;
+    --ink: #EDEAE4;
+    --muted: #9AA0AD;
+    --navy: #C8D4EC;
+    --burgundy: #E8A9B8;
+    --rule: #2A2F3A;
+    --mark: #33291C;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 17px;
+    line-height: 1.65;
+    padding-inline: 20px;
+    padding-block: 0;
+  }
+  .wrap { max-width: 720px; margin-inline: auto; padding-block: 56px 80px; }
+
+  .eyebrow {
+    font-family: Outfit, system-ui, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--burgundy);
+    margin: 0 0 14px;
+  }
+  h1 {
+    font-family: Outfit, system-ui, sans-serif;
+    font-size: clamp(32px, 7vw, 46px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    margin: 0 0 16px;
+    color: var(--navy);
+  }
+  .dates {
+    font-family: Outfit, system-ui, sans-serif;
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0 0 32px;
+  }
+  .lede {
+    font-size: 19px;
+    line-height: 1.6;
+    margin: 0 0 40px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  h2 {
+    font-family: Outfit, system-ui, sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    color: var(--navy);
+    margin: 48px 0 6px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+  }
+  h3 {
+    font-family: Outfit, system-ui, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 28px 0 4px;
+  }
+  p { margin: 14px 0; }
+  ul { margin: 14px 0; padding-left: 22px; }
+  li { margin: 8px 0; }
+  a { color: var(--burgundy); text-underline-offset: 3px; }
+  a:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--burgundy);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+  strong { font-weight: 600; }
+
+  .fill {
+    background: var(--mark);
+    font-family: Outfit, system-ui, sans-serif;
+    font-size: 0.88em;
+    font-weight: 500;
+    padding: 1px 6px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+
+  .tablewrap { overflow-x: auto; margin: 20px 0; }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 520px;
+    font-family: Outfit, system-ui, sans-serif;
+    font-size: 14px;
+  }
+  th, td {
+    text-align: left;
+    vertical-align: top;
+    padding: 11px 14px 11px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  th {
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .callout {
+    background: var(--card);
+    border-left: 3px solid var(--burgundy);
+    border-radius: 0 8px 8px 0;
+    padding: 18px 22px;
+    margin: 28px 0;
+  }
+  .callout p { margin: 8px 0; }
+  .callout p:first-child { margin-top: 0; }
+  .callout p:last-child { margin-bottom: 0; }
+
+  footer {
+    margin-top: 64px;
+    padding-top: 28px;
+    border-top: 1px solid var(--rule);
+    font-family: Outfit, system-ui, sans-serif;
+    font-size: 14px;
+    color: var(--muted);
+  }
+</style>
+
+<div class="wrap">
+  <p class="eyebrow">THE.EX &middot; MAN.EX &middot; GAL.EX</p>
+  <h1>Privacy Policy</h1>
+  <p class="dates">Effective 29 September 2026 &middot; Last updated 29 September 2026</p>
+
+  <p class="lede">
+    THE.EX is a membership app for a faith-based community. This policy explains what
+    the app collects, why it needs each piece, who it is shared with, and how you get
+    it deleted. It covers the THE.EX iOS and Android apps, including the MAN.EX and
+    GAL.EX communities inside them.
+  </p>
+
+  <h2>Who we are</h2>
+  <p>
+    THE.EX is operated by <span class="fill">[Legal entity name]</span>, registered in
+    <span class="fill">[Country]</span>. For anything in this policy, write to
+    <span class="fill">[privacy@yourdomain.com]</span>. We are the data controller for
+    the information described here.
+  </p>
+
+  <h2>What we collect</h2>
+  <p>
+    Your account is created for you by the community team &mdash; there is no public
+    sign-up in the app. Everything below is either given to us when your account is set
+    up, entered by you afterwards, or produced by using the app.
+  </p>
+
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr><th>Information</th><th>Why we hold it</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Name and email address</td>
+          <td>To identify your account and sign you in</td>
+        </tr>
+        <tr>
+          <td>Password</td>
+          <td>Held only by Firebase Authentication as a hash. We never see it.</td>
+        </tr>
+        <tr>
+          <td>Profile photo</td>
+          <td>Shown on your profile and beside your messages, if you add one</td>
+        </tr>
+        <tr>
+          <td>Community and cohort</td>
+          <td>To place you in MAN.EX or GAL.EX and show the right event content</td>
+        </tr>
+        <tr>
+          <td>Messages, photos and voice notes you send</td>
+          <td>To deliver them to the community channels you post in</td>
+        </tr>
+        <tr>
+          <td>Saved sessions and saved content</td>
+          <td>To show your saved items back to you across devices</td>
+        </tr>
+        <tr>
+          <td>Subscription and purchase status</td>
+          <td>To unlock membership content you have paid for</td>
+        </tr>
+        <tr>
+          <td>Device identifier, platform and session ID</td>
+          <td>To keep one account signed in on one device at a time</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>What we do not collect</h3>
+  <ul>
+    <li>No advertising identifiers, ad networks or analytics profiling.</li>
+    <li>No location data. The app never asks for it.</li>
+    <li>No contacts, calendar or health data.</li>
+    <li>No payment card details &mdash; see Payments below.</li>
+  </ul>
+
+  <h2>Permissions the app asks for</h2>
+  <p>
+    Each of these is requested only at the moment you use the feature, and you can
+    refuse. The rest of the app keeps working if you do.
+  </p>
+  <ul>
+    <li><strong>Photo library</strong> &mdash; to attach a photo to your profile or a message.</li>
+    <li><strong>Camera</strong> &mdash; to take a photo for the same purpose.</li>
+    <li><strong>Microphone</strong> &mdash; to record a voice note in a community chat.</li>
+  </ul>
+
+  <h2>Payments</h2>
+  <p>
+    Membership is sold as an auto-renewing subscription through the Apple App Store or
+    Google Play. Your card details go to Apple or Google and never reach us. We use
+    RevenueCat to check whether your subscription is active; it receives an anonymous
+    app user ID and the purchase status tied to it, not your payment details.
+  </p>
+  <p>
+    Cancelling a subscription is handled in your App Store or Google Play account
+    settings. Deleting your THE.EX account does not cancel a subscription &mdash; cancel it
+    separately, or you will keep being billed.
+  </p>
+
+  <h2>Who your information is shared with</h2>
+  <p>We do not sell your data and we do not share it for advertising. It reaches only:</p>
+  <ul>
+    <li><strong>Google Firebase</strong> (Authentication, Cloud Firestore, Cloud Storage) &mdash; hosts your account, profile, messages and uploads.</li>
+    <li><strong>RevenueCat</strong> &mdash; verifies subscription entitlements.</li>
+    <li><strong>Apple and Google</strong> &mdash; process subscription payments.</li>
+    <li><strong>Other members</strong> &mdash; anything you post in a community channel is visible to the other members of that channel, along with your name and profile photo.</li>
+    <li><strong>The community team</strong> &mdash; administrators can see member accounts and moderate posted content.</li>
+  </ul>
+  <p>
+    We will also disclose information where the law requires it, or where it is
+    necessary to protect someone's safety.
+  </p>
+
+  <h2>Where your information is held</h2>
+  <p>
+    Firebase stores data on Google Cloud servers, which may be outside your country.
+    Where personal data leaves the UK or European Economic Area, the transfer relies on
+    Google's Standard Contractual Clauses.
+  </p>
+
+  <h2>How long we keep it</h2>
+  <ul>
+    <li><strong>Your account and profile</strong> &mdash; until you delete your account.</li>
+    <li><strong>Community messages</strong> &mdash; messages stay in the channel for the community record even after you leave, but they are detached from your account. Ask us if you want specific posts removed.</li>
+    <li><strong>Purchase records</strong> &mdash; kept as long as tax and accounting law requires, typically six years.</li>
+    <li><strong>Backups</strong> &mdash; deleted data can persist in encrypted backups for up to 30 days before it is overwritten.</li>
+  </ul>
+
+  <h2>Deleting your account</h2>
+  <div class="callout">
+    <p>
+      <strong>In the app:</strong> open <strong>Profile</strong>, scroll to
+      <strong>Delete Account</strong>, confirm with your password. Your account, profile
+      and saved items are removed immediately.
+    </p>
+    <p>
+      <strong>Without the app:</strong> use the
+      <a href="https://claude.ai/artifact/793oro52hSymv229E29dQ6">account deletion request page</a>
+      or email <span class="fill">[privacy@yourdomain.com]</span> from your account
+      address. We respond within 30 days.
+    </p>
+  </div>
+
+  <h2>Your rights</h2>
+  <p>
+    Depending on where you live, you can ask us to give you a copy of your data, correct
+    it, delete it, restrict how we use it, or object to a particular use. Write to
+    <span class="fill">[privacy@yourdomain.com]</span> and we will respond within 30 days.
+    There is no charge. If you are unhappy with our answer you can complain to your
+    national data protection authority.
+  </p>
+
+  <h2>Children</h2>
+  <p>
+    THE.EX is not for children under 13, and we do not knowingly hold data about them.
+    Accounts are provisioned by the community team, who verify membership. If you
+    believe a child's data is in the app, contact us and we will remove it.
+  </p>
+
+  <h2>Security</h2>
+  <p>
+    Traffic between the app and our servers is encrypted in transit. Passwords are
+    hashed by Firebase Authentication and are not readable by us or by the community
+    team. Access to member records is limited to administrators who need it. No system
+    is perfectly secure, so please use a password you do not reuse elsewhere.
+  </p>
+
+  <h2>Changes to this policy</h2>
+  <p>
+    If we change how we handle your information we will update this page and move the
+    "last updated" date. Significant changes will also be announced inside the app
+    before they take effect.
+  </p>
+
+  <h2>Contact</h2>
+  <p>
+    <span class="fill">[Legal entity name]</span><br>
+    <span class="fill">[Postal address]</span><br>
+    <span class="fill">[privacy@yourdomain.com]</span>
+  </p>
+
+  <footer>
+    THE.EX &mdash; a purpose-driven platform for women, men and the next generation.
+  </footer>
+</div>

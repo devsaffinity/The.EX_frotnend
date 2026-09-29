@@ -69,6 +69,8 @@ class AppAssets {
   static const String profilePolicy = 'assets/images/ic_outline-policy.svg';
   static const String profileHelpAndSupport =
       'assets/images/profile_helpandsupport.svg';
+  static const String profileDeleteAccount =
+      'assets/images/profile_delete_account.svg';
   static const String solarLockLinear = 'assets/images/solar_lock-linear.svg';
   static const String solarLibrary = 'assets/images/solar_library.svg';
   static const String subwayCall = 'assets/images/subway_call.svg';
