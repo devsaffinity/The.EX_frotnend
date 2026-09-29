@@ -67,7 +67,7 @@ class ProfileScreen extends GetView<ProfileController> {
                       Obx(
                         () => NetworkAvatar(
                           imageUrl: controller.photoUrl,
-                          size: context.wp(0.13),
+                          size: context.wp(0.20),
                           placeholderIcon: Icons.person,
                           backgroundColor: AppColors.whiteSoft,
                           textColor: AppColors.textSecondary,
@@ -77,8 +77,8 @@ class ProfileScreen extends GetView<ProfileController> {
                         right: -1,
                         top: 0,
                         child: Container(
-                          width: context.wp(0.025),
-                          height: context.wp(0.025),
+                          width: context.wp(0.036),
+                          height: context.wp(0.036),
                           decoration: const BoxDecoration(
                             shape: BoxShape.circle,
                             color: AppColors.successGreen,
@@ -87,7 +87,7 @@ class ProfileScreen extends GetView<ProfileController> {
                       ),
                     ],
                   ),
-                  SizedBox(width: context.wp(0.035)),
+                  SizedBox(width: context.wp(0.042)),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -95,15 +95,15 @@ class ProfileScreen extends GetView<ProfileController> {
                         Obx(
                           () => AppTextWidget(
                             controller.displayName,
-                            fontSize: context.sp(0.039),
+                            fontSize: context.sp(0.050),
                             fontWeight: FontWeight.w400,
                           ),
                         ),
-                        SizedBox(height: context.hp(0.004)),
+                        SizedBox(height: context.hp(0.007)),
                         Obx(
                           () => AppTextWidget(
                             controller.displaySubtitle,
-                            fontSize: context.sp(0.034),
+                            fontSize: context.sp(0.040),
                             color: AppColors.textSecondary,
                           ),
                         ),
