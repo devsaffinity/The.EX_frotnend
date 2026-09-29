@@ -1,0 +1,322 @@
+<title>THE.EX Support</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #FBF8F3;
+    --card: #FFFFFF;
+    --ink: #151A26;
+    --muted: #666C7A;
+    --navy: #0E1B33;
+    --burgundy: #5E1226;
+    --rule: #E2DBD0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --paper: #12151C;
+      --card: #191D26;
+      --ink: #EDEAE4;
+      --muted: #9AA0AD;
+      --navy: #C8D4EC;
+      --burgundy: #E8A9B8;
+      --rule: #2A2F3A;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #12151C;
+    --card: #191D26;
+    --ink: #EDEAE4;
+    --muted: #9AA0AD;
+    --navy: #C8D4EC;
+    --burgundy: #E8A9B8;
+    --rule: #2A2F3A;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 17px;
+    line-height: 1.65;
+    padding-inline: 20px;
+    padding-block: 0;
+  }
+  .wrap { max-width: 680px; margin-inline: auto; padding-block: 56px 80px; }
+
+  .eyebrow {
+    font-family: Outfit, system-ui, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--burgundy);
+    margin: 0 0 14px;
+  }
+  h1 {
+    font-family: Outfit, system-ui, sans-serif;
+    font-size: clamp(32px, 7vw, 46px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    margin: 0 0 16px;
+    color: var(--navy);
+  }
+  .lede {
+    font-size: 19px;
+    line-height: 1.6;
+    margin: 0 0 36px;
+  }
+  h2 {
+    font-family: Outfit, system-ui, sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    color: var(--navy);
+    margin: 48px 0 6px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+  }
+  p { margin: 14px 0; }
+  a { color: var(--burgundy); text-underline-offset: 3px; }
+  a:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--burgundy);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  strong { font-weight: 600; }
+  .addr {
+    font-family: Outfit, system-ui, sans-serif;
+    font-size: 0.92em;
+    font-weight: 600;
+    color: var(--ink);
+    word-break: break-word;
+  }
+
+  .email-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin: 24px 0 8px;
+  }
+  .email-row code {
+    font-family: Outfit, system-ui, sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
+    word-break: break-all;
+  }
+  button.copy {
+    font-family: Outfit, system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--paper);
+    background: var(--navy);
+    border: 0;
+    border-radius: 999px;
+    padding: 8px 16px;
+    cursor: pointer;
+    margin-left: auto;
+  }
+  button.copy:focus-visible { outline: 2px solid var(--burgundy); outline-offset: 2px; }
+  .reply {
+    font-family: Outfit, system-ui, sans-serif;
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+
+  .faq { display: grid; gap: 2px; margin: 24px 0; }
+  details {
+    background: var(--card);
+    padding: 0;
+  }
+  details:first-of-type { border-radius: 10px 10px 0 0; }
+  details:last-of-type { border-radius: 0 0 10px 10px; }
+  summary {
+    font-family: Outfit, system-ui, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 16px 18px;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    align-items: baseline;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "+";
+    font-weight: 400;
+    font-size: 20px;
+    color: var(--burgundy);
+    line-height: 1;
+  }
+  details[open] summary::after { content: "\2212"; }
+  details > *:not(summary) {
+    margin-inline: 18px;
+  }
+  details > *:last-child { margin-bottom: 18px; }
+
+  footer {
+    margin-top: 64px;
+    padding-top: 28px;
+    border-top: 1px solid var(--rule);
+    font-family: Outfit, system-ui, sans-serif;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  footer a { display: inline-block; margin-right: 18px; }
+</style>
+
+<div class="wrap">
+  <p class="eyebrow">THE.EX &middot; MAN.EX &middot; GAL.EX</p>
+  <h1>Support</h1>
+
+  <p class="lede">
+    Something not working, or a question about your membership? Write to us and a person
+    will answer.
+  </p>
+
+  <div class="email-row">
+    <code id="addr">shanique.francis@gmail.com</code>
+    <button class="copy" id="copy" type="button">Copy</button>
+  </div>
+  <p class="reply">We aim to reply within two business days.</p>
+
+  <h2>Common questions</h2>
+
+  <div class="faq">
+    <details>
+      <summary>I don't have a login</summary>
+      <p>
+        THE.EX has no public sign-up. Accounts are created by the community team when you
+        join MAN.EX or GAL.EX. If you are a member and have not received your details,
+        email us with the name you signed up under.
+      </p>
+    </details>
+
+    <details>
+      <summary>I forgot my password</summary>
+      <p>
+        On the sign-in screen, enter your email address and tap <strong>Forgot
+        password</strong>. A reset link is sent to that address. If it does not arrive,
+        check your spam folder before writing to us.
+      </p>
+    </details>
+
+    <details>
+      <summary>I was signed out on my other device</summary>
+      <p>
+        That is expected. One account can be signed in on one device at a time, so
+        signing in somewhere new ends the previous session. Sign in again on the device
+        you want to use.
+      </p>
+    </details>
+
+    <details>
+      <summary>What does a membership include?</summary>
+      <p>
+        Full community access, the complete resource library, and live monthly calls.
+        Plans are monthly or yearly, and you can see both prices in the app under
+        <strong>Profile &rarr; Subscription</strong> before you buy.
+      </p>
+    </details>
+
+    <details>
+      <summary>How do I cancel my subscription?</summary>
+      <p>
+        Membership is billed by Apple or Google, not by us, so it is cancelled in your
+        store account.
+      </p>
+      <p>
+        <strong>iPhone and iPad:</strong> Settings &rarr; your name &rarr; Subscriptions
+        &rarr; THE.EX &rarr; Cancel Subscription.<br>
+        <strong>Android:</strong> Google Play &rarr; your profile &rarr; Payments &amp;
+        subscriptions &rarr; Subscriptions &rarr; THE.EX &rarr; Cancel.
+      </p>
+      <p>You keep access until the end of the period you have already paid for.</p>
+    </details>
+
+    <details>
+      <summary>I paid but the content is still locked</summary>
+      <p>
+        Open <strong>Profile &rarr; Subscription</strong> and tap <strong>Restore
+        Purchases</strong>. This re-checks your purchase with the App Store or Google
+        Play. If it is still locked afterwards, email us the store receipt and we will
+        sort it out.
+      </p>
+    </details>
+
+    <details>
+      <summary>How do I delete my account?</summary>
+      <p>
+        In the app: <strong>Profile &rarr; Delete Account</strong>. Full instructions,
+        and what happens to your data, are on the
+        <a href="https://claude.ai/artifact/793oro52hSymv229E29dQ6">account deletion page</a>.
+      </p>
+      <p>Deleting your account does not cancel your subscription. Cancel that first.</p>
+    </details>
+
+    <details>
+      <summary>How do I report a message or a member?</summary>
+      <p>
+        Email us with the channel name and roughly when the message was posted. Community
+        channels are moderated by the community team, and we remove content that breaks
+        the community guidelines.
+      </p>
+    </details>
+  </div>
+
+  <h2>Who runs THE.EX</h2>
+  <p>
+    THE.EX is operated by Shanique Francis, Harlem Ave, Bridgeport, CT 06606-4537,
+    United States. For anything about your data rather than the app itself, write to
+    <span class="addr">shanique.francis@gmail.com</span>.
+  </p>
+
+  <footer>
+    <a href="https://claude.ai/artifact/Q1CENqa3Tyxf4tdErmY2d5">Privacy Policy</a>
+    <a href="https://claude.ai/artifact/793oro52hSymv229E29dQ6">Delete your account</a>
+  </footer>
+</div>
+
+<script>
+  (function () {
+    var btn = document.getElementById('copy');
+    var addr = document.getElementById('addr');
+    if (!btn || !addr) return;
+    btn.addEventListener('click', function () {
+      var text = addr.textContent.trim();
+      var done = function () {
+        btn.textContent = 'Copied';
+        setTimeout(function () { btn.textContent = 'Copy'; }, 1800);
+      };
+      function select() {
+        var r = document.createRange();
+        r.selectNodeContents(addr);
+        var s = window.getSelection();
+        s.removeAllRanges();
+        s.addRange(r);
+        btn.textContent = 'Select and copy';
+        setTimeout(function () { btn.textContent = 'Copy'; }, 2400);
+      }
+      try {
+        navigator.clipboard.writeText(text).then(done, select);
+      } catch (e) {
+        select();
+      }
+    });
+  })();
+</script>

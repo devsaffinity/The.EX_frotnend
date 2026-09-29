@@ -124,26 +124,29 @@ Thank you for being part of the first chapter. We're building this with you.
 
 ## 7. URLs
 
-| Field | Value | Required? |
-|---|---|---|
-| Privacy Policy URL | `https://claude.ai/artifact/Q1CENqa3Tyxf4tdErmY2d5` | **Required (App Store + Play)** |
-| Account Deletion URL | `https://claude.ai/artifact/793oro52hSymv229E29dQ6` | **Required (Play; useful for App Store)** |
-| Support URL | `<your-support-page-or-mailto>` | **Required (App Store)** |
-| Marketing URL | `<optional>` | Optional |
+| Field | Value |
+|---|---|
+| Privacy Policy URL | `https://claude.ai/artifact/Q1CENqa3Tyxf4tdErmY2d5` |
+| Support URL | `https://claude.ai/artifact/XVV8c5zRFCBza7QUY7nuWm` |
+| Account Deletion URL | `https://claude.ai/artifact/793oro52hSymv229E29dQ6` |
+| Marketing URL | leave blank |
 
-Both pages are live and written for this app. Two things to do before you paste them:
+All three pages are written, filled in with Shanique Francis's contact details, and
+cross-linked. Nothing is left to complete on them.
 
-1. **Make each one public.** They publish private by default — open each link, use the
-   page's **Share** menu and switch it to anyone-with-the-link. A reviewer who hits a
-   sign-in wall will reject the submission.
-2. **Fill in the highlighted placeholders.** Each page marks them in a tinted box:
-   legal entity name, country, postal address, and the contact email. Tell me the
-   values and I'll update both pages, or edit `docs/privacy.html` and
-   `docs/delete-account.html` and I'll republish.
+**One step before you paste them: make each one public.** They are published private by
+default. Open each link, use the page's **Share** menu, switch it to anyone-with-the-link,
+then confirm in a private browser window that it loads without signing in. A reviewer who
+hits a sign-in wall will reject the submission.
 
-The same two URLs go in the Play Console: Privacy Policy under **App content > Privacy
-policy**, and the deletion URL under **App content > Data safety > Account deletion**.
-Google requires the deletion URL as a separate field, which is why it is its own page.
+Where each one goes:
+
+- **App Store Connect** — Privacy Policy URL and Support URL are on the App Information
+  page. There is no separate deletion field; the deletion page is referenced from the
+  review notes and linked from the other two pages.
+- **Play Console** — Privacy Policy under *App content &gt; Privacy policy*, and the
+  deletion URL under *App content &gt; Data safety &gt; Account deletion*. Google requires
+  that as its own field, which is why it is its own page.
 
 ## 8. App Review Information — **critical**
 
@@ -182,10 +185,11 @@ ACCOUNT DELETION
 Profile > Delete Account (last row of the profile menu). The dialog explains what is
 removed, asks for the account password to re-authenticate, and deletes the Firebase
 Auth user and the Firestore user record. A web route is also available at
-https://claude.ai/artifact/793oro52hSymv229E29dQ6
+https://claude.ai/artifact/793oro52hSymv229E29dQ6 for anyone who cannot sign in.
 
 CONTACT
-<your name>, <your email>, <your phone>
+Shanique Francis
+shanique.francis@gmail.com
 ```
 
 ---
@@ -279,6 +283,11 @@ store_assets/
 these down for every smaller iPhone automatically. Upload in the order above; the
 first three are what most people see in search results, so keep Welcome, Community
 and Membership near the front if you reorder.
+
+**Web pages:** the source for the three published pages lives in `docs/` —
+`privacy.html`, `support.html` and `delete-account.html`. They are self-contained HTML,
+so you can drop them on your own domain later and repoint the store fields without
+rewriting anything.
 
 **App icon:** the 1024 icon is uploaded as part of the build (it lives in the asset
 catalogue), so there is no separate upload step. `AppIcon-1024.png` is here as your
