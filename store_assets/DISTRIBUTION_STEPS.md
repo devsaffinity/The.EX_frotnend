@@ -1,59 +1,43 @@
 # Production submission — do these in order
 
 App **Gathera** &middot; Apple ID **6766537087** &middot; bundle `com.gathera.app` &middot; team **FBJ5PHS9DX** (Shanique Francis)
-Submitting **version 1.0.0, build 7**. Builds 2–6 are already in TestFlight, so 7 is the next free number.
+Submitting **version 1.0.0, build 7**, which is uploaded and processing. Steps 0 and 1 are done;
+your part starts at **Step 3**.
 
 Everything you need to paste is in this one file. Work top to bottom.
 
 ---
 
-## Step 0 — Create the Apple Distribution certificate
+## Steps 0 and 1 — Certificate and upload: DONE
 
-**This is the blocker. Nothing else can happen until it is done.** This Mac's keychain has
-nine Apple *Development* certificates and zero Apple *Distribution* certificates, which is
-why no build can be exported or uploaded from here.
+Build **1.0.0 (7)** was signed and uploaded to App Store Connect on 30 September 2026.
+Apple's own confirmation: `Uploaded Runner` / `Upload succeeded` / `** EXPORT SUCCEEDED **`.
 
-1. Open **Xcode** → **Settings** → **Accounts**.
-2. Select the Apple ID signed in as `zohan malik`, and pick the team **Shanique Francis (FBJ5PHS9DX)**.
-3. Click **Manage Certificates…** → the **+** at the bottom left → **Apple Distribution**.
-4. Wait for it to appear in the list, then **Done**.
+Once Shanique Francis's Admin account was signed in to Xcode, `xcodebuild -exportArchive`
+with `-allowProvisioningUpdates` created the distribution signing identity and the App
+Store provisioning profile itself, signed the archive and uploaded it in one pass. Nothing
+was left in the local keychain, because Xcode used cloud-managed signing — that is normal
+and nothing needs fixing.
 
-If **Apple Distribution** is greyed out, the Apple ID does not have permission. Certificates
-can only be created by an **Account Holder** or **Admin**. Ask Shanique Francis to raise
-`zohan malik` to Admin in App Store Connect → **Users and Access**, or to create the
-certificate on her own machine and send you the `.p12`.
-
-Check it worked — this should print one line, not zero:
-
-```
-security find-identity -v -p codesigning | grep "Apple Distribution"
-```
-
----
-
-## Step 1 — Upload build 7 to TestFlight
-
-The archive is already built and waiting in Xcode's Organizer as **Gathera 1.0.0 (7)**.
-
-1. **Xcode** → **Window** → **Organizer** → **Archives**.
-2. Select **Gathera 1.0.0 (7)** (today's date).
-3. **Distribute App** → **App Store Connect** → **Upload**.
-4. Leave the defaults on (symbols on, automatic signing). Xcode creates the App Store
-   provisioning profile itself.
-5. **Upload**, then wait for the green tick.
-
-If you would rather rebuild it yourself:
+To repeat this for a future build, after bumping the version in `pubspec.yaml`:
 
 ```
 cd /Users/talha/gathera
-flutter build ipa
+flutter build ios --release --no-codesign
+xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Release \
+  -destination 'generic/platform=iOS' \
+  -archivePath "$HOME/Library/Developer/Xcode/Archives/$(date +%F)/Gathera.xcarchive" \
+  archive DEVELOPMENT_TEAM=FBJ5PHS9DX
+xcodebuild -exportArchive \
+  -archivePath "$HOME/Library/Developer/Xcode/Archives/$(date +%F)/Gathera.xcarchive" \
+  -exportOptionsPlist ios/ExportOptions.plist \
+  -exportPath /tmp/export -allowProvisioningUpdates
 ```
 
-Then upload `build/ios/ipa/*.ipa` with the **Transporter** app from the Mac App Store.
+Processing takes 5–30 minutes. The build shows as *Processing* in TestFlight until ready,
+and cannot be attached to a version before then.
 
-Processing on Apple's side takes 5–30 minutes. The build shows as *Processing* in
-App Store Connect → TestFlight until it is ready, and you cannot attach it to a version
-before then.
+**Start your part at Step 3.**
 
 ---
 
@@ -343,3 +327,17 @@ The three most likely reasons, in order:
    build needed.
 
 Metadata rejections do not need a new build. Only a code change does.
+
+---
+
+## One warning from the upload
+
+Apple accepted the build but returned:
+
+> Deployment target too low. Your app targets iOS 13.0. Starting in April 2027, iOS apps
+> must target 15.0 or later to be uploaded to App Store Connect or submitted for distribution.
+
+This does not block this submission. It becomes a hard blocker in **April 2027**, so raise
+`IPHONEOS_DEPLOYMENT_TARGET` to 15.0 before then. Doing it now is a one-line change in the
+Xcode project plus a `pod install`, but it drops support for iOS 13 and 14 devices, so it
+is a product decision rather than a cleanup.
