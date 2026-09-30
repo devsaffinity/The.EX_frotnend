@@ -150,14 +150,19 @@ Leave blank.
 
 ## Step 5 — Upload the screenshots
 
-**iPhone 6.9" Display** is the only size you need. App Store Connect scales these for every
-smaller iPhone automatically.
+This app's record only offers the **iPhone 6.5" Display** slot in the iPhone tab, which
+takes 1242 × 2688 or 1284 × 2778. Apple requires one iPhone size and scales it for every
+other device, so filling 6.5" is complete on its own.
 
 Drag all nine from:
 
 ```
-/Users/talha/gathera/store_assets/screenshots/6.9-inch/
+/Users/talha/gathera/store_assets/screenshots/6.5-inch/
 ```
+
+These are 1284 × 2778. The 6.9" originals (1320 × 2868) are kept alongside in
+`screenshots/6.9-inch/` for if that slot ever appears, or for the Play Store, which
+accepts any reasonable size.
 
 They upload in filename order, which is the order they should appear:
 
@@ -173,7 +178,7 @@ They upload in filename order, which is the order they should appear:
 | 8 | `08_brand.png` | GAL.EX brand introduction |
 | 9 | `09_brand2.png` | Welcome aboard — feature overview |
 
-All are 1320×2868, RGB, no alpha. No app preview video is needed.
+All are 1284 × 2778, RGB, no alpha. No app preview video is needed.
 
 ---
 
@@ -186,7 +191,7 @@ reviewed unless you attach them to a version.
 2. Click the **+** and tick both the monthly and yearly products.
 3. Open each product and confirm it has a localised **display name** and **description**.
 4. The **subscription group** needs one **review screenshot**. Use:
-   `store_assets/screenshots/6.9-inch/06_membership.png`
+   `store_assets/screenshots/6.5-inch/06_membership.png`
 
 ---
 
