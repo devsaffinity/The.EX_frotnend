@@ -244,13 +244,14 @@ RevenueCat purchases, image picker, audio recording):
 
 | Data type | Collected | Linked to user | Used for tracking | Purpose |
 |---|---|---|---|---|
-| Email address | Yes | Yes | No | App Functionality, Account Management |
+| Email address | Yes | Yes | No | App Functionality |
 | Name | Yes | Yes | No | App Functionality |
 | Photos | Yes | Yes | No | App Functionality (profile photo, chat attachments) |
 | Audio Data | Yes | Yes | No | App Functionality (voice notes in chat) |
 | User Content (messages) | Yes | Yes | No | App Functionality |
 | Purchase History | Yes | Yes | No | App Functionality (entitlement checks) |
 | User ID | Yes | Yes | No | App Functionality |
+| Device ID | Yes | Yes | No | App Functionality (single-device session guard) |
 | Crash Data / Diagnostics | No | — | — | — |
 
 **Tracking:** answer **No** to "Do you or your third-party partners use data for

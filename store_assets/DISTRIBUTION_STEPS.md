@@ -295,8 +295,8 @@ purpose **App Functionality**.
 | Category | Data type |
 |---|---|
 | Contact Info | Email Address, Name |
-| User Content | Photos or Videos, Audio Data, Customer Support, Other User Content |
-| Identifiers | User ID |
+| User Content | Photos or Videos, Audio Data, Other User Content |
+| Identifiers | User ID, Device ID |
 | Purchases | Purchase History |
 
 Do **not** tick Location, Contacts, Browsing History, Search History, Diagnostics or
