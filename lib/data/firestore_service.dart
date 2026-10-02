@@ -228,6 +228,71 @@ class FirestoreService extends GetxService {
     }, SetOptions(merge: true));
   }
 
+  // ---- Community safety: blocking and reporting ---------------------------
+
+  /// Blocks [uid] for the signed-in user. Blocked members' messages are hidden
+  /// from every channel, and the list is stored on the user document so it
+  /// follows the account across devices.
+  Future<void> blockUser(String uid) async {
+    final String? me = currentUid;
+    if (me == null || uid.isEmpty || uid == me) {
+      return;
+    }
+    await _users.doc(me).set(<String, dynamic>{
+      'blockedUserIds': FieldValue.arrayUnion(<String>[uid]),
+      'updatedAt': FieldValue.serverTimestamp(),
+    }, SetOptions(merge: true));
+  }
+
+  /// Reverses [blockUser].
+  Future<void> unblockUser(String uid) async {
+    final String? me = currentUid;
+    if (me == null || uid.isEmpty) {
+      return;
+    }
+    await _users.doc(me).set(<String, dynamic>{
+      'blockedUserIds': FieldValue.arrayRemove(<String>[uid]),
+      'updatedAt': FieldValue.serverTimestamp(),
+    }, SetOptions(merge: true));
+  }
+
+  /// Fetches the user documents for [uids]. Used by the blocked list, which
+  /// stores uids and needs names to show. Firestore caps `whereIn` at 30, and
+  /// a blocked list that long is not worth paging.
+  Future<List<AppUser>> usersByIds(List<String> uids) async {
+    if (uids.isEmpty) {
+      return const <AppUser>[];
+    }
+    final QuerySnapshot<Map<String, dynamic>> snap = await _users
+        .where(FieldPath.documentId, whereIn: uids.take(30).toList())
+        .get();
+    return snap.docs.map(AppUser.fromSnap).toList();
+  }
+
+  /// Files a report against a message so the community team can review it.
+  /// The message body is copied in, because the sender may delete it before
+  /// a moderator looks.
+  Future<void> reportMessage({
+    required String channelId,
+    required String messageId,
+    required String reportedUid,
+    required String reportedName,
+    required String body,
+    required String reason,
+  }) async {
+    await _db.collection('reports').add(<String, dynamic>{
+      'channelId': channelId,
+      'messageId': messageId,
+      'reportedUid': reportedUid,
+      'reportedName': reportedName,
+      'body': body,
+      'reason': reason,
+      'reportedByUid': currentUid ?? '',
+      'status': 'open',
+      'createdAt': FieldValue.serverTimestamp(),
+    });
+  }
+
   /// Deletes the signed-in user's `users/{uid}` document. Called as part of
   /// in-app account deletion, before the Firebase Auth user itself is removed.
   /// No-op when not authenticated.

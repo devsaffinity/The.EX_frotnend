@@ -202,7 +202,7 @@ class CommunityChatScreen extends GetView<CommunityChatController> {
                         avatarBackgroundColor: message.avatarBackgroundColor,
                         avatarTextColor: message.avatarTextColor,
                         reactions: message.reactions,
-                        onLongPress: () => controller.togglePinMessage(message),
+                        onLongPress: () => controller.openMessageActions(message),
                       );
                     },
                   );

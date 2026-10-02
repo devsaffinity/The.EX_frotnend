@@ -23,6 +23,10 @@ class AppUser {
   final int communityPathIndex;
   final DateTime? invitedAt;
 
+  /// Uids this user has blocked. Their messages are hidden from every
+  /// community channel this user opens.
+  final List<String> blockedUserIds;
+
   const AppUser({
     required this.uid,
     required this.applicantId,
@@ -39,6 +43,7 @@ class AppUser {
     required this.photoUrl,
     required this.communityPathIndex,
     required this.invitedAt,
+    this.blockedUserIds = const <String>[],
   });
 
   /// Whether the user has already chosen a community path.
@@ -77,6 +82,10 @@ class AppUser {
       communityPathIndex:
           Parse.intOr(d, <String>['communityPathIndex'], -1),
       invitedAt: Parse.dateTime(d, <String>['invitedAt']),
+      blockedUserIds: (d['blockedUserIds'] as List<dynamic>? ?? <dynamic>[])
+          .map((dynamic e) => e.toString())
+          .where((String e) => e.isNotEmpty)
+          .toList(growable: false),
     );
   }
 }

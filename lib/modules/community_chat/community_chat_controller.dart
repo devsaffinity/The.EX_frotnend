@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:gathera/constants/app_colors.dart';
 import 'package:gathera/constants/app_strings.dart';
 import 'package:gathera/data/firestore_service.dart';
+import 'package:gathera/data/models/app_user.dart';
 import 'package:gathera/data/models/chat_message.dart';
 import 'package:gathera/data/storage_service.dart';
 import 'package:gathera/modules/community_chat/community_chat_model.dart';
@@ -27,6 +28,10 @@ class CommunityChatController extends GetxController {
   /// Voice recording state.
   final RxBool isRecording = false.obs;
   final RxInt recordSeconds = 0.obs;
+
+  /// Uids this member has blocked; their messages never reach [messages].
+  final RxSet<String> blockedUserIds = <String>{}.obs;
+  StreamSubscription<AppUser?>? _meSub;
 
   late final String channelTitle;
   late final String _channelId;
@@ -59,14 +64,34 @@ class CommunityChatController extends GetxController {
     _bind();
   }
 
+  List<ChatMessage> _raw = const <ChatMessage>[];
+
   Future<void> _bind() async {
     _myName = (await FirestoreService.to.fetchCurrentUser())?.name ?? 'You';
+    _meSub = FirestoreService.to.currentUser().listen((AppUser? me) {
+      blockedUserIds
+        ..clear()
+        ..addAll(me?.blockedUserIds ?? const <String>[]);
+      _applyFilter();
+    });
     _sub = FirestoreService.to.channelMessages(_channelId).listen((
       List<ChatMessage> data,
     ) {
-      messages.assignAll(data.map(_toViewModel).toList());
+      _raw = data;
+      _applyFilter();
       isLoading.value = false;
     }, onError: (Object _) => isLoading.value = false);
+  }
+
+  /// Rebuilds the visible list, dropping anything from a blocked member.
+  /// Runs on both streams, because either can change independently.
+  void _applyFilter() {
+    messages.assignAll(
+      _raw
+          .where((ChatMessage m) => !blockedUserIds.contains(m.senderId))
+          .map(_toViewModel)
+          .toList(),
+    );
   }
 
   CommunityMessageModel _toViewModel(ChatMessage m) {
@@ -74,6 +99,8 @@ class CommunityChatController extends GetxController {
     final List<Color> palette =
         _avatarPalette[m.senderId.hashCode.abs() % _avatarPalette.length];
     return CommunityMessageModel(
+      messageId: m.id,
+      senderId: m.senderId,
       sender: isMine ? 'You' : m.senderName,
       initials: m.initials,
       body: m.text,
@@ -88,9 +115,23 @@ class CommunityChatController extends GetxController {
     );
   }
 
+  /// Terms that are never acceptable in a faith community's channels. Kept
+  /// deliberately short and word-boundary matched so ordinary words that
+  /// merely contain one of them are not caught.
+  static final RegExp _objectionable = RegExp(
+    r'\b(fuck\w*|shit\w*|bitch\w*|cunt\w*|whore|slut|faggot|nigger|retard\w*)\b',
+    caseSensitive: false,
+  );
+
+  bool _isObjectionable(String text) => _objectionable.hasMatch(text);
+
   Future<void> sendMessage() async {
     final String text = messageController.text.trim();
     if (text.isEmpty) {
+      return;
+    }
+    if (_isObjectionable(text)) {
+      _toast(AppStrings.messageBlockedByFilter, isError: true);
       return;
     }
     messageController.clear();
@@ -240,11 +281,173 @@ class CommunityChatController extends GetxController {
 
   // --- Pin & navigation ---------------------------------------------------
 
+  /// Long-pressing a message opens this. Pin is available on anything; report
+  /// and block only make sense on someone else's message.
+  void openMessageActions(CommunityMessageModel message) {
+    final bool isMine = message.isCurrentUser;
+    Get.bottomSheet<void>(
+      SafeArea(
+        child: Container(
+          decoration: const BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+          ),
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              ListTile(
+                leading: const Icon(Icons.push_pin_outlined),
+                title: Text(
+                  pinnedMessage.value?.messageId == message.messageId
+                      ? AppStrings.unpinMessage
+                      : AppStrings.pinMessage,
+                ),
+                onTap: () {
+                  Get.back<void>();
+                  togglePinMessage(message);
+                },
+              ),
+              if (!isMine) ...<Widget>[
+                ListTile(
+                  leading: const Icon(Icons.flag_outlined),
+                  title: const Text(AppStrings.reportMessage),
+                  onTap: () {
+                    Get.back<void>();
+                    _confirmReport(message);
+                  },
+                ),
+                ListTile(
+                  leading: const Icon(
+                    Icons.block,
+                    color: AppColors.softCoral,
+                  ),
+                  title: const Text(
+                    AppStrings.blockMember,
+                    style: TextStyle(color: AppColors.softCoral),
+                  ),
+                  onTap: () {
+                    Get.back<void>();
+                    _confirmBlock(message);
+                  },
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _confirmReport(CommunityMessageModel message) {
+    final TextEditingController reason = TextEditingController();
+    Get.dialog<void>(
+      AlertDialog(
+        backgroundColor: AppColors.white,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        title: const Text(AppStrings.reportTitle),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            const Text(
+              AppStrings.reportBody,
+              style: TextStyle(color: AppColors.textSecondary, height: 1.4),
+            ),
+            const SizedBox(height: 14),
+            TextField(
+              controller: reason,
+              maxLines: 2,
+              decoration: InputDecoration(
+                hintText: AppStrings.reportReasonHint,
+                isDense: true,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+              ),
+            ),
+          ],
+        ),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Get.back<void>(),
+            child: const Text(
+              AppStrings.cancel,
+              style: TextStyle(color: AppColors.textSecondary),
+            ),
+          ),
+          ElevatedButton(
+            onPressed: () async {
+              Get.back<void>();
+              await FirestoreService.to.reportMessage(
+                channelId: _channelId,
+                messageId: message.messageId,
+                reportedUid: message.senderId,
+                reportedName: message.sender,
+                body: message.body,
+                reason: reason.text.trim(),
+              );
+              _toast(AppStrings.reportThanks, isError: false);
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.actionNavy,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(24),
+              ),
+            ),
+            child: const Text(
+              AppStrings.reportSubmit,
+              style: TextStyle(color: AppColors.white),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _confirmBlock(CommunityMessageModel message) {
+    Get.dialog<void>(
+      AlertDialog(
+        backgroundColor: AppColors.white,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        title: const Text(AppStrings.blockTitle),
+        content: const Text(
+          AppStrings.blockBody,
+          style: TextStyle(color: AppColors.textSecondary, height: 1.4),
+        ),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Get.back<void>(),
+            child: const Text(
+              AppStrings.cancel,
+              style: TextStyle(color: AppColors.textSecondary),
+            ),
+          ),
+          ElevatedButton(
+            onPressed: () async {
+              Get.back<void>();
+              await FirestoreService.to.blockUser(message.senderId);
+              _toast(AppStrings.blockedDone, isError: false);
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.softCoral,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(24),
+              ),
+            ),
+            child: const Text(
+              AppStrings.blockConfirm,
+              style: TextStyle(color: AppColors.white),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   void togglePinMessage(CommunityMessageModel message) {
     final CommunityMessageModel? current = pinnedMessage.value;
-    if (current != null &&
-        current.sender == message.sender &&
-        current.body == message.body) {
+    if (current != null && current.messageId == message.messageId) {
       pinnedMessage.value = null;
     } else {
       pinnedMessage.value = message;
@@ -280,12 +483,12 @@ class CommunityChatController extends GetxController {
 
   // --- Helpers ------------------------------------------------------------
 
-  void _toast(String message) {
+  void _toast(String message, {bool isError = true}) {
     Get.snackbar(
-      'Chat',
+      channelTitle,
       message,
       snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: AppColors.softCoral,
+      backgroundColor: isError ? AppColors.softCoral : AppColors.actionNavy,
       colorText: AppColors.white,
       margin: const EdgeInsets.all(16),
     );
@@ -313,6 +516,7 @@ class CommunityChatController extends GetxController {
   @override
   void onClose() {
     _sub?.cancel();
+    _meSub?.cancel();
     _recordTimer?.cancel();
     _recorder.dispose();
     messageController.dispose();

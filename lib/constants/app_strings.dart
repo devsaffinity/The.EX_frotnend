@@ -820,4 +820,32 @@ class AppStrings {
   static const String deleteAccountFailed =
       'Could not delete your account. Please try again.';
   static const String deleteAccountDone = 'Your account has been deleted.';
+
+  // Community safety (App Store Guideline 1.2 / Play UGC policy).
+  static const String messageActions = 'Message';
+  static const String pinMessage = 'Pin message';
+  static const String unpinMessage = 'Unpin message';
+  static const String reportMessage = 'Report message';
+  static const String blockMember = 'Block member';
+  static const String unblockMember = 'Unblock';
+  static const String reportTitle = 'Report this message?';
+  static const String reportBody =
+      'The community team reviews every report, usually within 24 hours, and '
+      'removes anything that breaks the community guidelines.';
+  static const String reportReasonHint = 'What is wrong with it? (optional)';
+  static const String reportSubmit = 'Send report';
+  static const String reportThanks =
+      'Report sent. The community team will review it.';
+  static const String blockTitle = 'Block this member?';
+  static const String blockBody =
+      'You will stop seeing their messages in every channel. You can undo this '
+      'from Your Community, under Blocked.';
+  static const String blockConfirm = 'Block';
+  static const String blockedDone = 'Member blocked. Their messages are hidden.';
+  static const String unblockedDone = 'Member unblocked.';
+  static const String blockedMembers = 'Blocked members';
+  static const String messageBlockedByFilter =
+      'That message looks like it breaks the community guidelines, so it was '
+      'not sent. Please reword it.';
+  static const String done = 'Done';
 }

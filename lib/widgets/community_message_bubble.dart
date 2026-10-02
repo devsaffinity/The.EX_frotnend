@@ -331,13 +331,17 @@ class _VoiceNoteState extends State<_VoiceNote> {
           ),
         ),
         SizedBox(width: context.wp(0.02)),
-        SizedBox(
-          width: context.wp(0.26),
-          child: LinearProgressIndicator(
-            value: progress,
-            minHeight: 3,
-            backgroundColor: widget.tint.withValues(alpha: 0.3),
-            valueColor: AlwaysStoppedAnimation<Color>(widget.tint),
+        // Flexible so the bar gives way on narrow bubbles instead of
+        // overflowing the row, which it did at its fixed width.
+        Flexible(
+          child: SizedBox(
+            width: context.wp(0.26),
+            child: LinearProgressIndicator(
+              value: progress,
+              minHeight: 3,
+              backgroundColor: widget.tint.withValues(alpha: 0.3),
+              valueColor: AlwaysStoppedAnimation<Color>(widget.tint),
+            ),
           ),
         ),
         SizedBox(width: context.wp(0.02)),

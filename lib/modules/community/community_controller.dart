@@ -8,6 +8,8 @@ import 'package:gathera/modules/community_chat/community_chat_screen.dart';
 import 'package:gathera/modules/group_detail/group_detail_binding.dart';
 import 'package:gathera/modules/group_detail/group_detail_screen.dart';
 import 'package:gathera/routes/app_routes.dart';
+import 'package:gathera/data/firestore_service.dart';
+import 'package:gathera/data/models/app_user.dart';
 import 'package:gathera/services/community_path_service.dart';
 
 class CommunityController extends GetxController {
@@ -25,8 +27,55 @@ class CommunityController extends GetxController {
     } else if (value == AppStrings.newCommunity) {
       _toast(AppStrings.communityAdminManaged);
     } else if (value == AppStrings.blocked) {
-      _toast(AppStrings.noBlockedMembers);
+      openBlockedMembers();
     }
+  }
+
+  /// The blocked list, so a member can undo a block. Reached from the
+  /// community menu; blocking itself happens on a message in a channel.
+  Future<void> openBlockedMembers() async {
+    final AppUser? me = await FirestoreService.to.fetchCurrentUser();
+    final List<String> blocked = me?.blockedUserIds ?? const <String>[];
+    if (blocked.isEmpty) {
+      _toast(AppStrings.noBlockedMembers);
+      return;
+    }
+    final List<AppUser> people = await FirestoreService.to.usersByIds(blocked);
+    Get.dialog<void>(
+      AlertDialog(
+        backgroundColor: AppColors.white,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        title: const Text(AppStrings.blockedMembers),
+        content: SizedBox(
+          width: double.maxFinite,
+          child: ListView.builder(
+            shrinkWrap: true,
+            itemCount: people.length,
+            itemBuilder: (BuildContext context, int i) {
+              final AppUser u = people[i];
+              return ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(u.name.isEmpty ? u.email : u.name),
+                trailing: TextButton(
+                  onPressed: () async {
+                    await FirestoreService.to.unblockUser(u.uid);
+                    Get.back<void>();
+                    _toast(AppStrings.unblockedDone);
+                  },
+                  child: const Text(AppStrings.unblockMember),
+                ),
+              );
+            },
+          ),
+        ),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Get.back<void>(),
+            child: const Text(AppStrings.done),
+          ),
+        ],
+      ),
+    );
   }
 
   void _toast(String message) {

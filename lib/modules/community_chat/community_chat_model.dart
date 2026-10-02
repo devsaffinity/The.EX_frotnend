@@ -15,6 +15,10 @@ class CommunityMessageReactionModel {
 }
 
 class CommunityMessageModel {
+  /// Firestore document id, and the uid of whoever sent it. Both are needed to
+  /// report or block from the message itself.
+  final String messageId;
+  final String senderId;
   final String sender;
   final String initials;
   final String body;
@@ -48,6 +52,8 @@ class CommunityMessageModel {
       _reactions ?? const <CommunityMessageReactionModel>[];
 
   const CommunityMessageModel({
+    this.messageId = '',
+    this.senderId = '',
     required this.sender,
     required this.initials,
     required this.body,
