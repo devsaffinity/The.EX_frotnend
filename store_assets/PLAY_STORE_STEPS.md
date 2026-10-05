@@ -146,7 +146,7 @@ captures go in as they are.
 | App category | Lifestyle |
 | Tags | Faith, Community, Personal growth |
 | Email | `shanique.francis@gmail.com` |
-| Website | `https://claude.ai/artifact/XVV8c5zRFCBza7QUY7nuWm` |
+| Website | `https://the-ex-web.vercel.app/support.html` |
 
 ---
 
@@ -157,7 +157,7 @@ captures go in as they are.
 ### Privacy policy
 
 ```
-https://claude.ai/artifact/Q1CENqa3Tyxf4tdErmY2d5
+https://the-ex-web.vercel.app/privacy.html
 ```
 
 ### App access
@@ -229,7 +229,7 @@ functionality**:
 - Can users request data deletion? **Yes** — and give the deletion URL:
 
 ```
-https://claude.ai/artifact/793oro52hSymv229E29dQ6
+https://the-ex-web.vercel.app/delete-account.html
 ```
 
 ### Government apps / financial features / health

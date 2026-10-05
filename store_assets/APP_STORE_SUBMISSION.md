@@ -126,9 +126,9 @@ Thank you for being part of the first chapter. We're building this with you.
 
 | Field | Value |
 |---|---|
-| Privacy Policy URL | `https://claude.ai/artifact/Q1CENqa3Tyxf4tdErmY2d5` |
-| Support URL | `https://claude.ai/artifact/XVV8c5zRFCBza7QUY7nuWm` |
-| Account Deletion URL | `https://claude.ai/artifact/793oro52hSymv229E29dQ6` |
+| Privacy Policy URL | `https://the-ex-web.vercel.app/privacy.html` |
+| Support URL | `https://the-ex-web.vercel.app/support.html` |
+| Account Deletion URL | `https://the-ex-web.vercel.app/delete-account.html` |
 | Marketing URL | leave blank |
 
 All three pages are written, filled in with Shanique Francis's contact details, and
@@ -189,7 +189,7 @@ ACCOUNT DELETION
 Profile > Delete Account (last row of the profile menu). The dialog explains what is
 removed, asks for the account password to re-authenticate, and deletes the Firebase
 Auth user and the Firestore user record. A web route is also available at
-https://claude.ai/artifact/793oro52hSymv229E29dQ6 for anyone who cannot sign in.
+https://the-ex-web.vercel.app/delete-account.html for anyone who cannot sign in.
 
 CONTACT
 Shanique Francis

@@ -144,7 +144,7 @@ Thank you for being part of the first chapter. We're building this with you.
 ### Support URL
 
 ```
-https://claude.ai/artifact/XVV8c5zRFCBza7QUY7nuWm
+https://the-ex-web.vercel.app/support.html
 ```
 
 ### Marketing URL
@@ -211,7 +211,7 @@ reviewed unless you attach them to a version.
 ### Privacy Policy URL
 
 ```
-https://claude.ai/artifact/Q1CENqa3Tyxf4tdErmY2d5
+https://the-ex-web.vercel.app/privacy.html
 ```
 
 Before pasting: open the link, use the page's **Share** menu, set it to anyone-with-the-link,
@@ -281,7 +281,7 @@ ACCOUNT DELETION
 Profile > Delete Account, the last row of the profile menu. The dialog explains what is
 removed, asks for the account password to re-authenticate, then deletes the Firebase
 Auth user and the Firestore user record. A web route is also published at
-https://claude.ai/artifact/793oro52hSymv229E29dQ6 for anyone who cannot sign in.
+https://the-ex-web.vercel.app/delete-account.html for anyone who cannot sign in.
 
 USER-GENERATED CONTENT
 Community channels are private to enrolled members and are moderated by the community
