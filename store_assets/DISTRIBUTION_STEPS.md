@@ -1,7 +1,7 @@
 # Production submission — do these in order
 
 App **Gathera** &middot; Apple ID **6766537087** &middot; bundle `com.gathera.app` &middot; team **FBJ5PHS9DX** (Shanique Francis)
-Submitting **version 1.0.0, build 7**, which is uploaded and processing. Steps 0 and 1 are done;
+Submitting **version 1.0.0, build 9**, which is uploaded and processing. Steps 0 and 1 are done;
 your part starts at **Step 3**.
 
 Everything you need to paste is in this one file. Work top to bottom.
@@ -10,7 +10,12 @@ Everything you need to paste is in this one file. Work top to bottom.
 
 ## Steps 0 and 1 — Certificate and upload: DONE
 
-Build **1.0.0 (7)** was signed and uploaded to App Store Connect on 30 September 2026.
+Build **1.0.0 (9)** was signed and uploaded to App Store Connect on 5 October 2026.
+Builds 7 and 8 were rejected by Apple's automated validation with **ITMS-91061:
+Missing privacy manifest**, because `connectivity_plus` ships no
+`PrivacyInfo.xcprivacy`. The package was unused anywhere in the app, so it was
+removed outright rather than upgraded. Build numbers 7 and 8 are burned and cannot
+be reused.
 Apple's own confirmation: `Uploaded Runner` / `Upload succeeded` / `** EXPORT SUCCEEDED **`.
 
 Once Shanique Francis's Admin account was signed in to Xcode, `xcodebuild -exportArchive`
@@ -309,7 +314,7 @@ Final question, **"Do you or your third-party partners use data for tracking pur
 
 ## Step 11 — Submit
 
-1. **Build**: click **+** next to Build and pick **1.0.0 (7)**.
+1. **Build**: click **+** next to Build and pick **1.0.0 (9)**.
 2. **Version Release**: *Automatically release this version* (or set a date).
 3. **Export Compliance**: should not be asked. If it is, answer **No**.
 4. **Add for Review** → **Submit to App Review**.

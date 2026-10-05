@@ -1201,9 +1201,6 @@ PODS:
     - Firebase/Firestore (= 12.15.0)
     - firebase_core
     - Flutter
-  - connectivity_plus (0.0.1):
-    - Flutter
-    - ReachabilitySwift
   - Firebase/Auth (12.15.0):
     - Firebase/CoreOnly
     - FirebaseAuth (~> 12.15.0)
@@ -1406,7 +1403,6 @@ PODS:
     - PurchasesHybridCommon (= 18.22.2)
   - PurchasesHybridCommon (18.22.2):
     - RevenueCat (= 5.81.1)
-  - ReachabilitySwift (5.2.4)
   - RecaptchaInterop (101.0.0)
   - record_ios (1.2.1):
     - Flutter
@@ -1425,7 +1421,6 @@ PODS:
 DEPENDENCIES:
   - audioplayers_darwin (from `.symlinks/plugins/audioplayers_darwin/darwin`)
   - cloud_firestore (from `.symlinks/plugins/cloud_firestore/ios`)
-  - connectivity_plus (from `.symlinks/plugins/connectivity_plus/ios`)
   - firebase_auth (from `.symlinks/plugins/firebase_auth/ios`)
   - firebase_core (from `.symlinks/plugins/firebase_core/ios`)
   - firebase_storage (from `.symlinks/plugins/firebase_storage/ios`)
@@ -1462,7 +1457,6 @@ SPEC REPOS:
     - leveldb-library
     - nanopb
     - PurchasesHybridCommon
-    - ReachabilitySwift
     - RecaptchaInterop
     - RevenueCat
 
@@ -1471,8 +1465,6 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/audioplayers_darwin/darwin"
   cloud_firestore:
     :path: ".symlinks/plugins/cloud_firestore/ios"
-  connectivity_plus:
-    :path: ".symlinks/plugins/connectivity_plus/ios"
   firebase_auth:
     :path: ".symlinks/plugins/firebase_auth/ios"
   firebase_core:
@@ -1505,7 +1497,6 @@ SPEC CHECKSUMS:
   audioplayers_darwin: 835ced6edd4c9fc8ebb0a7cc9e294a91d99917d5
   BoringSSL-GRPC: dded2a44897e45f28f08ae87a55ee4bcd19bc508
   cloud_firestore: 6413b4f717c368edb9c94214547da4c65c5a2fd9
-  connectivity_plus: 481668c94744c30c53b8895afb39159d1e619bdf
   Firebase: a8539b633d474fbeb654c7043f9c1649e274045b
   firebase_auth: 78f0e9fa5dd3dce7e44164c53d2702eeffba360a
   firebase_core: fc23178af8ea070194d09031ae4198a9608a3d22
@@ -1532,7 +1523,6 @@ SPEC CHECKSUMS:
   printing: 54ff03f28fe9ba3aa93358afb80a8595a071dd07
   purchases_flutter: 70ea95feca029142ca37761d1a0b57b8324e9a29
   PurchasesHybridCommon: e47bc4f611e86fcf8295bf1c984f187982270f02
-  ReachabilitySwift: 32793e867593cfc1177f5d16491e3a197d2fccda
   RecaptchaInterop: 11e0b637842dfb48308d242afc3f448062325aba
   record_ios: 980fd386a97a35987d0fce3dfda4b26a38c90f4c
   RevenueCat: 693b033863262f9776130cc6c1f9255a74ab23ff
