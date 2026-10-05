@@ -167,6 +167,10 @@ Password: <password>
 This account is pre-enrolled in a community and cohort, so all tabs are populated.
 
 HOW TO REVIEW
+There is no sign-up screen. Members apply at https://the-ex-web.vercel.app/applynow.html
+and are emailed credentials once the community team approves them, so the demo account
+above is the only way in.
+
 1. Launch the app and sign in with the demo account above.
 2. A three-page branded introduction appears (THE.EX, then your community, then a
    feature overview). Tap "Get Started" on each to reach the main app.

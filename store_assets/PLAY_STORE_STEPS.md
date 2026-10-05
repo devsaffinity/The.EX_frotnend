@@ -162,8 +162,14 @@ https://claude.ai/artifact/Q1CENqa3Tyxf4tdErmY2d5
 
 ### App access
 
-The app has no public sign-up, so Google cannot review it without credentials. Choose
-**All or some functionality is restricted** and add an instruction:
+The app has no sign-up screen, so Google cannot review it without credentials. Members
+apply through a public web form at `https://the-ex-web.vercel.app/applynow.html`; once the
+community team approves the application, the member is emailed their credentials. The app
+itself neither registers accounts nor links to that form, which is why Data safety is
+answered as "My app does not allow users to create an account" with the web route
+described under "How are these accounts created?".
+
+Choose **All or some functionality is restricted** and add an instruction:
 
 - Name: `Member sign-in`
 - Username / password: the demo account
