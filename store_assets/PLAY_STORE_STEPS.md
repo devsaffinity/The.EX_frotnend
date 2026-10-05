@@ -182,13 +182,17 @@ Updates and Profile.
 
 ### Content rating
 
-Complete the questionnaire. Category **Social / Communication**. Answers match the Apple
-age rating:
+Complete the questionnaire. Category **All Other App Types** — not Social or
+Communication, which is for apps whose primary purpose is meeting or communicating with
+people. Chat is one of five tabs here, and the questionnaire still asks about user
+interaction and shared content separately, so nothing is under-declared. Answers match
+the Apple age rating:
 
 - Violence, sexuality, profanity, drugs, gambling: **No** to all
 - **Does the app allow users to interact or exchange content?** **Yes**
 - **Can users share their location?** No
-- **Does the app allow users to share personal information?** Yes (profile, messages)
+- **Does the app allow users to share personal information with strangers?** No — channels
+  are private to enrolled members, not open to the public
 - **Does the app contain user-generated content?** **Yes**
 - Moderation: say that channels are private to enrolled members, moderated by the
   community team, with in-app report and block controls on every message
