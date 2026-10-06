@@ -240,8 +240,11 @@ https://the-ex-web.vercel.app/delete-account.html
 
 ## Step 5 — Subscriptions and RevenueCat, in order
 
-Do these one after another. Each says which system you are in. Steps 4 and 5 run in the
-background while you carry on.
+Do these one after another. Each says which system you are in.
+
+Three of them have waits attached, so start all three on day one: the closed-testing
+upload (step 1, starts the 14-day clock), the merchant account (step 1b, blocks every
+other billing step), and the service account (step 4, up to 36 hours to propagate).
 
 **1. PLAY CONSOLE — upload the bundle to closed testing**
 Testing → Closed testing → Create new release → upload
@@ -249,6 +252,14 @@ Testing → Closed testing → Create new release → upload
 Do this first for two reasons: Play will not let you create subscriptions until a bundle
 exists, and it starts the 14-day testing clock, which is the longest wait in the whole
 process.
+
+**1b. PLAY CONSOLE — set up the merchant account (Shanique)**
+Monetise with Play → Get started.
+Nothing below can be created until this exists and Google has verified it. It asks for
+things only the account holder has: account type, legal name and address matching the
+developer account, tax information (a W-9 for a US individual), a bank account for payouts,
+and phone verification. Verification usually takes a day or two, longer if the bank check
+is slow.
 
 **2. PLAY CONSOLE — create the two subscriptions**
 Monetise → Products → Subscriptions → Create subscription.
