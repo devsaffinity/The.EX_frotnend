@@ -238,67 +238,76 @@ https://the-ex-web.vercel.app/delete-account.html
 
 ---
 
-## Step 5 — Subscriptions and RevenueCat
+## Step 5 — Subscriptions and RevenueCat, in order
 
-**The Android build cannot sell anything today.** `lib/constants/revenuecat_config.dart`
-has `_androidKey = ''`, so on a release Android build `isConfigured` is false and
-`PurchaseService.init()` returns before configuring RevenueCat. The app runs, but
-`isPremium` stays false, no packages load, and the plans screen is empty. Fixing it needs
-the key below and a new bundle.
+Do these one after another. Each says which system you are in. Steps 4 and 5 run in the
+background while you carry on.
 
-Work through these in order; 3 is the one with a long lead time.
+**1. PLAY CONSOLE — upload the bundle to closed testing**
+Testing → Closed testing → Create new release → upload
+`build/app/outputs/bundle/release/app-release.aab`. Roll it out.
+Do this first for two reasons: Play will not let you create subscriptions until a bundle
+exists, and it starts the 14-day testing clock, which is the longest wait in the whole
+process.
 
-### 1. Create the products in Play
+**2. PLAY CONSOLE — create the two subscriptions**
+Monetise → Products → Subscriptions → Create subscription.
 
-**Monetise → Products → Subscriptions.** A bundle must already be uploaded to a track, so
-do the closed-testing upload first.
+- `the_ex_premium_monthly` — base plan monthly, auto-renewing, US$9.99
+- `the_ex_premium_yearly` — base plan yearly, auto-renewing, US$79.99
 
-| Product ID | Base plan | Price |
-|---|---|---|
-| `the_ex_premium_monthly` | Monthly, auto-renewing | US$9.99 |
-| `the_ex_premium_yearly` | Yearly, auto-renewing | US$79.99 |
+Give each a name and description, set availability to all countries, and **activate** both.
+A subscription left in draft is invisible to the app.
 
-The app does not hardcode product IDs — it reads whatever is in the current RevenueCat
-offering and switches on package type — so the IDs only need to be consistent between Play
-and RevenueCat. Give each a name, a description and availability in all countries.
+**3. PLAY CONSOLE — add licence testers**
+Setup → Licence testing → add the Google accounts of anyone who will test a purchase.
+Without this, test purchases charge real money.
 
-### 2. Service account for Play billing
+**4. PLAY CONSOLE — create the service account**
+Setup → API access → Create new service account → follow the link to Google Cloud →
+create the account → create a JSON key → download it.
+Back in Play: grant that account **View financial data** and **Manage orders and
+subscriptions**, then Invite.
+Google takes **up to 36 hours** to propagate these permissions. Nothing below works until
+it does, so start this early and carry on with the rest.
 
-**Setup → API access** → create a Google Cloud service account, grant it permission to
-view financial data and manage orders and subscriptions, then download the JSON key.
+**5. REVENUECAT — add the Play app**
+Project settings → Apps → + Google Play.
+Package name `com.gathera.app`. Upload the JSON from step 4.
+Copy the **`goog_…` public SDK key** it shows you.
 
-### 3. Connect RevenueCat
+**6. HAND OVER — send the `goog_` key**
+It goes into `_androidKey` in `lib/constants/revenuecat_config.dart`, which is empty today.
+Until it is filled in, a release Android build never configures RevenueCat at all: the app
+runs, but nothing can be bought. The version is then bumped and a new bundle built and
+uploaded to closed testing, replacing the one from step 1. The 14-day clock keeps running.
 
-RevenueCat dashboard → **Project settings → Apps → + Google Play**:
+**7. REVENUECAT — add the products**
+Products → + New → Google Play → add `the_ex_premium_monthly` and
+`the_ex_premium_yearly`.
 
-- Package name `com.gathera.app`
-- Upload the service account JSON from step 2
-- Copy the **`goog_…` public SDK key** it generates
+**8. REVENUECAT — attach them to the entitlement**
+Entitlements → `premium` → attach both products.
+This is what actually unlocks the Content Library in the app.
 
-**Google's permissions take up to 36 hours to propagate.** Until they do, purchases fail
-with an auth error even when everything looks correct. Start this early.
+**9. REVENUECAT — put them in the offering**
+Offerings → the current offering → add the monthly product to the **Monthly** package slot
+and the yearly product to the **Annual** slot.
+The plans screen reads `offerings.current.availablePackages` and labels each row from its
+package type, so a product that is not in the current offering never appears, however
+correctly it is configured elsewhere.
 
-### 4. Put the key in the app
+**10. TEST — buy it on a real device**
+Install the closed-testing build on a device signed in as a licence tester, open
+Profile → Subscription, and buy the monthly plan. The Content Library should unlock.
+If the screen is empty, the cause is almost always step 9. If the purchase errors, it is
+almost always step 4 not having propagated yet.
 
-Send the `goog_…` key over; it goes into `_androidKey` in
-`lib/constants/revenuecat_config.dart`, then the version is bumped and the bundle rebuilt.
-Only the public SDK key belongs in the app — never the secret `sk_…` key, which grants
-full account access and is extractable from the binary.
-
-### 5. Products and offerings in RevenueCat
-
-Register both Play products, attach them to the **`premium`** entitlement, and add them to
-the **current offering** in the **Monthly** and **Annual** package slots — the same slots
-the iOS products use. The plans screen reads `offerings.current.availablePackages` and
-labels each row from its package type, so a product outside the current offering simply
-will not appear.
-
-### Before you start: the Quarterly question
+### Settle this before step 2
 
 App Store Connect has three subscriptions — Monthly, Quarterly and Yearly — but the plans
-screen only renders Monthly and Yearly, so Quarterly is not in the current offering. Settle
-with Shanique whether it is meant to be sold before building the Play catalogue, so the two
-stores do not drift apart.
+screen only renders Monthly and Yearly, so Quarterly is not in the current offering. Ask
+Shanique whether it is meant to be sold, so the two stores do not drift apart.
 
 ## Step 6 — Closed test, then production
 
