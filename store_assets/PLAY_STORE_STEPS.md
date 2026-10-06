@@ -238,24 +238,67 @@ https://the-ex-web.vercel.app/delete-account.html
 
 ---
 
-## Step 5 — Subscriptions
+## Step 5 — Subscriptions and RevenueCat
 
-**Monetise → Products → Subscriptions.** These are *not* carried over from App Store
-Connect; Play has its own catalogue and they have to be created here.
+**The Android build cannot sell anything today.** `lib/constants/revenuecat_config.dart`
+has `_androidKey = ''`, so on a release Android build `isConfigured` is false and
+`PurchaseService.init()` returns before configuring RevenueCat. The app runs, but
+`isPremium` stays false, no packages load, and the plans screen is empty. Fixing it needs
+the key below and a new bundle.
 
-| Product | Base plan | Price |
+Work through these in order; 3 is the one with a long lead time.
+
+### 1. Create the products in Play
+
+**Monetise → Products → Subscriptions.** A bundle must already be uploaded to a track, so
+do the closed-testing upload first.
+
+| Product ID | Base plan | Price |
 |---|---|---|
-| THE.EX Premium Monthly | Monthly, auto-renewing | US$9.99 |
-| THE.EX Premium Yearly | Yearly, auto-renewing | US$79.99 |
+| `the_ex_premium_monthly` | Monthly, auto-renewing | US$9.99 |
+| `the_ex_premium_yearly` | Yearly, auto-renewing | US$79.99 |
 
-Give each a name and description, and set availability to all countries.
+The app does not hardcode product IDs — it reads whatever is in the current RevenueCat
+offering and switches on package type — so the IDs only need to be consistent between Play
+and RevenueCat. Give each a name, a description and availability in all countries.
 
-**Then connect them to RevenueCat.** The app buys through RevenueCat, so Play products
-have to be registered in the RevenueCat dashboard alongside the existing App Store ones,
-and RevenueCat needs a **Google Play service account key** with billing permissions.
-Without that step purchases will fail on Android even though the products exist in Play.
+### 2. Service account for Play billing
 
----
+**Setup → API access** → create a Google Cloud service account, grant it permission to
+view financial data and manage orders and subscriptions, then download the JSON key.
+
+### 3. Connect RevenueCat
+
+RevenueCat dashboard → **Project settings → Apps → + Google Play**:
+
+- Package name `com.gathera.app`
+- Upload the service account JSON from step 2
+- Copy the **`goog_…` public SDK key** it generates
+
+**Google's permissions take up to 36 hours to propagate.** Until they do, purchases fail
+with an auth error even when everything looks correct. Start this early.
+
+### 4. Put the key in the app
+
+Send the `goog_…` key over; it goes into `_androidKey` in
+`lib/constants/revenuecat_config.dart`, then the version is bumped and the bundle rebuilt.
+Only the public SDK key belongs in the app — never the secret `sk_…` key, which grants
+full account access and is extractable from the binary.
+
+### 5. Products and offerings in RevenueCat
+
+Register both Play products, attach them to the **`premium`** entitlement, and add them to
+the **current offering** in the **Monthly** and **Annual** package slots — the same slots
+the iOS products use. The plans screen reads `offerings.current.availablePackages` and
+labels each row from its package type, so a product outside the current offering simply
+will not appear.
+
+### Before you start: the Quarterly question
+
+App Store Connect has three subscriptions — Monthly, Quarterly and Yearly — but the plans
+screen only renders Monthly and Yearly, so Quarterly is not in the current offering. Settle
+with Shanique whether it is meant to be sold before building the Play catalogue, so the two
+stores do not drift apart.
 
 ## Step 6 — Closed test, then production
 
