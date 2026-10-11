@@ -28,6 +28,21 @@ class HotelLocationMap extends StatelessWidget {
       LatLng(hotelLocation!.latitude, hotelLocation!.longitude),
   ];
 
+  /// True when at least two points are more than ~1 metre apart, so fitting to
+  /// their bounds gives a sensible (non-degenerate) camera.
+  static bool _areDistinct(List<LatLng> pts) {
+    const double eps = 1e-5; // ~1 metre
+    for (int i = 0; i < pts.length; i++) {
+      for (int j = i + 1; j < pts.length; j++) {
+        if ((pts[i].latitude - pts[j].latitude).abs() > eps ||
+            (pts[i].longitude - pts[j].longitude).abs() > eps) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
   @override
   Widget build(BuildContext context) {
     final List<LatLng> points = _points;
@@ -35,7 +50,11 @@ class HotelLocationMap extends StatelessWidget {
       return const SizedBox.shrink();
     }
 
-    final MapOptions options = points.length > 1
+    // Only fit to bounds when the pins are actually in different places.
+    // Identical (or near-identical) event/hotel coordinates make a zero-area
+    // bounds that fit-to-bounds would over-zoom, so centre on the point instead.
+    final bool fitBounds = points.length > 1 && _areDistinct(points);
+    final MapOptions options = fitBounds
         ? MapOptions(
             initialCameraFit: CameraFit.bounds(
               bounds: LatLngBounds.fromPoints(points),
