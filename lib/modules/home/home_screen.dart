@@ -27,7 +27,7 @@ class HomeScreen extends GetView<HomeController> {
     final HomeModel model = controller.homeData;
 
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: context.palette.background,
       bottomNavigationBar: Obx(
         () => HomeBottomNav(
           currentIndex: controller.currentNavIndex.value,
@@ -64,7 +64,7 @@ class HomeScreen extends GetView<HomeController> {
                         AppTextWidget(
                           controller.greeting,
                           fontSize: 12.5,
-                          color: AppColors.textSecondary,
+                          color: context.palette.textSecondary,
                         ),
                       ],
                     ),
@@ -77,8 +77,8 @@ class HomeScreen extends GetView<HomeController> {
                       height: 36,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        border: Border.all(color: AppColors.actionNavy),
-                        color: AppColors.white,
+                        border: Border.all(color: context.palette.navy),
+                        color: context.palette.surface,
                       ),
                       child: Center(
                         child: SvgPicture.asset(
@@ -218,7 +218,7 @@ class _HomeContentCard extends StatelessWidget {
           vertical: context.hp(0.02),
         ),
         decoration: BoxDecoration(
-          color: const Color(0xFFFEFBF4),
+          color: context.palette.tint(Color(0xFFFEFBF4)),
           borderRadius: BorderRadius.circular(16),
         ),
         child: Row(
@@ -229,9 +229,9 @@ class _HomeContentCard extends StatelessWidget {
                 Container(
                   width: context.wp(0.12),
                   height: context.wp(0.12),
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: AppColors.actionNavy,
+                    color: context.palette.navyFill,
                   ),
                   child: Center(
                     child: SvgPicture.asset(
@@ -255,7 +255,7 @@ class _HomeContentCard extends StatelessWidget {
                         shape: BoxShape.circle,
                         color: AppColors.dustyRose,
                         border: Border.all(
-                          color: const Color(0xFFFEFBF4),
+                          color: context.palette.tint(const Color(0xFFFEFBF4)),
                           width: 1.5,
                         ),
                       ),
@@ -277,7 +277,7 @@ class _HomeContentCard extends StatelessWidget {
                     AppStrings.contentLibrary,
                     fontSize: context.sp(0.038),
                     fontWeight: FontWeight.w600,
-                    color: AppColors.textPrimary,
+                    color: context.palette.textPrimary,
                   ),
                   SizedBox(height: context.hp(0.004)),
                   AppTextWidget(
@@ -285,7 +285,7 @@ class _HomeContentCard extends StatelessWidget {
                         ? AppStrings.contentLibraryLockedSubtitle
                         : AppStrings.contentLibrarySubtitle,
                     fontSize: context.sp(0.03),
-                    color: AppColors.textSecondary,
+                    color: context.palette.textSecondary,
                   ),
                   SizedBox(height: context.hp(0.008)),
                   Row(
@@ -295,7 +295,7 @@ class _HomeContentCard extends StatelessWidget {
                         locked ? AppStrings.unlock : AppStrings.browse,
                         fontSize: context.sp(0.03),
                         fontWeight: FontWeight.w600,
-                        color: AppColors.actionNavy,
+                        color: context.palette.navy,
                       ),
                       SizedBox(width: context.wp(0.012)),
                       Icon(
@@ -303,7 +303,7 @@ class _HomeContentCard extends StatelessWidget {
                             ? Icons.lock_open_rounded
                             : Icons.arrow_forward_rounded,
                         size: context.wp(0.04),
-                        color: AppColors.actionNavy,
+                        color: context.palette.navy,
                       ),
                     ],
                   ),
@@ -334,9 +334,9 @@ class _LatestUpdateCard extends StatelessWidget {
           vertical: context.screenHeight * 0.015,
         ),
         decoration: BoxDecoration(
-          color: AppColors.white,
+          color: context.palette.surface,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: AppColors.actionNavy, width: 1.2),
+          border: Border.all(color: context.palette.navy, width: 1.2),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -346,9 +346,9 @@ class _LatestUpdateCard extends StatelessWidget {
                 Container(
                   width: context.screenWidth * 0.075,
                   height: context.screenWidth * 0.075,
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: AppColors.actionNavy,
+                    color: context.palette.navyFill,
                   ),
                   child: Center(
                     child: SvgPicture.asset(
@@ -367,13 +367,13 @@ class _LatestUpdateCard extends StatelessWidget {
                   AppStrings.latestUpdate,
                   fontSize: context.screenWidth * 0.031,
                   fontWeight: FontWeight.w500,
-                  color: AppColors.textPrimary,
+                  color: context.palette.textPrimary,
                 ),
                 const Spacer(),
                 AppTextWidget(
                   AppStrings.updateTime,
                   fontSize: context.screenWidth * 0.022,
-                  color: AppColors.textSecondary,
+                  color: context.palette.textSecondary,
                 ),
               ],
             ),
@@ -381,7 +381,7 @@ class _LatestUpdateCard extends StatelessWidget {
             AppTextWidget(
               body,
               fontSize: context.screenWidth * 0.024,
-              color: AppColors.textSecondary,
+              color: context.palette.textSecondary,
               height: 1.35,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
@@ -394,13 +394,13 @@ class _LatestUpdateCard extends StatelessWidget {
                   AppStrings.Updates,
                   fontSize: context.screenWidth * 0.0245,
                   fontWeight: FontWeight.w500,
-                  color: AppColors.actionNavy,
+                  color: context.palette.navy,
                 ),
                 SizedBox(width: context.screenWidth * 0.01),
-                const Icon(
+                Icon(
                   Icons.arrow_forward_rounded,
                   size: 18,
-                  color: AppColors.actionNavy,
+                  color: context.palette.navy,
                 ),
               ],
             ),
@@ -422,7 +422,7 @@ class _NewUserEventCard extends StatelessWidget {
         vertical: context.screenHeight * 0.02,
       ),
       decoration: BoxDecoration(
-        color: const Color(0xFFFEFBF4),
+        color: context.palette.tint(Color(0xFFFEFBF4)),
         borderRadius: BorderRadius.circular(16),
       ),
       child: Stack(
@@ -458,9 +458,9 @@ class _NewUserEventCard extends StatelessWidget {
                 Container(
                   width: context.screenWidth * 0.095,
                   height: context.screenWidth * 0.095,
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: AppColors.actionNavy,
+                    color: context.palette.navyFill,
                   ),
                   child: Center(
                     child: SvgPicture.asset(
@@ -479,7 +479,7 @@ class _NewUserEventCard extends StatelessWidget {
                   AppStrings.noUpcomingEvent,
                   fontSize: context.screenWidth * 0.043,
                   fontWeight: FontWeight.w600,
-                  color: AppColors.textPrimary,
+                  color: context.palette.textPrimary,
                   textAlign: TextAlign.center,
                 ),
                 // Book Event button hidden.
@@ -544,18 +544,18 @@ class _StayConnectedCard extends StatelessWidget {
           vertical: context.screenHeight * 0.015,
         ),
         decoration: BoxDecoration(
-          color: AppColors.white,
+          color: context.palette.surface,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: AppColors.actionNavy, width: 1.2),
+          border: Border.all(color: context.palette.navy, width: 1.2),
         ),
         child: Row(
           children: <Widget>[
             Container(
               width: context.screenWidth * 0.075,
               height: context.screenWidth * 0.075,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: AppColors.actionNavy,
+                color: context.palette.navyFill,
               ),
               child: Center(
                 child: SvgPicture.asset(
@@ -574,13 +574,13 @@ class _StayConnectedCard extends StatelessWidget {
                     AppStrings.stayConnected,
                     fontSize: context.screenWidth * 0.03,
                     fontWeight: FontWeight.w500,
-                    color: AppColors.textPrimary,
+                    color: context.palette.textPrimary,
                   ),
                   SizedBox(height: context.screenHeight * 0.004),
                   AppTextWidget(
                     AppStrings.stayconnected,
                     fontSize: context.screenWidth * 0.0225,
-                    color: AppColors.textSecondary,
+                    color: context.palette.textSecondary,
                     height: 1.3,
                   ),
                 ],
@@ -591,13 +591,13 @@ class _StayConnectedCard extends StatelessWidget {
               height: context.screenWidth * 0.075,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                border: Border.all(color: AppColors.actionNavy, width: 1.2),
+                border: Border.all(color: context.palette.navy, width: 1.2),
               ),
-              child: const Center(
+              child: Center(
                 child: Icon(
                   Icons.arrow_forward_rounded,
                   size: 18,
-                  color: AppColors.actionNavy,
+                  color: context.palette.navy,
                 ),
               ),
             ),
@@ -621,7 +621,7 @@ class _HomeCountdownCard extends StatelessWidget {
         vertical: context.screenHeight * 0.018,
       ),
       decoration: BoxDecoration(
-        color: const Color(0xFFFEFBF4),
+        color: context.palette.tint(Color(0xFFFEFBF4)),
         borderRadius: BorderRadius.circular(16),
       ),
       child: Stack(
@@ -659,7 +659,7 @@ class _HomeCountdownCard extends StatelessWidget {
                   vertical: context.hp(0.008),
                 ),
                 decoration: BoxDecoration(
-                  color: AppColors.white,
+                  color: context.palette.surface,
                   borderRadius: BorderRadius.circular(30),
                 ),
                 child: Row(
@@ -669,8 +669,8 @@ class _HomeCountdownCard extends StatelessWidget {
                       AppAssets.upcoming,
                       width: context.wp(0.037),
                       height: context.wp(0.037),
-                      colorFilter: const ColorFilter.mode(
-                        AppColors.textSecondary,
+                      colorFilter: ColorFilter.mode(
+                        context.palette.textSecondary,
                         BlendMode.srcIn,
                       ),
                     ),
@@ -679,7 +679,7 @@ class _HomeCountdownCard extends StatelessWidget {
                       AppStrings.upcoming,
                       fontSize: context.sp(0.043),
                       fontWeight: FontWeight.w500,
-                      color: AppColors.textPrimary,
+                      color: context.palette.textPrimary,
                     ),
                   ],
                 ),
@@ -692,7 +692,7 @@ class _HomeCountdownCard extends StatelessWidget {
                     '$daysLeft',
                     fontSize: context.screenWidth * 0.102,
                     fontWeight: FontWeight.w700,
-                    color: AppColors.textPrimary,
+                    color: context.palette.textPrimary,
                     height: 1,
                   ),
                   SizedBox(width: context.wp(0.018)),
@@ -702,7 +702,7 @@ class _HomeCountdownCard extends StatelessWidget {
                       AppStrings.daysLeft,
                       fontSize: context.screenWidth * 0.056,
                       fontWeight: FontWeight.w400,
-                      color: AppColors.textPrimary,
+                      color: context.palette.textPrimary,
                     ),
                   ),
                 ],
@@ -714,18 +714,18 @@ class _HomeCountdownCard extends StatelessWidget {
                   height: context.screenHeight * 0.013,
                   child: Stack(
                     children: <Widget>[
-                      Container(color: const Color(0xFFFFF9F8)),
+                      Container(color: context.palette.tint(Color(0xFFFFF9F8))),
                       FractionallySizedBox(
                         widthFactor: 0.73,
                         child: Container(
-                          decoration: const BoxDecoration(
+                          decoration: BoxDecoration(
                             gradient: LinearGradient(
                               begin: Alignment.centerLeft,
                               end: Alignment.centerRight,
                               colors: <Color>[
-                                Color(0xFFD88C8C),
-                                Color(0xFFEBBEBE),
-                                Color(0xFFFFF1F1),
+                                context.palette.tint(Color(0xFFD88C8C)),
+                                context.palette.tint(Color(0xFFEBBEBE)),
+                                context.palette.tint(Color(0xFFFFF1F1)),
                               ],
                               stops: <double>[0.003, 0.5462, 1.0],
                             ),
@@ -746,7 +746,7 @@ class _HomeCountdownCard extends StatelessWidget {
                     vertical: context.screenHeight * 0.012,
                   ),
                   decoration: BoxDecoration(
-                    color: AppColors.actionNavy,
+                    color: context.palette.navyFill,
                     borderRadius: BorderRadius.circular(50),
                   ),
                   child: Row(
@@ -789,7 +789,9 @@ class _DecorBubble extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: color ?? AppColors.softBlue.withValues(alpha: 0.6),
+        color: color == null
+            ? context.palette.softFill.withValues(alpha: 0.6)
+            : context.palette.tint(color!),
       ),
     );
   }

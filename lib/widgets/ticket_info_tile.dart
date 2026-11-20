@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:gathera/constants/app_colors.dart';
 import 'package:gathera/extension/extension.dart';
 import 'package:gathera/widgets/app_text_widget.dart';
 
@@ -24,9 +23,9 @@ class TicketInfoTile extends StatelessWidget {
         vertical: context.hp(0.014),
       ),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: context.palette.surface,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: context.palette.border),
       ),
       child: Row(
         children: <Widget>[
@@ -35,16 +34,16 @@ class TicketInfoTile extends StatelessWidget {
             height: context.wp(0.095),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: AppColors.cardBackground,
-              border: Border.all(color: AppColors.border),
+              color: context.palette.card,
+              border: Border.all(color: context.palette.border),
             ),
             child: Center(
               child: SvgPicture.asset(
                 iconPath,
                 width: context.wp(0.043),
                 height: context.wp(0.043),
-                colorFilter: const ColorFilter.mode(
-                  AppColors.bg_color,
+                colorFilter: ColorFilter.mode(
+                  context.palette.navy,
                   BlendMode.srcIn,
                 ),
               ),
@@ -58,14 +57,14 @@ class TicketInfoTile extends StatelessWidget {
                 AppTextWidget(
                   title,
                   fontSize: context.sp(0.029),
-                  color: AppColors.textSecondary,
+                  color: context.palette.textSecondary,
                 ),
                 SizedBox(height: context.hp(0.004)),
                 AppTextWidget(
                   value,
                   fontSize: context.sp(0.036),
                   fontWeight: FontWeight.w600,
-                  color: AppColors.textPrimary,
+                  color: context.palette.textPrimary,
                 ),
               ],
             ),

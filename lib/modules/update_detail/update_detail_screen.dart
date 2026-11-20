@@ -23,7 +23,7 @@ class UpdateDetailScreen extends GetView<UpdateDetailController> {
     final String detailParking = update.detailParking ?? AppStrings.parkingValue;
 
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: context.palette.background,
       body: SafeArea(
         child: Padding(
           padding: context.symmetricPadding(horizontal: 0.05, vertical: 0.02),
@@ -37,8 +37,8 @@ class UpdateDetailScreen extends GetView<UpdateDetailController> {
                       AppAssets.backArrow,
                       width: context.wp(0.043),
                       height: context.wp(0.043),
-                      colorFilter: const ColorFilter.mode(
-                        AppColors.bg_color,
+                      colorFilter: ColorFilter.mode(
+                        context.palette.navy,
                         BlendMode.srcIn,
                       ),
                     ),
@@ -52,7 +52,7 @@ class UpdateDetailScreen extends GetView<UpdateDetailController> {
                     ),
                   ),
                   PopupMenuButton<String>(
-                    color: AppColors.white,
+                    color: context.palette.surface,
                     elevation: 8,
                     padding: EdgeInsets.zero,
                     shape: RoundedRectangleBorder(
@@ -96,7 +96,7 @@ class UpdateDetailScreen extends GetView<UpdateDetailController> {
                       child: Icon(
                         Icons.menu_rounded,
                         size: context.wp(0.062),
-                        color: AppColors.bg_color,
+                        color: context.palette.navy,
                       ),
                     ),
                   ),
@@ -113,7 +113,7 @@ class UpdateDetailScreen extends GetView<UpdateDetailController> {
                         vertical: context.hp(0.022),
                       ),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFCFAF3),
+                        color: context.palette.tint(Color(0xFFFCFAF3)),
                         borderRadius: BorderRadius.circular(16),
                       ),
                       child: Column(
@@ -127,7 +127,7 @@ class UpdateDetailScreen extends GetView<UpdateDetailController> {
                                   vertical: context.hp(0.0075),
                                 ),
                                 decoration: BoxDecoration(
-                                  color: AppColors.bg_color,
+                                  color: context.palette.navyFill,
                                   borderRadius: BorderRadius.circular(20),
                                 ),
                                 child: Row(
@@ -152,7 +152,7 @@ class UpdateDetailScreen extends GetView<UpdateDetailController> {
                               AppTextWidget(
                                 update.time,
                                 fontSize: context.sp(0.031),
-                                color: AppColors.textSecondary,
+                                color: context.palette.textSecondary,
                               ),
                             ],
                           ),
@@ -161,7 +161,7 @@ class UpdateDetailScreen extends GetView<UpdateDetailController> {
                             update.title,
                             fontSize: context.sp(0.051),
                             fontWeight: FontWeight.w600,
-                            color: AppColors.textPrimary,
+                            color: context.palette.textPrimary,
                             height: 1.25,
                           ),
                           SizedBox(height: context.hp(0.022)),
@@ -170,9 +170,9 @@ class UpdateDetailScreen extends GetView<UpdateDetailController> {
                               Container(
                                 width: context.wp(0.098),
                                 height: context.wp(0.098),
-                                decoration: const BoxDecoration(
+                                decoration: BoxDecoration(
                                   shape: BoxShape.circle,
-                                  color: AppColors.bg_color,
+                                  color: context.palette.navyFill,
                                 ),
                                 child: Center(
                                   child: AppTextWidget(
@@ -196,7 +196,7 @@ class UpdateDetailScreen extends GetView<UpdateDetailController> {
                                   AppTextWidget(
                                     authorRole,
                                     fontSize: context.sp(0.029),
-                                    color: AppColors.textSecondary,
+                                    color: context.palette.textSecondary,
                                   ),
                                 ],
                               ),
@@ -209,7 +209,7 @@ class UpdateDetailScreen extends GetView<UpdateDetailController> {
                     AppTextWidget(
                       detailIntro,
                       fontSize: context.sp(0.036),
-                      color: AppColors.textPrimary,
+                      color: context.palette.textPrimary,
                       height: 1.55,
                     ),
                     SizedBox(height: context.hp(0.02)),
@@ -219,9 +219,9 @@ class UpdateDetailScreen extends GetView<UpdateDetailController> {
                         vertical: context.hp(0.02),
                       ),
                       decoration: BoxDecoration(
-                        color: AppColors.white,
+                        color: context.palette.surface,
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: AppColors.bg_color),
+                        border: Border.all(color: context.palette.navy),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -246,7 +246,7 @@ class UpdateDetailScreen extends GetView<UpdateDetailController> {
                     AppTextWidget(
                       detailOutro,
                       fontSize: context.sp(0.036),
-                      color: AppColors.textPrimary,
+                      color: context.palette.textPrimary,
                       height: 1.55,
                     ),
                   ],
@@ -258,7 +258,7 @@ class UpdateDetailScreen extends GetView<UpdateDetailController> {
                     child: OutlinedButton(
                       onPressed: () {},
                       style: OutlinedButton.styleFrom(
-                        side: const BorderSide(color: AppColors.bg_color),
+                        side: BorderSide(color: context.palette.navy),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(30),
                         ),
@@ -268,7 +268,7 @@ class UpdateDetailScreen extends GetView<UpdateDetailController> {
                         AppStrings.addToCalendar,
                         fontSize: context.sp(0.035),
                         fontWeight: FontWeight.w400,
-                        color: AppColors.bg_color,
+                        color: context.palette.navy,
                       ),
                     ),
                   ),
@@ -277,7 +277,7 @@ class UpdateDetailScreen extends GetView<UpdateDetailController> {
                     child: ElevatedButton(
                       onPressed: () {},
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.bg_color,
+                        backgroundColor: context.palette.navyFill,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(30),
                         ),
@@ -317,8 +317,8 @@ class _CircleIconButton extends StatelessWidget {
       height: context.wp(0.108),
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: AppColors.white,
-        border: Border.all(color: AppColors.bg_color),
+        color: context.palette.surface,
+        border: Border.all(color: context.palette.navy),
       ),
       child: Center(child: child),
     );
@@ -352,14 +352,14 @@ class _DetailRow extends StatelessWidget {
           child: AppTextWidget(
             label,
             fontSize: context.sp(0.031),
-            color: AppColors.textSecondary,
+            color: context.palette.textSecondary,
           ),
         ),
         Expanded(
           child: AppTextWidget(
             value,
             fontSize: context.sp(0.031),
-            color: AppColors.textPrimary,
+            color: context.palette.textPrimary,
             textAlign: TextAlign.right,
           ),
         ),

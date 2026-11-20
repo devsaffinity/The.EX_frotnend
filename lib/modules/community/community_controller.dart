@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:gathera/constants/app_colors.dart';
+import 'package:gathera/constants/app_palette.dart';
 import 'package:gathera/constants/app_strings.dart';
 import 'package:gathera/modules/community/community_model.dart';
 import 'package:gathera/modules/community_chat/community_chat_binding.dart';
@@ -43,7 +44,7 @@ class CommunityController extends GetxController {
     final List<AppUser> people = await FirestoreService.to.usersByIds(blocked);
     Get.dialog<void>(
       AlertDialog(
-        backgroundColor: AppColors.white,
+        backgroundColor: AppPalette.current.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: const Text(AppStrings.blockedMembers),
         content: SizedBox(
@@ -83,7 +84,7 @@ class CommunityController extends GetxController {
       AppStrings.yourCommunity,
       message,
       snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: AppColors.actionNavy,
+      backgroundColor: AppPalette.current.navyFill,
       colorText: AppColors.white,
       margin: const EdgeInsets.all(16),
     );

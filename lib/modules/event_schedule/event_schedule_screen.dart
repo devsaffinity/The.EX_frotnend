@@ -20,7 +20,7 @@ class EventScheduleScreen extends GetView<EventScheduleController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: context.palette.background,
       bottomNavigationBar: Obx(
         () => HomeBottomNav(
           currentIndex: controller.currentNavIndex.value,
@@ -70,16 +70,16 @@ class EventScheduleScreen extends GetView<EventScheduleController> {
                         height: context.wp(0.1),
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: AppColors.white,
-                          border: Border.all(color: AppColors.primary),
+                          color: context.palette.surface,
+                          border: Border.all(color: context.palette.primary),
                         ),
                         child: Center(
                           child: SvgPicture.asset(
                             AppAssets.backArrow,
                             width: context.wp(0.038),
                             height: context.wp(0.038),
-                            colorFilter: const ColorFilter.mode(
-                              AppColors.primary,
+                            colorFilter: ColorFilter.mode(
+                              context.palette.primary,
                               BlendMode.srcIn,
                             ),
                           ),
@@ -118,7 +118,7 @@ class EventScheduleScreen extends GetView<EventScheduleController> {
                           vertical: context.hp(0.018),
                         ),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFFEFBF4),
+                          color: context.palette.tint(Color(0xFFFEFBF4)),
                           borderRadius: BorderRadius.circular(18),
                         ),
                         child: Stack(
@@ -148,7 +148,7 @@ class EventScheduleScreen extends GetView<EventScheduleController> {
                                     vertical: context.hp(0.007),
                                   ),
                                   decoration: BoxDecoration(
-                                    color: AppColors.actionNavy,
+                                    color: context.palette.navyFill,
                                     borderRadius: BorderRadius.circular(20),
                                   ),
                                   child: AppTextWidget(
@@ -172,7 +172,7 @@ class EventScheduleScreen extends GetView<EventScheduleController> {
                                   AppTextWidget(
                                     e!.description,
                                     fontSize: context.sp(0.0245),
-                                    color: AppColors.textPrimary,
+                                    color: context.palette.textPrimary,
                                     height: 1.4,
                                   ),
                                 ],
@@ -208,7 +208,7 @@ class EventScheduleScreen extends GetView<EventScheduleController> {
                                               child: CircleAvatar(
                                                 radius: context.wp(0.029),
                                                 backgroundColor:
-                                                    AppColors.white,
+                                                    context.palette.surface,
                                                 child: CircleAvatar(
                                                   radius: context.wp(0.025),
                                                   backgroundImage: AssetImage(
@@ -226,9 +226,9 @@ class EventScheduleScreen extends GetView<EventScheduleController> {
                                               height: context.wp(0.06),
                                               decoration: BoxDecoration(
                                                 shape: BoxShape.circle,
-                                                color: AppColors.whiteSoft,
+                                                color: context.palette.surfaceSoft,
                                                 border: Border.all(
-                                                  color: AppColors.white,
+                                                  color: context.palette.surface,
                                                   width: 1.5,
                                                 ),
                                               ),
@@ -236,7 +236,7 @@ class EventScheduleScreen extends GetView<EventScheduleController> {
                                                 child: AppTextWidget(
                                                   '+12',
                                                   fontSize: context.sp(0.024),
-                                                  color: AppColors.textPrimary,
+                                                  color: context.palette.textPrimary,
                                                   fontWeight: FontWeight.w500,
                                                 ),
                                               ),
@@ -249,7 +249,7 @@ class EventScheduleScreen extends GetView<EventScheduleController> {
                                       child: AppTextWidget(
                                         AppStrings.peopleJoined,
                                         fontSize: context.sp(0.028),
-                                        color: AppColors.textSecondary,
+                                        color: context.palette.textSecondary,
                                       ),
                                     ),
                                     InkWell(
@@ -258,7 +258,7 @@ class EventScheduleScreen extends GetView<EventScheduleController> {
                                         AppStrings.viewAllSpeakersShort,
                                         fontSize: context.sp(0.028),
                                         fontWeight: FontWeight.w500,
-                                        color: AppColors.actionNavy,
+                                        color: context.palette.navy,
                                       ),
                                     ),
                                   ],
@@ -288,12 +288,12 @@ class EventScheduleScreen extends GetView<EventScheduleController> {
                                       vertical: 14,
                                     ),
                                     decoration: BoxDecoration(
-                                      color: AppColors.white,
+                                      color: context.palette.surface,
                                       borderRadius: BorderRadius.circular(12),
                                       border: Border.all(
                                         color: isSelected
-                                            ? AppColors.actionNavy
-                                            : AppColors.border,
+                                            ? context.palette.navy
+                                            : context.palette.border,
                                       ),
                                     ),
                                     child: AppTextWidget(
@@ -313,9 +313,9 @@ class EventScheduleScreen extends GetView<EventScheduleController> {
                       if (controller.isLoading.value)
                         Padding(
                           padding: EdgeInsets.only(top: context.hp(0.06)),
-                          child: const Center(
+                          child: Center(
                             child: CircularProgressIndicator(
-                              color: AppColors.primary,
+                              color: context.palette.primary,
                             ),
                           ),
                         )
@@ -326,7 +326,7 @@ class EventScheduleScreen extends GetView<EventScheduleController> {
                             child: AppTextWidget(
                               AppStrings.noSessionsYet,
                               fontSize: context.sp(0.032),
-                              color: AppColors.textSecondary,
+                              color: context.palette.textSecondary,
                             ),
                           ),
                         )
@@ -389,7 +389,7 @@ class _FeaturedBubble extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: const Color(0xFFF4E5DE).withValues(alpha: 0.92),
+        color: context.palette.tint(Color(0xFFF4E5DE)).withValues(alpha: 0.92),
       ),
     );
   }
@@ -406,12 +406,12 @@ class _MetaItem extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        Icon(icon, size: context.wp(0.033), color: AppColors.primary),
+        Icon(icon, size: context.wp(0.033), color: context.palette.primary),
         SizedBox(width: context.wp(0.01)),
         AppTextWidget(
           label,
           fontSize: context.sp(0.027),
-          color: AppColors.textPrimary,
+          color: context.palette.textPrimary,
         ),
       ],
     );

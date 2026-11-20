@@ -14,7 +14,7 @@ class MyTicketsScreen extends GetView<MyTicketsController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: context.palette.background,
       body: SafeArea(
         child: Padding(
           padding: context.symmetricPadding(horizontal: 0.04, vertical: 0.018),
@@ -35,7 +35,7 @@ class MyTicketsScreen extends GetView<MyTicketsController> {
                 child: ElevatedButton(
                   onPressed: controller.openEventSchedule,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.bg_color,
+                    backgroundColor: context.palette.navyFill,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(32),
@@ -72,7 +72,7 @@ class _TicketHeader extends StatelessWidget {
           AppStrings.myTickets,
           fontSize: context.sp(0.05),
           fontWeight: FontWeight.w600,
-          color: AppColors.textPrimary,
+          color: context.palette.textPrimary,
         ),
       ],
     );
@@ -86,14 +86,14 @@ class _PurchasedTicketCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return CustomPaint(
       painter: _TicketCardPainter(
-        borderColor: AppColors.bg_color,
-        backgroundColor: AppColors.white,
+        borderColor: context.palette.navy,
+        backgroundColor: context.palette.surface,
       ),
       child: ClipPath(
         clipper: const _TicketCardClipper(),
         child: Container(
           width: double.infinity,
-          color: AppColors.white,
+          color: context.palette.surface,
           child: Padding(
             padding: EdgeInsets.fromLTRB(
               context.wp(0.04),
@@ -115,14 +115,14 @@ class _PurchasedTicketCard extends StatelessWidget {
                             AppStrings.generalAdmission,
                             fontSize: context.sp(0.029),
                             fontWeight: FontWeight.w400,
-                            color: AppColors.textPrimary,
+                            color: context.palette.textPrimary,
                           ),
                           SizedBox(height: context.hp(0.004)),
                           AppTextWidget(
                             AppStrings.privateEventTitle,
                             fontSize: context.sp(0.046),
                             fontWeight: FontWeight.w600,
-                            color: AppColors.textPrimary,
+                            color: context.palette.textPrimary,
                           ),
                         ],
                       ),
@@ -151,14 +151,14 @@ class _PurchasedTicketCard extends StatelessWidget {
                     Icon(
                       Icons.calendar_today_rounded,
                       size: context.wp(0.043),
-                      color: AppColors.bg_color,
+                      color: context.palette.navy,
                     ),
                     SizedBox(width: context.wp(0.025)),
                     AppTextWidget(
                       AppStrings.privateEventDate,
                       fontSize: context.sp(0.036),
                       fontWeight: FontWeight.w400,
-                      color: AppColors.textPrimary,
+                      color: context.palette.textPrimary,
                     ),
                   ],
                 ),
@@ -176,14 +176,14 @@ class _PurchasedTicketCard extends StatelessWidget {
                           AppStrings.ticketReferenceLabel,
                           fontSize: context.sp(0.028),
                           fontWeight: FontWeight.w400,
-                          color: AppColors.textSecondary,
+                          color: context.palette.textSecondary,
                         ),
                         SizedBox(height: context.hp(0.005)),
                         AppTextWidget(
                           AppStrings.ticketReferenceValue,
                           fontSize: context.sp(0.038),
                           fontWeight: FontWeight.w600,
-                          color: AppColors.textPrimary,
+                          color: context.palette.textPrimary,
                         ),
                       ],
                     ),
@@ -301,7 +301,7 @@ class _DashedDivider extends StatelessWidget {
               child: Container(
                 height: 1.1,
                 margin: EdgeInsets.only(right: context.wp(0.007)),
-                color: AppColors.bg_color.withValues(alpha: 0.42),
+                color: context.palette.navyFill.withValues(alpha: 0.42),
               ),
             ),
           ),
@@ -323,7 +323,7 @@ class _TicketDetailsCard extends StatelessWidget {
         vertical: context.hp(0.022),
       ),
       decoration: BoxDecoration(
-        color: const Color(0xFFFCFAF3),
+        color: context.palette.tint(Color(0xFFFCFAF3)),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
@@ -368,7 +368,7 @@ class _TicketInfoRow extends StatelessWidget {
             label,
             fontSize: context.sp(0.032),
             fontWeight: FontWeight.w400,
-            color: AppColors.textPrimary,
+            color: context.palette.textPrimary,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
@@ -380,7 +380,7 @@ class _TicketInfoRow extends StatelessWidget {
             value,
             fontSize: context.sp(0.032),
             fontWeight: FontWeight.w600,
-            color: AppColors.textPrimary,
+            color: context.palette.textPrimary,
             textAlign: TextAlign.end,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
@@ -403,9 +403,9 @@ class _ReminderCard extends StatelessWidget {
         vertical: context.hp(0.013),
       ),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: context.palette.surface,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: AppColors.bg_color, width: 1.1),
+        border: Border.all(color: context.palette.navy, width: 1.1),
       ),
       child: Row(
         children: <Widget>[
@@ -431,14 +431,14 @@ class _ReminderCard extends StatelessWidget {
                   AppStrings.reminder,
                   fontSize: context.sp(0.035),
                   fontWeight: FontWeight.w600,
-                  color: AppColors.bg_color,
+                  color: context.palette.navy,
                 ),
                 SizedBox(height: context.hp(0.002)),
                 AppTextWidget(
                   AppStrings.ticketReminderBody,
                   fontSize: context.sp(0.027),
                   fontWeight: FontWeight.w400,
-                  color: AppColors.bg_color,
+                  color: context.palette.navy,
                 ),
               ],
             ),

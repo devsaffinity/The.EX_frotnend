@@ -5,7 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:gathera/constants/app_assets.dart';
 import 'package:gathera/constants/app_colors.dart';
+import 'package:gathera/constants/app_palette.dart';
 import 'package:gathera/constants/app_strings.dart';
+import 'package:gathera/extension/extension.dart';
 import 'package:gathera/data/firestore_service.dart';
 import 'package:gathera/data/models/app_user.dart';
 import 'package:gathera/modules/help_support/help_support_binding.dart';
@@ -169,54 +171,58 @@ class ProfileController extends GetxController {
         AppStrings.cancelSubscription,
         AppStrings.noActiveSubscription2,
         snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: AppColors.actionNavy,
+        backgroundColor: AppPalette.current.navyFill,
         colorText: AppColors.white,
         margin: const EdgeInsets.all(16),
       );
       return;
     }
     Get.dialog<void>(
-      AlertDialog(
-        backgroundColor: AppColors.white,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: AppTextWidget(
-          AppStrings.cancelSubscriptionTitle,
-          fontSize: 18,
-          fontWeight: FontWeight.w600,
-        ),
-        content: AppTextWidget(
-          AppStrings.cancelSubscriptionBody,
-          fontSize: 14,
-          color: AppColors.textSecondary,
-          height: 1.4,
-        ),
-        actions: <Widget>[
-          TextButton(
-            onPressed: () => Get.back<void>(),
-            child: AppTextWidget(
-              AppStrings.cancel,
-              fontSize: 14,
-              color: AppColors.textSecondary,
-            ),
+      Builder(
+        builder: (BuildContext context) => AlertDialog(
+          backgroundColor: context.palette.surface,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
           ),
-          ElevatedButton(
-            onPressed: () {
-              Get.back<void>();
-              _openManagement();
-            },
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.actionNavy,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(24),
+          title: AppTextWidget(
+            AppStrings.cancelSubscriptionTitle,
+            fontSize: 18,
+            fontWeight: FontWeight.w600,
+          ),
+          content: AppTextWidget(
+            AppStrings.cancelSubscriptionBody,
+            fontSize: 14,
+            color: context.palette.textSecondary,
+            height: 1.4,
+          ),
+          actions: <Widget>[
+            TextButton(
+              onPressed: () => Get.back<void>(),
+              child: AppTextWidget(
+                AppStrings.cancel,
+                fontSize: 14,
+                color: context.palette.textSecondary,
               ),
             ),
-            child: AppTextWidget(
-              AppStrings.manageInStore,
-              fontSize: 14,
-              color: AppColors.white,
+            ElevatedButton(
+              onPressed: () {
+                Get.back<void>();
+                _openManagement();
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: context.palette.accent,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(24),
+                ),
+              ),
+              child: AppTextWidget(
+                AppStrings.manageInStore,
+                fontSize: 14,
+                color: context.palette.onAccent,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -275,70 +281,75 @@ class ProfileController extends GetxController {
   void openDeleteAccount() {
     deletePasswordController.clear();
     Get.dialog<void>(
-      AlertDialog(
-        backgroundColor: AppColors.white,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: AppTextWidget(
-          AppStrings.deleteAccountTitle,
-          fontSize: 18,
-          fontWeight: FontWeight.w600,
-        ),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            AppTextWidget(
-              AppStrings.deleteAccountBody,
-              fontSize: 14,
-              color: AppColors.textSecondary,
-              height: 1.4,
+      Builder(
+        builder: (BuildContext context) => AlertDialog(
+          backgroundColor: context.palette.surface,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          title: AppTextWidget(
+            AppStrings.deleteAccountTitle,
+            fontSize: 18,
+            fontWeight: FontWeight.w600,
+          ),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              AppTextWidget(
+                AppStrings.deleteAccountBody,
+                fontSize: 14,
+                color: context.palette.textSecondary,
+                height: 1.4,
+              ),
+              const SizedBox(height: 16),
+              AppTextWidget(
+                AppStrings.deleteAccountConfirmPassword,
+                fontSize: 13,
+                color: context.palette.textSecondary,
+              ),
+              const SizedBox(height: 8),
+              TextField(
+                controller: deletePasswordController,
+                obscureText: true,
+                style: TextStyle(color: context.palette.textPrimary),
+                decoration: InputDecoration(
+                  hintText: AppStrings.deleteAccountPasswordHint,
+                  isDense: true,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          actions: <Widget>[
+            TextButton(
+              onPressed: () => Get.back<void>(),
+              child: AppTextWidget(
+                AppStrings.cancel,
+                fontSize: 14,
+                color: context.palette.textSecondary,
+              ),
             ),
-            const SizedBox(height: 16),
-            AppTextWidget(
-              AppStrings.deleteAccountConfirmPassword,
-              fontSize: 13,
-              color: AppColors.textSecondary,
-            ),
-            const SizedBox(height: 8),
-            TextField(
-              controller: deletePasswordController,
-              obscureText: true,
-              decoration: InputDecoration(
-                hintText: AppStrings.deleteAccountPasswordHint,
-                isDense: true,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8),
+            Obx(
+              () => ElevatedButton(
+                onPressed: isDeleting.value ? null : _deleteAccount,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.softCoral,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(24),
+                  ),
+                ),
+                child: const AppTextWidget(
+                  AppStrings.deleteAccountConfirm,
+                  fontSize: 14,
+                  color: AppColors.white,
                 ),
               ),
             ),
           ],
         ),
-        actions: <Widget>[
-          TextButton(
-            onPressed: () => Get.back<void>(),
-            child: AppTextWidget(
-              AppStrings.cancel,
-              fontSize: 14,
-              color: AppColors.textSecondary,
-            ),
-          ),
-          Obx(
-            () => ElevatedButton(
-              onPressed: isDeleting.value ? null : _deleteAccount,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.softCoral,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(24),
-                ),
-              ),
-              child: AppTextWidget(
-                AppStrings.deleteAccountConfirm,
-                fontSize: 14,
-                color: AppColors.white,
-              ),
-            ),
-          ),
-        ],
       ),
       barrierDismissible: false,
     );
@@ -371,7 +382,7 @@ class ProfileController extends GetxController {
         AppStrings.deleteAccount,
         AppStrings.deleteAccountDone,
         snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: AppColors.actionNavy,
+        backgroundColor: AppPalette.current.navyFill,
         colorText: AppColors.white,
         margin: const EdgeInsets.all(16),
       );

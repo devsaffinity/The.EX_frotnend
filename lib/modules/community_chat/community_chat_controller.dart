@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:gathera/constants/app_colors.dart';
+import 'package:gathera/constants/app_palette.dart';
 import 'package:gathera/constants/app_strings.dart';
 import 'package:gathera/data/firestore_service.dart';
 import 'package:gathera/data/models/app_user.dart';
@@ -288,8 +289,8 @@ class CommunityChatController extends GetxController {
     Get.bottomSheet<void>(
       SafeArea(
         child: Container(
-          decoration: const BoxDecoration(
-            color: AppColors.white,
+          decoration: BoxDecoration(
+            color: AppPalette.current.surface,
             borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
           ),
           padding: const EdgeInsets.symmetric(vertical: 8),
@@ -343,16 +344,16 @@ class CommunityChatController extends GetxController {
     final TextEditingController reason = TextEditingController();
     Get.dialog<void>(
       AlertDialog(
-        backgroundColor: AppColors.white,
+        backgroundColor: AppPalette.current.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: const Text(AppStrings.reportTitle),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            const Text(
+            Text(
               AppStrings.reportBody,
-              style: TextStyle(color: AppColors.textSecondary, height: 1.4),
+              style: TextStyle(color: AppPalette.current.textSecondary, height: 1.4),
             ),
             const SizedBox(height: 14),
             TextField(
@@ -371,9 +372,9 @@ class CommunityChatController extends GetxController {
         actions: <Widget>[
           TextButton(
             onPressed: () => Get.back<void>(),
-            child: const Text(
+            child: Text(
               AppStrings.cancel,
-              style: TextStyle(color: AppColors.textSecondary),
+              style: TextStyle(color: AppPalette.current.textSecondary),
             ),
           ),
           ElevatedButton(
@@ -390,7 +391,7 @@ class CommunityChatController extends GetxController {
               _toast(AppStrings.reportThanks, isError: false);
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.actionNavy,
+              backgroundColor: AppPalette.current.navyFill,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(24),
               ),
@@ -408,19 +409,19 @@ class CommunityChatController extends GetxController {
   void _confirmBlock(CommunityMessageModel message) {
     Get.dialog<void>(
       AlertDialog(
-        backgroundColor: AppColors.white,
+        backgroundColor: AppPalette.current.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: const Text(AppStrings.blockTitle),
-        content: const Text(
+        content: Text(
           AppStrings.blockBody,
-          style: TextStyle(color: AppColors.textSecondary, height: 1.4),
+          style: TextStyle(color: AppPalette.current.textSecondary, height: 1.4),
         ),
         actions: <Widget>[
           TextButton(
             onPressed: () => Get.back<void>(),
-            child: const Text(
+            child: Text(
               AppStrings.cancel,
-              style: TextStyle(color: AppColors.textSecondary),
+              style: TextStyle(color: AppPalette.current.textSecondary),
             ),
           ),
           ElevatedButton(

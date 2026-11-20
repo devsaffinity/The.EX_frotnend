@@ -13,7 +13,7 @@ class LoginScreen extends GetView<LoginController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: context.palette.background,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: context.symmetricPadding(horizontal: 0.055, vertical: 0.02),
@@ -33,7 +33,7 @@ class LoginScreen extends GetView<LoginController> {
                     AppStrings.vantage,
                     fontSize: context.sp(0.056),
                     fontWeight: FontWeight.w700,
-                    color: AppColors.actionNavy,
+                    color: context.palette.navy,
                     letterSpacing: 1.5,
                   ),
                 ),
@@ -48,7 +48,7 @@ class LoginScreen extends GetView<LoginController> {
                   AppStrings.authSubtitle,
                   fontSize: context.sp(0.033),
                   fontWeight: FontWeight.w400,
-                  color: AppColors.textSecondary,
+                  color: context.palette.textSecondary,
                 ),
                 SizedBox(height: context.hp(0.05)),
                 AuthTextField(
@@ -82,10 +82,10 @@ class LoginScreen extends GetView<LoginController> {
                           height: context.wp(0.045),
                           decoration: BoxDecoration(
                             color: controller.rememberMe.value
-                                ? AppColors.actionNavy
-                                : AppColors.white,
+                                ? context.palette.navyFill
+                                : context.palette.surface,
                             borderRadius: BorderRadius.circular(4),
-                            border: Border.all(color: AppColors.actionNavy),
+                            border: Border.all(color: context.palette.navy),
                           ),
                           child: controller.rememberMe.value
                               ? Icon(
@@ -101,7 +101,7 @@ class LoginScreen extends GetView<LoginController> {
                     AppTextWidget(
                       AppStrings.rememberMe,
                       fontSize: context.sp(0.031),
-                      color: AppColors.textPrimary,
+                      color: context.palette.textPrimary,
                     ),
                     const Spacer(),
                     GestureDetector(
@@ -110,7 +110,7 @@ class LoginScreen extends GetView<LoginController> {
                         AppStrings.forgotPassword,
                         fontSize: context.sp(0.031),
                         fontWeight: FontWeight.w500,
-                        color: AppColors.actionNavy,
+                        color: context.palette.navy,
                       ),
                     ),
                   ],
@@ -125,8 +125,8 @@ class LoginScreen extends GetView<LoginController> {
                           ? null
                           : controller.onLoginTap,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.actionNavy,
-                        disabledBackgroundColor: AppColors.actionNavy,
+                        backgroundColor: context.palette.navyFill,
+                        disabledBackgroundColor: context.palette.navyFill,
                         elevation: 0,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(32),

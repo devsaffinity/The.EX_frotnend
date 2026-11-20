@@ -630,6 +630,7 @@ class AppStrings {
   static const String bookedSessions = 'Booked Sessions';
   static const String bookedHotels = 'Booked Hotels';
   static const String notificationsSetting = 'Notification Settings';
+  static const String darkMode = 'Dark Mode';
   static const String privacyPolicy = 'Legal & Policies';
   static const String helpSupport = 'Help & Support';
   static const String quickHelp = 'QUICK HELP';

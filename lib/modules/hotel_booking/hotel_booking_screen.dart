@@ -16,7 +16,7 @@ class HotelBookingScreen extends GetView<HotelBookingController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: context.palette.background,
       body: SafeArea(
         child: Padding(
           padding: context.symmetricPadding(horizontal: 0.05, vertical: 0.02),
@@ -85,9 +85,9 @@ class _HotelCard extends StatelessWidget {
       borderRadius: BorderRadius.circular(14),
       child: Container(
         decoration: BoxDecoration(
-          color: const Color(0xFFFFFDF8),
+          color: context.palette.tint(Color(0xFFFFFDF8)),
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: AppColors.border),
+          border: Border.all(color: context.palette.border),
         ),
         clipBehavior: Clip.antiAlias,
         child: Column(
@@ -109,7 +109,7 @@ class _HotelCard extends StatelessWidget {
                           hotel.name,
                           fontSize: context.sp(0.042),
                           fontWeight: FontWeight.w700,
-                          color: AppColors.textPrimary,
+                          color: context.palette.textPrimary,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -125,7 +125,7 @@ class _HotelCard extends StatelessWidget {
                           hotel.rating!.toStringAsFixed(1),
                           fontSize: context.sp(0.032),
                           fontWeight: FontWeight.w600,
-                          color: AppColors.textPrimary,
+                          color: context.palette.textPrimary,
                         ),
                       ],
                     ],
@@ -162,7 +162,7 @@ class _HotelCard extends StatelessWidget {
                         : AppStrings.priceUnavailable,
                     fontSize: context.sp(0.04),
                     fontWeight: FontWeight.w700,
-                    color: AppColors.textPrimary,
+                    color: context.palette.textPrimary,
                   ),
                 ],
               ),
@@ -186,11 +186,11 @@ class _Cover extends StatelessWidget {
       return Container(
         height: h,
         width: double.infinity,
-        color: AppColors.softCream,
+        color: context.palette.tint(AppColors.softCream),
         child: Icon(
           Icons.image_outlined,
           size: context.wp(0.1),
-          color: AppColors.textSecondary,
+          color: context.palette.textSecondary,
         ),
       );
     }
@@ -203,22 +203,22 @@ class _Cover extends StatelessWidget {
         if (p == null) return child;
         return Container(
           height: h,
-          color: AppColors.softCream,
-          child: const Center(
+          color: context.palette.tint(AppColors.softCream),
+          child: Center(
             child: CircularProgressIndicator(
               strokeWidth: 2,
-              color: AppColors.actionNavy,
+              color: context.palette.navy,
             ),
           ),
         );
       },
       errorBuilder: (BuildContext c, Object e, StackTrace? s) => Container(
         height: h,
-        color: AppColors.softCream,
+        color: context.palette.tint(AppColors.softCream),
         child: Icon(
           Icons.broken_image_outlined,
           size: context.wp(0.1),
-          color: AppColors.textSecondary,
+          color: context.palette.textSecondary,
         ),
       ),
     );
@@ -236,12 +236,12 @@ class _MetaItem extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        Icon(icon, size: context.wp(0.04), color: AppColors.textSecondary),
+        Icon(icon, size: context.wp(0.04), color: context.palette.textSecondary),
         SizedBox(width: context.wp(0.012)),
         AppTextWidget(
           text,
           fontSize: context.sp(0.03),
-          color: AppColors.textSecondary,
+          color: context.palette.textSecondary,
         ),
       ],
     );

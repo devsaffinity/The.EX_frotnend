@@ -1,7 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:gathera/constants/app_assets.dart';
-import 'package:gathera/constants/app_colors.dart';
+import 'package:gathera/constants/app_palette.dart';
 import 'package:gathera/constants/app_strings.dart';
 import 'package:gathera/extension/extension.dart';
 import 'package:gathera/routes/app_routes.dart';
@@ -40,7 +40,7 @@ class LogoutDialogWidget extends StatelessWidget {
               context.hp(0.025),
             ),
             decoration: BoxDecoration(
-              color: AppColors.white,
+              color: context.palette.surface,
               borderRadius: BorderRadius.circular(8),
             ),
             child: Column(
@@ -64,7 +64,6 @@ class LogoutDialogWidget extends StatelessWidget {
                   AppStrings.logoutQuestion,
                   fontSize: context.sp(0.03),
                   fontWeight: FontWeight.w400,
-                  color: AppColors.textPrimary,
                   textAlign: TextAlign.center,
                 ),
                 SizedBox(height: context.hp(0.022)),
@@ -99,7 +98,7 @@ class LogoutDialogWidget extends StatelessWidget {
               child: Icon(
                 Icons.close_rounded,
                 size: context.wp(0.05),
-                color: AppColors.textPrimary,
+                color: context.palette.textPrimary,
               ),
             ),
           ),
@@ -122,6 +121,7 @@ class _LogoutDialogButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppPalette palette = context.palette;
     return SizedBox(
       height: context.hp(0.044),
       child: ElevatedButton(
@@ -129,18 +129,18 @@ class _LogoutDialogButton extends StatelessWidget {
         style: ElevatedButton.styleFrom(
           elevation: 0,
           padding: EdgeInsets.zero,
-          backgroundColor: isPrimary ? AppColors.bg_color : AppColors.white,
-          foregroundColor: isPrimary ? AppColors.white : AppColors.bg_color,
+          backgroundColor: isPrimary ? palette.accent : palette.surface,
+          foregroundColor: isPrimary ? palette.onAccent : palette.accent,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(24),
-            side: BorderSide(color: AppColors.bg_color),
+            side: BorderSide(color: palette.accent),
           ),
         ),
         child: AppTextWidget(
           title,
           fontSize: context.sp(0.033),
           fontWeight: FontWeight.w400,
-          color: isPrimary ? AppColors.white : AppColors.bg_color,
+          color: isPrimary ? palette.onAccent : palette.accent,
           textAlign: TextAlign.center,
         ),
       ),

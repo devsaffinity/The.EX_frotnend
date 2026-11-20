@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:gathera/constants/app_colors.dart';
 import 'package:gathera/extension/extension.dart';
 import 'package:gathera/widgets/app_text_widget.dart';
 
@@ -31,11 +30,11 @@ class PathOptionCard extends StatelessWidget {
         ),
         decoration: BoxDecoration(
           color: isSelected
-              ? AppColors.selectedCardBackground
-              : AppColors.cardBackground,
+              ? context.palette.cardSelected
+              : context.palette.card,
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
-            color: isSelected ? AppColors.primary : Colors.transparent,
+            color: isSelected ? context.palette.primary : Colors.transparent,
           ),
         ),
         child: Row(
@@ -65,14 +64,14 @@ class PathOptionCard extends StatelessWidget {
                     title,
                     fontSize: context.screenWidth * 0.045,
                     fontWeight: FontWeight.w600,
-                    color: AppColors.textPrimary,
+                    color: context.palette.textPrimary,
                   ),
                   SizedBox(height: context.screenHeight * 0.005),
                   AppTextWidget(
                     subtitle,
                     fontSize: context.screenWidth * 0.032,
                     fontWeight: FontWeight.w400,
-                    color: AppColors.textPrimary,
+                    color: context.palette.textPrimary,
                   ),
                 ],
               ),

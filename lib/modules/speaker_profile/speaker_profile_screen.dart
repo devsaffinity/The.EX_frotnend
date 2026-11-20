@@ -24,7 +24,7 @@ class SpeakerProfileScreen extends GetView<SpeakerProfileController> {
     ];
 
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: context.palette.background,
       body: SafeArea(
         child: Padding(
           padding: context.symmetricPadding(horizontal: 0.05, vertical: 0.018),
@@ -58,9 +58,9 @@ class SpeakerProfileScreen extends GetView<SpeakerProfileController> {
                           vertical: context.hp(0.022),
                         ),
                         decoration: BoxDecoration(
-                          color: AppColors.white,
+                          color: context.palette.surface,
                           borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: AppColors.border),
+                          border: Border.all(color: context.palette.border),
                         ),
                         child: Column(
                           children: <Widget>[
@@ -81,7 +81,7 @@ class SpeakerProfileScreen extends GetView<SpeakerProfileController> {
                             AppTextWidget(
                               controller.displayRole,
                               fontSize: context.sp(0.029),
-                              color: AppColors.textSecondary,
+                              color: context.palette.textSecondary,
                               textAlign: TextAlign.center,
                             ),
                             SizedBox(height: context.hp(0.016)),
@@ -92,7 +92,7 @@ class SpeakerProfileScreen extends GetView<SpeakerProfileController> {
                                   _SocialChip(
                                     label: AppStrings.linkedin,
                                     iconPath: AppAssets.mdiLinkedin,
-                                    backgroundColor: AppColors.actionNavy,
+                                    backgroundColor: context.palette.navyFill,
                                     onTap: controller.openLinkedin,
                                   ),
                                 if (controller.hasLinkedin &&
@@ -148,9 +148,9 @@ class SpeakerProfileScreen extends GetView<SpeakerProfileController> {
                           vertical: context.hp(0.016),
                         ),
                         decoration: BoxDecoration(
-                          color: AppColors.white,
+                          color: context.palette.surface,
                           borderRadius: BorderRadius.circular(14),
-                          border: Border.all(color: AppColors.border),
+                          border: Border.all(color: context.palette.border),
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -165,7 +165,7 @@ class SpeakerProfileScreen extends GetView<SpeakerProfileController> {
                               AppTextWidget(
                                 s!.bio,
                                 fontSize: context.sp(0.0255),
-                                color: AppColors.textPrimary,
+                                color: context.palette.textPrimary,
                                 height: 1.42,
                               ),
                               SizedBox(height: context.hp(0.022)),
@@ -197,7 +197,7 @@ class SpeakerProfileScreen extends GetView<SpeakerProfileController> {
                                     child: AppTextWidget(
                                       entry.value,
                                       fontSize: context.sp(0.024),
-                                      color: AppColors.textPrimary,
+                                      color: context.palette.textPrimary,
                                     ),
                                   );
                                 }).toList(),
@@ -218,7 +218,7 @@ class SpeakerProfileScreen extends GetView<SpeakerProfileController> {
                                 child: AppTextWidget(
                                   AppStrings.noSessionsYet,
                                   fontSize: context.sp(0.026),
-                                  color: AppColors.textSecondary,
+                                  color: context.palette.textSecondary,
                                 ),
                               )
                             else
@@ -303,16 +303,16 @@ class _CircleBackButton extends StatelessWidget {
         height: context.wp(0.1),
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: AppColors.white,
-          border: Border.all(color: AppColors.primary),
+          color: context.palette.surface,
+          border: Border.all(color: context.palette.primary),
         ),
         child: Center(
           child: SvgPicture.asset(
             AppAssets.backArrow,
             width: context.wp(0.038),
             height: context.wp(0.038),
-            colorFilter: const ColorFilter.mode(
-              AppColors.primary,
+            colorFilter: ColorFilter.mode(
+              context.palette.primary,
               BlendMode.srcIn,
             ),
           ),
@@ -338,13 +338,13 @@ class _ShareButton extends StatelessWidget {
         height: size,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: AppColors.white,
-          border: Border.all(color: AppColors.primary),
+          color: context.palette.surface,
+          border: Border.all(color: context.palette.primary),
         ),
         child: Icon(
           Icons.share_outlined,
           size: size * 0.48,
-          color: AppColors.primary,
+          color: context.palette.primary,
         ),
       ),
     );
@@ -417,7 +417,7 @@ class _StatCard extends StatelessWidget {
         vertical: context.hp(0.016),
       ),
       decoration: BoxDecoration(
-        color: AppColors.selectedCardBackground,
+        color: context.palette.cardSelected,
         borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
@@ -432,7 +432,7 @@ class _StatCard extends StatelessWidget {
           AppTextWidget(
             label,
             fontSize: context.sp(0.022),
-            color: AppColors.textSecondary,
+            color: context.palette.textSecondary,
             textAlign: TextAlign.center,
           ),
         ],
@@ -469,9 +469,9 @@ class _SpeakerSessionTile extends StatelessWidget {
             Container(
               width: context.wp(0.092),
               height: context.wp(0.092),
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: AppColors.softCoralBackground,
+                color: context.palette.tint(AppColors.softCoralBackground),
               ),
               child: Center(
                 child: SvgPicture.asset(
@@ -505,7 +505,7 @@ class _SpeakerSessionTile extends StatelessWidget {
                     AppTextWidget(
                       subtitle,
                       fontSize: context.sp(0.024),
-                      color: AppColors.textSecondary,
+                      color: context.palette.textSecondary,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -517,7 +517,7 @@ class _SpeakerSessionTile extends StatelessWidget {
             Icon(
               Icons.arrow_forward_ios_rounded,
               size: context.wp(0.043),
-              color: AppColors.textPrimary,
+              color: context.palette.textPrimary,
             ),
           ],
         ),
@@ -550,9 +550,9 @@ class _SpeakerContentTile extends StatelessWidget {
             Container(
               width: context.wp(0.092),
               height: context.wp(0.092),
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: AppColors.softCoralBackground,
+                color: context.palette.tint(AppColors.softCoralBackground),
               ),
               child: Icon(
                 Icons.menu_book_rounded,
@@ -578,7 +578,7 @@ class _SpeakerContentTile extends StatelessWidget {
                     AppTextWidget(
                       subtitle,
                       fontSize: context.sp(0.024),
-                      color: AppColors.textSecondary,
+                      color: context.palette.textSecondary,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -590,7 +590,7 @@ class _SpeakerContentTile extends StatelessWidget {
             Icon(
               Icons.arrow_forward_ios_rounded,
               size: context.wp(0.043),
-              color: AppColors.textPrimary,
+              color: context.palette.textPrimary,
             ),
           ],
         ),

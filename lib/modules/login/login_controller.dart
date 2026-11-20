@@ -1,6 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:gathera/constants/app_colors.dart';
+import 'package:gathera/constants/app_palette.dart';
 import 'package:gathera/data/firestore_service.dart';
 import 'package:gathera/data/models/app_user.dart';
 import 'package:gathera/routes/app_routes.dart';
@@ -87,7 +88,7 @@ class LoginController extends GetxController {
         'Email sent',
         'Check your inbox for a password reset link.',
         snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: AppColors.actionNavy,
+        backgroundColor: AppPalette.current.navyFill,
         colorText: AppColors.white,
         margin: const EdgeInsets.all(16),
       );

@@ -57,7 +57,7 @@ class CommunityChannelTile extends StatelessWidget {
                   AppTextWidget(
                     subtitle,
                     fontSize: context.sp(0.031),
-                    color: AppColors.textSecondary,
+                    color: context.palette.textSecondary,
                   ),
                 ],
               ),
@@ -69,16 +69,16 @@ class CommunityChannelTile extends StatelessWidget {
                 AppTextWidget(
                   time,
                   fontSize: context.sp(0.03),
-                  color: AppColors.textSecondary,
+                  color: context.palette.textSecondary,
                 ),
                 SizedBox(height: context.hp(0.006)),
                 if (hasUnreadDot)
                   Container(
                     width: context.wp(0.026),
                     height: context.wp(0.026),
-                    decoration: const BoxDecoration(
+                    decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: AppColors.primary,
+                      color: context.palette.primaryFill,
                     ),
                     child: Center(
                       child: AppTextWidget(

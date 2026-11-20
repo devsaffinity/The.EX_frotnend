@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:gathera/constants/app_colors.dart';
 import 'package:gathera/extension/extension.dart';
 import 'package:gathera/widgets/app_text_widget.dart';
 import 'package:get/get.dart';
@@ -35,7 +34,7 @@ class SuccessPopupWidget extends StatelessWidget {
               context.screenHeight * 0.038,
             ),
             decoration: BoxDecoration(
-              color: AppColors.white,
+              color: context.palette.surface,
               borderRadius: BorderRadius.circular(16),
               boxShadow: [
                 BoxShadow(
@@ -63,7 +62,7 @@ class SuccessPopupWidget extends StatelessWidget {
                   title,
                   fontSize: context.screenWidth * 0.055,
                   fontWeight: FontWeight.w600,
-                  color: AppColors.textPrimary,
+                  color: context.palette.textPrimary,
                   textAlign: TextAlign.center,
                 ),
 
@@ -74,7 +73,7 @@ class SuccessPopupWidget extends StatelessWidget {
                   subtitle,
                   fontSize: context.screenWidth * 0.032,
                   fontWeight: FontWeight.w600,
-                  color: AppColors.textSecondary,
+                  color: context.palette.textSecondary,
                   textAlign: TextAlign.center,
                 ),
               ],
@@ -93,7 +92,7 @@ class SuccessPopupWidget extends StatelessWidget {
                 child: Icon(
                   Icons.close,
                   size: context.screenWidth * 0.045,
-                  color: AppColors.textSecondary,
+                  color: context.palette.textSecondary,
                 ),
               ),
             ),

@@ -2,7 +2,6 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gathera/constants/app_assets.dart';
-import 'package:gathera/constants/app_colors.dart';
 import 'package:gathera/constants/app_strings.dart';
 import 'package:gathera/data/firestore_parsers.dart';
 import 'package:gathera/extension/extension.dart';
@@ -35,7 +34,7 @@ class HomeSpeakerCard extends StatelessWidget {
         width: context.wp(0.73),
         padding: EdgeInsets.all(context.wp(0.022)),
         decoration: BoxDecoration(
-          color: const Color(0xFFF4F5FA),
+          color: context.palette.tint(Color(0xFFF4F5FA)),
           borderRadius: BorderRadius.circular(16),
         ),
         child: Row(
@@ -79,7 +78,7 @@ class HomeSpeakerCard extends StatelessWidget {
                       vertical: context.hp(0.006),
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.white,
+                      color: context.palette.surface,
                       borderRadius: BorderRadius.circular(30),
                     ),
                     child: Row(
@@ -95,7 +94,7 @@ class HomeSpeakerCard extends StatelessWidget {
                           label,
                           fontSize: context.sp(0.02),
                           fontWeight: FontWeight.w300,
-                          color: AppColors.textPrimary,
+                          color: context.palette.textPrimary,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -107,7 +106,7 @@ class HomeSpeakerCard extends StatelessWidget {
                     name,
                     fontSize: context.sp(0.027),
                     fontWeight: FontWeight.w500,
-                    color: AppColors.textPrimary,
+                    color: context.palette.textPrimary,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -115,7 +114,7 @@ class HomeSpeakerCard extends StatelessWidget {
                   AppTextWidget(
                     role,
                     fontSize: context.sp(0.0215),
-                    color: AppColors.textPrimary,
+                    color: context.palette.textPrimary,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     height: 1.3,
@@ -128,13 +127,13 @@ class HomeSpeakerCard extends StatelessWidget {
                         AppStrings.viewProfile,
                         fontSize: context.sp(0.0235),
                         fontWeight: FontWeight.w500,
-                        color: AppColors.actionNavy,
+                        color: context.palette.navy,
                       ),
                       SizedBox(width: context.wp(0.012)),
                       Icon(
                         Icons.arrow_forward_rounded,
                         size: context.wp(0.032),
-                        color: AppColors.actionNavy,
+                        color: context.palette.navy,
                       ),
                     ],
                   ),

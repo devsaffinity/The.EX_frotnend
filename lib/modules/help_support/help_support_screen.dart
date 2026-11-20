@@ -16,7 +16,7 @@ class HelpSupportScreen extends GetView<HelpSupportController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: context.palette.background,
       body: SafeArea(
         child: Padding(
           padding: context.symmetricPadding(horizontal: 0.04, vertical: 0.018),
@@ -82,7 +82,7 @@ class _HelpSupportHeader extends StatelessWidget {
           AppStrings.helpSupport,
           fontSize: context.sp(0.052),
           fontWeight: FontWeight.w400,
-          color: AppColors.textPrimary,
+          color: context.palette.textPrimary,
         ),
       ],
     );
@@ -101,7 +101,7 @@ class _QuickHelpCard extends StatelessWidget {
     return Container(
       padding: context.symmetricPadding(horizontal: 0.030, vertical: 0.014),
       decoration: BoxDecoration(
-        color: const Color(0xFFFCFAF3),
+        color: context.palette.tint(Color(0xFFFCFAF3)),
         borderRadius: BorderRadius.circular(10),
       ),
       child: Column(
@@ -112,7 +112,7 @@ class _QuickHelpCard extends StatelessWidget {
             width: context.wp(0.09),
             height: context.wp(0.09),
             decoration: BoxDecoration(
-              color: AppColors.white,
+              color: context.palette.surface,
               borderRadius: BorderRadius.circular(8),
             ),
             child: Center(
@@ -120,8 +120,8 @@ class _QuickHelpCard extends StatelessWidget {
                 item.iconPath,
                 width: context.wp(0.043),
                 height: context.wp(0.043),
-                colorFilter: const ColorFilter.mode(
-                  AppColors.textPrimary,
+                colorFilter: ColorFilter.mode(
+                  context.palette.textPrimary,
                   BlendMode.srcIn,
                 ),
               ),
@@ -140,7 +140,7 @@ class _QuickHelpCard extends StatelessWidget {
             item.subtitle,
             fontSize: context.sp(0.029),
             fontWeight: FontWeight.w400,
-            color: AppColors.textPrimary,
+            color: context.palette.textPrimary,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
@@ -161,9 +161,9 @@ class _ContactSupportTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: context.hp(0.09),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         border: Border(
-          bottom: BorderSide(color: AppColors.divider),
+          bottom: BorderSide(color: context.palette.divider),
         ),
       ),
       child: Row(
@@ -172,7 +172,7 @@ class _ContactSupportTile extends StatelessWidget {
             width: context.wp(0.09),
             height: context.wp(0.09),
             decoration: BoxDecoration(
-              color: AppColors.actionNavy,
+              color: context.palette.navyFill,
               borderRadius: BorderRadius.circular(7),
             ),
             child: Center(
@@ -202,7 +202,7 @@ class _ContactSupportTile extends StatelessWidget {
                 AppTextWidget(
                   item.subtitle,
                   fontSize: context.sp(0.034),
-                  color: AppColors.textPrimary,
+                  color: context.palette.textPrimary,
                 ),
               ],
             ),
@@ -210,7 +210,7 @@ class _ContactSupportTile extends StatelessWidget {
           Icon(
             Icons.chevron_right_rounded,
             size: context.wp(0.06),
-            color: AppColors.actionNavy,
+            color: context.palette.navy,
           ),
         ],
       ),
@@ -226,7 +226,7 @@ class _ReportIssueCard extends StatelessWidget {
     return Container(
       padding: context.symmetricPadding(horizontal: 0.034, vertical: 0.018),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFF4F4),
+        color: context.palette.tint(Color(0xFFFFF4F4)),
         borderRadius: BorderRadius.circular(10),
       ),
       child: Row(
@@ -235,7 +235,7 @@ class _ReportIssueCard extends StatelessWidget {
             width: context.wp(0.078),
             height: context.wp(0.078),
             decoration: BoxDecoration(
-              color: AppColors.white,
+              color: context.palette.surface,
               borderRadius: BorderRadius.circular(7),
             ),
             child: Center(

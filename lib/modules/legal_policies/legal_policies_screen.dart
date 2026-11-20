@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:gathera/constants/app_colors.dart';
 import 'package:gathera/constants/app_strings.dart';
 import 'package:gathera/extension/extension.dart';
 import 'package:gathera/modules/legal_policies/legal_policies_controller.dart';
@@ -13,7 +12,7 @@ class LegalPoliciesScreen extends GetView<LegalPoliciesController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: context.palette.background,
       body: SafeArea(
         child: Padding(
           padding: context.symmetricPadding(horizontal: 0.055, vertical: 0.018),
@@ -28,7 +27,7 @@ class LegalPoliciesScreen extends GetView<LegalPoliciesController> {
                     AppStrings.privacyPolicy,
                     fontSize: context.sp(0.052),
                     fontWeight: FontWeight.w600,
-                    color: AppColors.textPrimary,
+                    color: context.palette.textPrimary,
                   ),
                 ],
               ),
@@ -43,7 +42,7 @@ class LegalPoliciesScreen extends GetView<LegalPoliciesController> {
                         AppStrings.legalTerms,
                         fontSize: context.sp(0.043),
                         fontWeight: FontWeight.w600,
-                        color: AppColors.textPrimary,
+                        color: context.palette.textPrimary,
                       ),
                       SizedBox(height: context.hp(0.012)),
                       const _LegalParagraph(text: AppStrings.legalTermsBodyOne),
@@ -54,7 +53,7 @@ class LegalPoliciesScreen extends GetView<LegalPoliciesController> {
                         AppStrings.changesToServiceTerms,
                         fontSize: context.sp(0.039),
                         fontWeight: FontWeight.w600,
-                        color: AppColors.textPrimary,
+                        color: context.palette.textPrimary,
                       ),
                       SizedBox(height: context.hp(0.014)),
                       const _LegalParagraph(text: AppStrings.legalTermsBodyThree),
@@ -85,7 +84,7 @@ class _LegalParagraph extends StatelessWidget {
       text,
       fontSize: context.sp(0.039),
       fontWeight: FontWeight.w400,
-      color: AppColors.textSecondary,
+      color: context.palette.textSecondary,
       height: 1.42,
     );
   }

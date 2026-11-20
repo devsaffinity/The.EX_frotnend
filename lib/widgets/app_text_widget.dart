@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:gathera/constants/app_colors.dart';
 import 'package:gathera/constants/app_strings.dart';
+import 'package:gathera/extension/extension.dart';
 
 class AppTextWidget extends StatelessWidget {
   final String text;
   final double fontSize;
-  final Color color;
+  /// Defaults to the theme's primary text color.
+  final Color? color;
   final FontWeight fontWeight;
   final TextAlign textAlign;
   final double? height;
@@ -18,7 +19,7 @@ class AppTextWidget extends StatelessWidget {
     this.text, {
     super.key,
     this.fontSize = 14,
-    this.color = AppColors.textPrimary,
+    this.color,
     this.fontWeight = FontWeight.w400,
     this.textAlign = TextAlign.start,
     this.height,
@@ -34,6 +35,8 @@ class AppTextWidget extends StatelessWidget {
     final double adaptiveScale = (screenWidth / 390.0)
         .clamp(1.0, 1.08)
         .toDouble();
+
+    final Color color = this.color ?? context.palette.textPrimary;
 
     return Text(
       text,

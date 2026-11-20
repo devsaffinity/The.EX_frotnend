@@ -16,7 +16,7 @@ class TicketPurchaseScreen extends GetView<TicketPurchaseController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: context.palette.background,
       body: SafeArea(
         child: Padding(
           padding: context.symmetricPadding(horizontal: 0.05, vertical: 0.02),
@@ -87,9 +87,9 @@ class _TicketCard extends StatelessWidget {
       child: Container(
         padding: context.symmetricPadding(horizontal: 0.04, vertical: 0.02),
         decoration: BoxDecoration(
-          color: const Color(0xFFFFFDF8),
+          color: context.palette.tint(Color(0xFFFFFDF8)),
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: AppColors.border),
+          border: Border.all(color: context.palette.border),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -101,7 +101,7 @@ class _TicketCard extends StatelessWidget {
                     ticket.name,
                     fontSize: context.sp(0.04),
                     fontWeight: FontWeight.w700,
-                    color: AppColors.textPrimary,
+                    color: context.palette.textPrimary,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -113,14 +113,14 @@ class _TicketCard extends StatelessWidget {
                       vertical: context.hp(0.004),
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.softCream,
+                      color: context.palette.tint(AppColors.softCream),
                       borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: AppColors.border),
+                      border: Border.all(color: context.palette.border),
                     ),
                     child: AppTextWidget(
                       ticket.type,
                       fontSize: context.sp(0.026),
-                      color: AppColors.textPrimary,
+                      color: context.palette.textPrimary,
                     ),
                   ),
               ],
@@ -134,7 +134,7 @@ class _TicketCard extends StatelessWidget {
                       : Money.format(ticket.price, ticket.currency),
                   fontSize: context.sp(0.042),
                   fontWeight: FontWeight.w700,
-                  color: AppColors.textPrimary,
+                  color: context.palette.textPrimary,
                 ),
                 const Spacer(),
                 _AvailabilityPill(soldOut: soldOut, ticket: ticket),

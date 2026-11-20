@@ -14,7 +14,7 @@ class PaywallScreen extends GetView<PaywallController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: context.palette.background,
       body: SafeArea(
         child: Padding(
           padding: context.symmetricPadding(horizontal: 0.055, vertical: 0.018),
@@ -34,9 +34,9 @@ class PaywallScreen extends GetView<PaywallController> {
                       child: Container(
                         width: context.wp(0.2),
                         height: context.wp(0.2),
-                        decoration: const BoxDecoration(
+                        decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: AppColors.actionNavy,
+                          color: context.palette.navyFill,
                         ),
                         child: Icon(
                           Icons.workspace_premium_rounded,
@@ -50,14 +50,14 @@ class PaywallScreen extends GetView<PaywallController> {
                       AppStrings.unlockContentLibrary,
                       fontSize: context.sp(0.058),
                       fontWeight: FontWeight.w700,
-                      color: AppColors.textPrimary,
+                      color: context.palette.textPrimary,
                       textAlign: TextAlign.center,
                     ),
                     SizedBox(height: context.hp(0.008)),
                     AppTextWidget(
                       AppStrings.paywallSubtitle,
                       fontSize: context.sp(0.032),
-                      color: AppColors.textSecondary,
+                      color: context.palette.textSecondary,
                       textAlign: TextAlign.center,
                     ),
                     SizedBox(height: context.hp(0.028)),
@@ -71,9 +71,9 @@ class PaywallScreen extends GetView<PaywallController> {
                           padding: EdgeInsets.symmetric(
                             vertical: context.hp(0.04),
                           ),
-                          child: const Center(
+                          child: Center(
                             child: CircularProgressIndicator(
-                              color: AppColors.primary,
+                              color: context.palette.primary,
                             ),
                           ),
                         );
@@ -86,7 +86,7 @@ class PaywallScreen extends GetView<PaywallController> {
                           child: AppTextWidget(
                             AppStrings.plansUnavailable,
                             fontSize: context.sp(0.032),
-                            color: AppColors.textSecondary,
+                            color: context.palette.textSecondary,
                             textAlign: TextAlign.center,
                           ),
                         );
@@ -121,8 +121,8 @@ class PaywallScreen extends GetView<PaywallController> {
                             ? null
                             : controller.subscribe,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.actionNavy,
-                          disabledBackgroundColor: AppColors.actionNavy
+                          backgroundColor: context.palette.navyFill,
+                          disabledBackgroundColor: context.palette.navyFill
                               .withValues(alpha: 0.5),
                           elevation: 0,
                           shape: RoundedRectangleBorder(
@@ -157,7 +157,7 @@ class PaywallScreen extends GetView<PaywallController> {
                         AppStrings.restorePurchases,
                         fontSize: context.sp(0.032),
                         fontWeight: FontWeight.w500,
-                        color: AppColors.textSecondary,
+                        color: context.palette.textSecondary,
                       ),
                     ),
                   ],
@@ -192,7 +192,7 @@ class _Feature extends StatelessWidget {
             child: AppTextWidget(
               text,
               fontSize: context.sp(0.033),
-              color: AppColors.textPrimary,
+              color: context.palette.textPrimary,
             ),
           ),
         ],
@@ -225,10 +225,10 @@ class _PlanOption extends StatelessWidget {
         margin: EdgeInsets.only(bottom: context.hp(0.014)),
         padding: context.symmetricPadding(horizontal: 0.04, vertical: 0.02),
         decoration: BoxDecoration(
-          color: const Color(0xFFFFFDF8),
+          color: context.palette.tint(Color(0xFFFFFDF8)),
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
-            color: selected ? AppColors.actionNavy : AppColors.border,
+            color: selected ? context.palette.navy : context.palette.border,
             width: selected ? 1.6 : 1,
           ),
         ),
@@ -239,7 +239,7 @@ class _PlanOption extends StatelessWidget {
                   ? Icons.radio_button_checked_rounded
                   : Icons.radio_button_unchecked_rounded,
               size: context.wp(0.055),
-              color: selected ? AppColors.actionNavy : AppColors.textSecondary,
+              color: selected ? context.palette.navy : context.palette.textSecondary,
             ),
             SizedBox(width: context.wp(0.03)),
             Expanded(
@@ -250,7 +250,7 @@ class _PlanOption extends StatelessWidget {
                     title,
                     fontSize: context.sp(0.037),
                     fontWeight: FontWeight.w600,
-                    color: AppColors.textPrimary,
+                    color: context.palette.textPrimary,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -258,7 +258,7 @@ class _PlanOption extends StatelessWidget {
                   AppTextWidget(
                     subtitle,
                     fontSize: context.sp(0.028),
-                    color: AppColors.textSecondary,
+                    color: context.palette.textSecondary,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -270,7 +270,7 @@ class _PlanOption extends StatelessWidget {
               price,
               fontSize: context.sp(0.042),
               fontWeight: FontWeight.w700,
-              color: AppColors.textPrimary,
+              color: context.palette.textPrimary,
             ),
           ],
         ),

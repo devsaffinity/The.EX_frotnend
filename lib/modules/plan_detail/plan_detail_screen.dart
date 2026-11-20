@@ -13,7 +13,7 @@ class PlanDetailScreen extends GetView<PlanDetailController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: context.palette.background,
       body: SafeArea(
         child: Padding(
           padding: context.symmetricPadding(horizontal: 0.045, vertical: 0.02),
@@ -26,14 +26,14 @@ class PlanDetailScreen extends GetView<PlanDetailController> {
                 controller.plan.title,
                 fontSize: context.sp(0.055),
                 fontWeight: FontWeight.w600,
-                color: AppColors.textPrimary,
+                color: context.palette.textPrimary,
               ),
               SizedBox(height: context.hp(0.012)),
               AppTextWidget(
                 AppStrings.monthlyPlanDescription,
                 fontSize: context.sp(0.034),
                 fontWeight: FontWeight.w400,
-                color: AppColors.textPrimary,
+                color: context.palette.textPrimary,
                 height: 1.4,
               ),
               SizedBox(height: context.hp(0.028)),
@@ -43,10 +43,10 @@ class PlanDetailScreen extends GetView<PlanDetailController> {
                   horizontal: context.wp(0.03),
                   vertical: context.hp(0.018),
                 ),
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   border: Border(
-                    top: BorderSide(color: AppColors.border),
-                    bottom: BorderSide(color: AppColors.border),
+                    top: BorderSide(color: context.palette.border),
+                    bottom: BorderSide(color: context.palette.border),
                   ),
                 ),
                 child: Row(
@@ -62,7 +62,7 @@ class PlanDetailScreen extends GetView<PlanDetailController> {
                       text: TextSpan(
                         style: TextStyle(
                           fontFamily: AppStrings.fontFamily,
-                          color: AppColors.textPrimary,
+                          color: context.palette.textPrimary,
                         ),
                         children: <TextSpan>[
                           TextSpan(
@@ -116,7 +116,7 @@ class PlanDetailScreen extends GetView<PlanDetailController> {
                               controller.renewalNote,
                               fontSize: context.sp(0.032),
                               fontWeight: FontWeight.w400,
-                              color: AppColors.textPrimary,
+                              color: context.palette.textPrimary,
                             ),
                             if (controller.offerText != null) ...<Widget>[
                               SizedBox(height: context.hp(0.006)),
@@ -156,7 +156,7 @@ class PlanDetailScreen extends GetView<PlanDetailController> {
                             controller.benefits[index],
                             fontSize: context.sp(0.036),
                             fontWeight: FontWeight.w400,
-                            color: AppColors.textPrimary,
+                            color: context.palette.textPrimary,
                             height: 1.3,
                           ),
                         ),
@@ -174,8 +174,8 @@ class PlanDetailScreen extends GetView<PlanDetailController> {
                         ? null
                         : controller.onProceedToPaymentTap,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.actionNavy,
-                      disabledBackgroundColor: AppColors.actionNavy.withValues(
+                      backgroundColor: context.palette.navyFill,
+                      disabledBackgroundColor: context.palette.navyFill.withValues(
                         alpha: 0.5,
                       ),
                       elevation: 0,
@@ -210,7 +210,7 @@ class PlanDetailScreen extends GetView<PlanDetailController> {
                 AppStrings.autoRenewNotice,
                 fontSize: context.sp(0.024),
                 fontWeight: FontWeight.w400,
-                color: AppColors.textSecondary,
+                color: context.palette.textSecondary,
                 textAlign: TextAlign.center,
               ),
               SizedBox(height: context.hp(0.008)),
@@ -223,14 +223,14 @@ class PlanDetailScreen extends GetView<PlanDetailController> {
                       AppStrings.termsOfUse,
                       fontSize: context.sp(0.026),
                       fontWeight: FontWeight.w500,
-                      color: AppColors.actionNavy,
+                      color: context.palette.navy,
                       decoration: TextDecoration.underline,
                     ),
                   ),
                   AppTextWidget(
                     '  ·  ',
                     fontSize: context.sp(0.026),
-                    color: AppColors.textSecondary,
+                    color: context.palette.textSecondary,
                   ),
                   GestureDetector(
                     onTap: controller.openLegal,
@@ -238,7 +238,7 @@ class PlanDetailScreen extends GetView<PlanDetailController> {
                       AppStrings.privacyPolicyLink,
                       fontSize: context.sp(0.026),
                       fontWeight: FontWeight.w500,
-                      color: AppColors.actionNavy,
+                      color: context.palette.navy,
                       decoration: TextDecoration.underline,
                     ),
                   ),
@@ -265,7 +265,7 @@ class _HeaderRow extends StatelessWidget {
           AppStrings.planDetail,
           fontSize: context.sp(0.047),
           fontWeight: FontWeight.w500,
-          color: AppColors.textPrimary,
+          color: context.palette.textPrimary,
         ),
         const Spacer(),
       ],

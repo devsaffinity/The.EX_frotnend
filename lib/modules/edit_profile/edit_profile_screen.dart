@@ -17,7 +17,7 @@ class EditProfileScreen extends GetView<EditProfileController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: context.palette.background,
       body: SafeArea(
         child: Padding(
           padding: context.symmetricPadding(horizontal: 0.055, vertical: 0.02),
@@ -34,15 +34,15 @@ class EditProfileScreen extends GetView<EditProfileController> {
                       height: context.wp(0.08),
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        border: Border.all(color: AppColors.bg_color),
+                        border: Border.all(color: context.palette.navy),
                       ),
                       child: Center(
                         child: SvgPicture.asset(
                           AppAssets.backArrow,
                           width: context.wp(0.033),
                           height: context.wp(0.033),
-                          colorFilter: const ColorFilter.mode(
-                            AppColors.bg_color,
+                          colorFilter: ColorFilter.mode(
+                            context.palette.navy,
                             BlendMode.srcIn,
                           ),
                         ),
@@ -81,8 +81,8 @@ class EditProfileScreen extends GetView<EditProfileController> {
                           imageUrl: controller.photoUrl.value,
                           size: size,
                           placeholderIcon: Icons.person,
-                          backgroundColor: AppColors.whiteSoft,
-                          textColor: AppColors.textSecondary,
+                          backgroundColor: context.palette.surfaceSoft,
+                          textColor: context.palette.textSecondary,
                         );
                       }),
                       Positioned(
@@ -91,14 +91,14 @@ class EditProfileScreen extends GetView<EditProfileController> {
                         child: Container(
                           width: context.wp(0.04),
                           height: context.wp(0.04),
-                          decoration: const BoxDecoration(
+                          decoration: BoxDecoration(
                             shape: BoxShape.circle,
-                            color: AppColors.white,
+                            color: context.palette.surface,
                           ),
                           child: Icon(
                             Icons.edit_square,
                             size: context.wp(0.034),
-                            color: AppColors.textPrimary,
+                            color: context.palette.textPrimary,
                           ),
                         ),
                       ),
@@ -133,8 +133,8 @@ class EditProfileScreen extends GetView<EditProfileController> {
                         ? null
                         : controller.save,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.bg_color,
-                      disabledBackgroundColor: AppColors.bg_color,
+                      backgroundColor: context.palette.navyFill,
+                      disabledBackgroundColor: context.palette.navyFill,
                       elevation: 0,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(28),
@@ -196,11 +196,11 @@ class _EditField extends StatelessWidget {
           style: TextStyle(
             fontFamily: AppStrings.fontFamily,
             fontSize: context.sp(0.028),
-            color: AppColors.textPrimary,
+            color: context.palette.textPrimary,
           ),
           decoration: InputDecoration(
             filled: true,
-            fillColor: AppColors.whiteSoft,
+            fillColor: context.palette.surfaceSoft,
             isDense: true,
             contentPadding: EdgeInsets.symmetric(
               horizontal: context.wp(0.035),

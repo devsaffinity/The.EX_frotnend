@@ -14,7 +14,7 @@ class NotificationSettingsScreen extends GetView<NotificationSettingsController>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: context.palette.background,
       body: SafeArea(
         child: Padding(
           padding: context.symmetricPadding(horizontal: 0.055, vertical: 0.018),
@@ -29,7 +29,7 @@ class NotificationSettingsScreen extends GetView<NotificationSettingsController>
                     AppStrings.notificationSettings,
                     fontSize: context.sp(0.05),
                     fontWeight: FontWeight.w600,
-                    color: AppColors.textPrimary,
+                    color: context.palette.textPrimary,
                   ),
                 ],
               ),
@@ -43,7 +43,7 @@ class NotificationSettingsScreen extends GetView<NotificationSettingsController>
                       return Divider(
                         height: context.hp(0.032),
                         thickness: 1,
-                        color: AppColors.divider,
+                        color: context.palette.divider,
                       );
                     },
                     itemBuilder: (BuildContext context, int index) {
@@ -86,21 +86,21 @@ class _NotificationSettingTile extends StatelessWidget {
                 item.groupTitle,
                 fontSize: context.sp(0.033),
                 fontWeight: FontWeight.w400,
-                color: AppColors.textSecondary,
+                color: context.palette.textSecondary,
               ),
               SizedBox(height: context.hp(0.012)),
               AppTextWidget(
                 item.title,
                 fontSize: context.sp(0.043),
                 fontWeight: FontWeight.w600,
-                color: AppColors.textPrimary,
+                color: context.palette.textPrimary,
               ),
               SizedBox(height: context.hp(0.006)),
               AppTextWidget(
                 item.subtitle,
                 fontSize: context.sp(0.03),
                 fontWeight: FontWeight.w400,
-                color: AppColors.textSecondary,
+                color: context.palette.textSecondary,
                 height: 1.32,
               ),
             ],
@@ -113,9 +113,9 @@ class _NotificationSettingTile extends StatelessWidget {
             value: item.isEnabled,
             onChanged: onChanged,
             activeThumbColor: AppColors.bg_color,
-            activeTrackColor: const Color(0xFFE9E9E9),
+            activeTrackColor: context.palette.tint(Color(0xFFE9E9E9)),
             inactiveThumbColor: AppColors.white,
-            inactiveTrackColor: const Color(0xFFE9E9E9),
+            inactiveTrackColor: context.palette.tint(Color(0xFFE9E9E9)),
             materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
           ),
         ),

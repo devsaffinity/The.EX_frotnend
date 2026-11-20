@@ -14,7 +14,7 @@ class SubscriptionScreen extends GetView<SubscriptionController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: context.palette.background,
       body: SafeArea(
         child: Padding(
           padding: context.symmetricPadding(horizontal: 0.05, vertical: 0.02),
@@ -26,9 +26,9 @@ class SubscriptionScreen extends GetView<SubscriptionController> {
               Expanded(
                 child: Obx(() {
                   if (controller.isLoading.value) {
-                    return const Center(
+                    return Center(
                       child: CircularProgressIndicator(
-                        color: AppColors.actionNavy,
+                        color: context.palette.navy,
                       ),
                     );
                   }
@@ -62,7 +62,7 @@ class SubscriptionScreen extends GetView<SubscriptionController> {
                       child: OutlinedButton(
                         onPressed: controller.onManageTap,
                         style: OutlinedButton.styleFrom(
-                          side: const BorderSide(color: AppColors.actionNavy),
+                          side: BorderSide(color: context.palette.navy),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(30),
                           ),
@@ -74,7 +74,7 @@ class SubscriptionScreen extends GetView<SubscriptionController> {
                           AppStrings.manageSubscription,
                           fontSize: context.sp(0.037),
                           fontWeight: FontWeight.w400,
-                          color: AppColors.actionNavy,
+                          color: context.palette.navy,
                         ),
                       ),
                     ),
@@ -83,7 +83,7 @@ class SubscriptionScreen extends GetView<SubscriptionController> {
                       child: ElevatedButton(
                         onPressed: controller.onViewPlansTap,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.actionNavy,
+                          backgroundColor: context.palette.navyFill,
                           elevation: 0,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(30),
@@ -166,14 +166,14 @@ class _PlanOverviewCard extends GetView<SubscriptionController> {
                     vertical: context.hp(0.005),
                   ),
                   decoration: BoxDecoration(
-                    color: AppColors.white.withValues(alpha: 0.95),
+                    color: context.palette.surface.withValues(alpha: 0.95),
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: AppTextWidget(
                     AppStrings.currentPlan,
                     fontSize: context.sp(0.025),
                     fontWeight: FontWeight.w400,
-                    color: AppColors.textPrimary,
+                    color: context.palette.textPrimary,
                   ),
                 ),
               ),
@@ -220,7 +220,7 @@ class _PlanOverviewCard extends GetView<SubscriptionController> {
           Container(
             width: double.infinity,
             height: 1,
-            color: AppColors.white.withValues(alpha: 0.45),
+            color: context.palette.surface.withValues(alpha: 0.45),
           ),
           SizedBox(height: context.hp(0.024)),
           Row(
@@ -293,14 +293,14 @@ class _NoSubscriptionState extends StatelessWidget {
           Container(
             width: context.wp(0.2),
             height: context.wp(0.2),
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: AppColors.softCream,
+              color: context.palette.tint(AppColors.softCream),
             ),
             child: Icon(
               Icons.workspace_premium_outlined,
               size: context.wp(0.1),
-              color: AppColors.actionNavy,
+              color: context.palette.navy,
             ),
           ),
           SizedBox(height: context.hp(0.024)),
@@ -308,7 +308,7 @@ class _NoSubscriptionState extends StatelessWidget {
             AppStrings.noSubscriptionTitle,
             fontSize: context.sp(0.046),
             fontWeight: FontWeight.w600,
-            color: AppColors.textPrimary,
+            color: context.palette.textPrimary,
             textAlign: TextAlign.center,
           ),
           SizedBox(height: context.hp(0.01)),
@@ -317,7 +317,7 @@ class _NoSubscriptionState extends StatelessWidget {
             child: AppTextWidget(
               AppStrings.noSubscriptionBody,
               fontSize: context.sp(0.032),
-              color: AppColors.textSecondary,
+              color: context.palette.textSecondary,
               textAlign: TextAlign.center,
               height: 1.4,
             ),
@@ -341,7 +341,7 @@ class _PrimaryButton extends StatelessWidget {
       child: ElevatedButton(
         onPressed: onTap,
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.actionNavy,
+          backgroundColor: context.palette.navyFill,
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(30),
@@ -371,7 +371,7 @@ class _BenefitsCard extends StatelessWidget {
         vertical: context.hp(0.018),
       ),
       decoration: BoxDecoration(
-        color: AppColors.softCream,
+        color: context.palette.tint(AppColors.softCream),
         borderRadius: BorderRadius.circular(10),
       ),
       child: Column(
@@ -403,7 +403,7 @@ class _CardTitle extends StatelessWidget {
       title,
       fontSize: context.sp(0.027),
       fontWeight: FontWeight.w400,
-      color: AppColors.textPrimary,
+      color: context.palette.textPrimary,
     );
   }
 }
@@ -437,7 +437,7 @@ class _BenefitRow extends StatelessWidget {
             text,
             fontSize: context.sp(0.04),
             fontWeight: FontWeight.w400,
-            color: AppColors.textPrimary,
+            color: context.palette.textPrimary,
           ),
         ),
       ],

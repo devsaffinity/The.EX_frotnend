@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:gathera/constants/app_colors.dart';
+import 'package:gathera/constants/app_palette.dart';
 import 'package:gathera/data/firestore_service.dart';
 import 'package:gathera/data/models/content_doc.dart';
 import 'package:get/get.dart';
@@ -94,7 +95,7 @@ class ContentDetailController extends GetxController {
       error ? 'Error' : 'Content',
       message,
       snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: error ? AppColors.softCoral : AppColors.actionNavy,
+      backgroundColor: error ? AppColors.softCoral : AppPalette.current.navyFill,
       colorText: AppColors.white,
       margin: const EdgeInsets.all(16),
     );

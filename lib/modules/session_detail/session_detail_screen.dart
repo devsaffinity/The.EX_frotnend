@@ -17,7 +17,7 @@ class SessionDetailScreen extends GetView<SessionDetailController> {
     final session = controller.session;
 
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: context.palette.background,
       body: SafeArea(
         child: Padding(
           padding: context.symmetricPadding(horizontal: 0.05, vertical: 0.018),
@@ -49,7 +49,7 @@ class SessionDetailScreen extends GetView<SessionDetailController> {
                         context.hp(0.02),
                       ),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFEFBF4),
+                        color: context.palette.tint(Color(0xFFFEFBF4)),
                         borderRadius: BorderRadius.circular(16),
                       ),
                       child: Stack(
@@ -79,7 +79,7 @@ class SessionDetailScreen extends GetView<SessionDetailController> {
                                   vertical: context.hp(0.0065),
                                 ),
                                 decoration: BoxDecoration(
-                                  color: AppColors.actionNavy,
+                                  color: context.palette.navyFill,
                                   borderRadius: BorderRadius.circular(20),
                                 ),
                                 child: Row(
@@ -160,14 +160,14 @@ class SessionDetailScreen extends GetView<SessionDetailController> {
                     AppTextWidget(
                       session.description,
                       fontSize: context.sp(0.03),
-                      color: AppColors.textPrimary,
+                      color: context.palette.textPrimary,
                       height: 1.48,
                     ),
                     SizedBox(height: context.hp(0.018)),
                     AppTextWidget(
                       session.descriptionTwo,
                       fontSize: context.sp(0.03),
-                      color: AppColors.textPrimary,
+                      color: context.palette.textPrimary,
                       height: 1.48,
                     ),
                     SizedBox(height: context.hp(0.028)),
@@ -186,7 +186,7 @@ class SessionDetailScreen extends GetView<SessionDetailController> {
                             AppStrings.viewProfile,
                             fontSize: context.sp(0.028),
                             fontWeight: FontWeight.w500,
-                            color: AppColors.actionNavy,
+                            color: context.palette.navy,
                           ),
                         ),
                       ],
@@ -218,7 +218,7 @@ class SessionDetailScreen extends GetView<SessionDetailController> {
                                   AppTextWidget(
                                     session.speakerRole,
                                     fontSize: context.sp(0.0275),
-                                    color: AppColors.textSecondary,
+                                    color: context.palette.textSecondary,
                                   ),
                                 ],
                               ),
@@ -237,10 +237,10 @@ class SessionDetailScreen extends GetView<SessionDetailController> {
                       () => OutlinedButton.icon(
                         onPressed: controller.toggleFavorite,
                         style: OutlinedButton.styleFrom(
-                          side: const BorderSide(color: AppColors.actionNavy),
+                          side: BorderSide(color: context.palette.navy),
                           backgroundColor: controller.isFavorite.value
-                              ? AppColors.softCream
-                              : AppColors.white,
+                              ? context.palette.tint(AppColors.softCream)
+                              : context.palette.surface,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(30),
                           ),
@@ -253,7 +253,7 @@ class SessionDetailScreen extends GetView<SessionDetailController> {
                           size: context.wp(0.045),
                           color: controller.isFavorite.value
                               ? AppColors.softCoral
-                              : AppColors.actionNavy,
+                              : context.palette.navy,
                         ),
                         label: AppTextWidget(
                           controller.isFavorite.value
@@ -261,7 +261,7 @@ class SessionDetailScreen extends GetView<SessionDetailController> {
                               : AppStrings.addToFavorite,
                           fontSize: context.sp(0.03),
                           fontWeight: FontWeight.w500,
-                          color: AppColors.actionNavy,
+                          color: context.palette.navy,
                         ),
                       ),
                     ),
@@ -271,7 +271,7 @@ class SessionDetailScreen extends GetView<SessionDetailController> {
                     child: ElevatedButton(
                       onPressed: () => _openReminderDialog(context),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.actionNavy,
+                        backgroundColor: context.palette.navyFill,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(30),
                         ),
@@ -352,7 +352,7 @@ class _ReminderDialogState extends State<_ReminderDialog> {
   Widget build(BuildContext context) {
     final bool ready = _date != null && _time != null;
     return AlertDialog(
-      backgroundColor: AppColors.white,
+      backgroundColor: context.palette.surface,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       title: AppTextWidget(
         AppStrings.setAReminder,
@@ -383,7 +383,7 @@ class _ReminderDialogState extends State<_ReminderDialog> {
           child: AppTextWidget(
             AppStrings.cancel,
             fontSize: context.sp(0.032),
-            color: AppColors.textSecondary,
+            color: context.palette.textSecondary,
           ),
         ),
         ElevatedButton(
@@ -399,7 +399,7 @@ class _ReminderDialogState extends State<_ReminderDialog> {
                 )
               : null,
           style: ElevatedButton.styleFrom(
-            backgroundColor: AppColors.actionNavy,
+            backgroundColor: context.palette.navyFill,
             disabledBackgroundColor: AppColors.softText,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(24),
@@ -440,24 +440,24 @@ class _ReminderRow extends StatelessWidget {
           vertical: context.hp(0.014),
         ),
         decoration: BoxDecoration(
-          color: AppColors.whiteSoft,
+          color: context.palette.surfaceSoft,
           borderRadius: BorderRadius.circular(10),
         ),
         child: Row(
           children: <Widget>[
-            Icon(icon, size: context.wp(0.045), color: AppColors.actionNavy),
+            Icon(icon, size: context.wp(0.045), color: context.palette.navy),
             SizedBox(width: context.wp(0.03)),
             AppTextWidget(
               label,
               fontSize: context.sp(0.03),
-              color: AppColors.textSecondary,
+              color: context.palette.textSecondary,
             ),
             const Spacer(),
             AppTextWidget(
               value,
               fontSize: context.sp(0.03),
               fontWeight: FontWeight.w500,
-              color: AppColors.textPrimary,
+              color: context.palette.textPrimary,
             ),
           ],
         ),
@@ -481,16 +481,16 @@ class _CircleBackButton extends StatelessWidget {
         height: context.wp(0.102),
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: AppColors.white,
-          border: Border.all(color: AppColors.primary),
+          color: context.palette.surface,
+          border: Border.all(color: context.palette.primary),
         ),
         child: Center(
           child: SvgPicture.asset(
             AppAssets.backArrow,
             width: context.wp(0.04),
             height: context.wp(0.04),
-            colorFilter: const ColorFilter.mode(
-              AppColors.primary,
+            colorFilter: ColorFilter.mode(
+              context.palette.primary,
               BlendMode.srcIn,
             ),
           ),
@@ -515,13 +515,13 @@ class _ShareButton extends StatelessWidget {
         height: context.wp(0.102),
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: AppColors.white,
-          border: Border.all(color: AppColors.primary),
+          color: context.palette.surface,
+          border: Border.all(color: context.palette.primary),
         ),
         child: Icon(
           Icons.share_outlined,
           size: context.wp(0.048),
-          color: AppColors.primary,
+          color: context.palette.primary,
         ),
       ),
     );
@@ -539,12 +539,12 @@ class _MetaItem extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        Icon(icon, size: context.wp(0.036), color: AppColors.primary),
+        Icon(icon, size: context.wp(0.036), color: context.palette.primary),
         SizedBox(width: context.wp(0.012)),
         AppTextWidget(
           text,
           fontSize: context.sp(0.0285),
-          color: AppColors.textPrimary,
+          color: context.palette.textPrimary,
         ),
       ],
     );
@@ -563,7 +563,7 @@ class _CardBubble extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: const Color(0xFFF3E2DB).withValues(alpha: 0.9),
+        color: context.palette.tint(Color(0xFFF3E2DB)).withValues(alpha: 0.9),
       ),
     );
   }

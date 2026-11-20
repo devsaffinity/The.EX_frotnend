@@ -1,6 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:gathera/constants/app_palette.dart';
 
 extension Builddd on BuildContext {
+  /// Colors for the active theme (light or dark). Falls back to the light
+  /// palette if the theme carries no [AppPalette].
+  AppPalette get palette =>
+      Theme.of(this).extension<AppPalette>() ?? AppPalette.light;
+
   Size get size => MediaQuery.sizeOf(this);
 
   double get screenHeight => size.height;

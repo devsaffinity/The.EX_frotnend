@@ -16,7 +16,7 @@ class SavedContentScreen extends GetView<SavedContentController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: context.palette.background,
       body: SafeArea(
         child: Padding(
           padding: context.symmetricPadding(horizontal: 0.055, vertical: 0.018),
@@ -37,9 +37,9 @@ class SavedContentScreen extends GetView<SavedContentController> {
               Expanded(
                 child: Obx(() {
                   if (controller.isLoading.value) {
-                    return const Center(
+                    return Center(
                       child: CircularProgressIndicator(
-                        color: AppColors.primary,
+                        color: context.palette.primary,
                       ),
                     );
                   }
@@ -48,7 +48,7 @@ class SavedContentScreen extends GetView<SavedContentController> {
                       child: AppTextWidget(
                         AppStrings.noSavedContentYet,
                         fontSize: context.sp(0.032),
-                        color: AppColors.textSecondary,
+                        color: context.palette.textSecondary,
                       ),
                     );
                   }
@@ -89,18 +89,18 @@ class _SavedContentCard extends StatelessWidget {
       child: Container(
         padding: context.symmetricPadding(horizontal: 0.04, vertical: 0.02),
         decoration: BoxDecoration(
-          color: const Color(0xFFFCFAF3),
+          color: context.palette.tint(Color(0xFFFCFAF3)),
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: AppColors.border),
+          border: Border.all(color: context.palette.border),
         ),
         child: Row(
           children: <Widget>[
             Container(
               width: context.wp(0.11),
               height: context.wp(0.11),
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: AppColors.actionNavy,
+                color: context.palette.navyFill,
               ),
               child: Center(
                 child: SvgPicture.asset(
@@ -123,7 +123,7 @@ class _SavedContentCard extends StatelessWidget {
                     item.title,
                     fontSize: context.sp(0.037),
                     fontWeight: FontWeight.w600,
-                    color: AppColors.textPrimary,
+                    color: context.palette.textPrimary,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -132,7 +132,7 @@ class _SavedContentCard extends StatelessWidget {
                     AppTextWidget(
                       '${AppStrings.byAuthor} ${item.speaker}',
                       fontSize: context.sp(0.03),
-                      color: AppColors.textSecondary,
+                      color: context.palette.textSecondary,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -143,7 +143,7 @@ class _SavedContentCard extends StatelessWidget {
             Icon(
               Icons.bookmark,
               size: context.wp(0.045),
-              color: AppColors.actionNavy,
+              color: context.palette.navy,
             ),
           ],
         ),

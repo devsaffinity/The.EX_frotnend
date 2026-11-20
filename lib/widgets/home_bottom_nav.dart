@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:gathera/constants/app_colors.dart';
+import 'package:gathera/constants/app_palette.dart';
 import 'package:gathera/extension/extension.dart';
 import 'package:gathera/widgets/app_text_widget.dart';
 
@@ -18,6 +18,7 @@ class HomeBottomNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppPalette palette = context.palette;
     return Container(
       padding: EdgeInsets.fromLTRB(
         context.wp(0.025),
@@ -25,14 +26,14 @@ class HomeBottomNav extends StatelessWidget {
         context.wp(0.025),
         context.hp(0.01),
       ),
-      decoration: const BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      decoration: BoxDecoration(
+        color: palette.surface,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
         boxShadow: <BoxShadow>[
           BoxShadow(
-            color: Color(0x0F101840),
+            color: palette.shadow,
             blurRadius: 16,
-            offset: Offset(0, -4),
+            offset: const Offset(0, -4),
           ),
         ],
       ),
@@ -57,9 +58,7 @@ class HomeBottomNav extends StatelessWidget {
                         width: context.wp(0.04),
                         height: context.wp(0.04),
                         colorFilter: ColorFilter.mode(
-                          isSelected
-                              ? AppColors.actionNavy
-                              : const Color(0xFFC8CCD2),
+                          isSelected ? palette.accent : palette.navInactive,
                           BlendMode.srcIn,
                         ),
                       ),
@@ -70,9 +69,7 @@ class HomeBottomNav extends StatelessWidget {
                         fontWeight: isSelected
                             ? FontWeight.w500
                             : FontWeight.w400,
-                        color: isSelected
-                            ? AppColors.actionNavy
-                            : const Color(0xFFC8CCD2),
+                        color: isSelected ? palette.accent : palette.navInactive,
                         textAlign: TextAlign.center,
                       ),
                     ],

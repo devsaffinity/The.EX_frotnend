@@ -18,7 +18,7 @@ class CommunityScreen extends GetView<CommunityController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: context.palette.background,
       bottomNavigationBar: Obx(
         () => HomeBottomNav(
           currentIndex: controller.currentNavIndex.value,
@@ -68,13 +68,13 @@ class CommunityScreen extends GetView<CommunityController> {
                         AppTextWidget(
                           AppStrings.communitySubtitle,
                           fontSize: context.sp(0.032),
-                          color: AppColors.textSecondary,
+                          color: context.palette.textSecondary,
                         ),
                       ],
                     ),
                   ),
                   PopupMenuButton<String>(
-                    color: AppColors.white,
+                    color: context.palette.surface,
                     elevation: 8,
                     padding: EdgeInsets.zero,
                     shape: RoundedRectangleBorder(
@@ -89,7 +89,7 @@ class CommunityScreen extends GetView<CommunityController> {
                             child: AppTextWidget(
                               AppStrings.newCommunity,
                               fontSize: context.sp(0.031),
-                              color: AppColors.textPrimary,
+                              color: context.palette.textPrimary,
                             ),
                           ),
                           PopupMenuItem<String>(
@@ -97,7 +97,7 @@ class CommunityScreen extends GetView<CommunityController> {
                             child: AppTextWidget(
                               AppStrings.pinned,
                               fontSize: context.sp(0.031),
-                              color: AppColors.textPrimary,
+                              color: context.palette.textPrimary,
                             ),
                           ),
                           PopupMenuItem<String>(
@@ -105,7 +105,7 @@ class CommunityScreen extends GetView<CommunityController> {
                             child: AppTextWidget(
                               AppStrings.readAll,
                               fontSize: context.sp(0.031),
-                              color: AppColors.textPrimary,
+                              color: context.palette.textPrimary,
                             ),
                           ),
                           PopupMenuItem<String>(
@@ -113,7 +113,7 @@ class CommunityScreen extends GetView<CommunityController> {
                             child: AppTextWidget(
                               AppStrings.blocked,
                               fontSize: context.sp(0.031),
-                              color: AppColors.textPrimary,
+                              color: context.palette.textPrimary,
                             ),
                           ),
                         ],
@@ -184,7 +184,7 @@ class _CommunityHeaderCard extends StatelessWidget {
       height: context.hp(0.108),
       padding: EdgeInsets.only(left: context.wp(0.045)),
       decoration: BoxDecoration(
-        color: const Color(0xFFFEFBF4),
+        color: context.palette.tint(Color(0xFFFEFBF4)),
         borderRadius: BorderRadius.circular(14),
       ),
       clipBehavior: Clip.hardEdge,
@@ -249,14 +249,14 @@ class _CommunityHeaderCard extends StatelessWidget {
                             Icon(
                               Icons.people_alt_rounded,
                               size: context.wp(0.034),
-                              color: AppColors.actionNavy,
+                              color: context.palette.navy,
                             ),
                             SizedBox(width: context.wp(0.009)),
                             AppTextWidget(
                               AppStrings.membersCount,
                               fontSize: context.sp(0.027),
                               fontWeight: FontWeight.w400,
-                              color: AppColors.textPrimary,
+                              color: context.palette.textPrimary,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                             ),
@@ -264,7 +264,7 @@ class _CommunityHeaderCard extends StatelessWidget {
                             Icon(
                               Icons.access_time_filled_rounded,
                               size: context.wp(0.033),
-                              color: AppColors.actionNavy,
+                              color: context.palette.navy,
                             ),
                             SizedBox(width: context.wp(0.009)),
                             Flexible(
@@ -272,7 +272,7 @@ class _CommunityHeaderCard extends StatelessWidget {
                                 AppStrings.establishedDate,
                                 fontSize: context.sp(0.027),
                                 fontWeight: FontWeight.w400,
-                                color: AppColors.textPrimary,
+                                color: context.palette.textPrimary,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                               ),
@@ -304,13 +304,13 @@ class _MenuCircleButton extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: AppColors.white,
-        border: Border.all(color: AppColors.primary),
+        color: context.palette.surface,
+        border: Border.all(color: context.palette.primary),
       ),
       child: Icon(
         Icons.menu_rounded,
         size: size * 0.52,
-        color: AppColors.primary,
+        color: context.palette.primary,
       ),
     );
   }
@@ -329,7 +329,7 @@ class _Bubble extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: color ?? AppColors.softBlue.withValues(alpha: 0.8),
+        color: color ?? context.palette.softFill.withValues(alpha: 0.8),
       ),
     );
   }

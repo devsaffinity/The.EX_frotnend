@@ -14,7 +14,7 @@ class SavedHotelsScreen extends GetView<SavedHotelsController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: context.palette.background,
       body: SafeArea(
         child: Padding(
           padding: context.symmetricPadding(horizontal: 0.04, vertical: 0.018),
@@ -64,7 +64,7 @@ class _SavedPageHeader extends StatelessWidget {
           title,
           fontSize: context.sp(0.047),
           fontWeight: FontWeight.w600,
-          color: AppColors.textPrimary,
+          color: context.palette.textPrimary,
         ),
       ],
     );
@@ -84,7 +84,7 @@ class _SavedHotelCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: const Color(0xFFFCFAF3),
+        color: context.palette.tint(Color(0xFFFCFAF3)),
         borderRadius: BorderRadius.circular(10),
       ),
       clipBehavior: Clip.antiAlias,
@@ -171,12 +171,12 @@ class _SavedHotelCard extends StatelessWidget {
                         height: context.wp(0.07),
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          border: Border.all(color: AppColors.bg_color),
+                          border: Border.all(color: context.palette.navy),
                         ),
                         child: Icon(
                           Icons.arrow_forward_rounded,
                           size: context.wp(0.038),
-                          color: AppColors.bg_color,
+                          color: context.palette.navy,
                         ),
                       ),
                     ),
@@ -216,13 +216,13 @@ class _HotelMeta extends StatelessWidget {
         Icon(
           icon,
           size: context.wp(0.033),
-          color: AppColors.bg_color,
+          color: context.palette.navy,
         ),
         SizedBox(width: context.wp(0.008)),
         AppTextWidget(
           label,
           fontSize: context.sp(0.026),
-          color: AppColors.textPrimary,
+          color: context.palette.textPrimary,
         ),
       ],
     );

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:gathera/constants/app_colors.dart';
 import 'package:gathera/extension/extension.dart';
 import 'package:gathera/widgets/app_text_widget.dart';
 
@@ -33,7 +32,7 @@ class HomeSectionHeader extends StatelessWidget {
             title,
             fontSize: titleFontSize,
             fontWeight: FontWeight.w500,
-            color: AppColors.textPrimary,
+            color: context.palette.textPrimary,
           ),
         ),
         InkWell(
@@ -42,7 +41,7 @@ class HomeSectionHeader extends StatelessWidget {
             actionText,
             fontSize: actionFontSize,
             fontWeight: FontWeight.w500,
-            color: AppColors.actionNavy,
+            color: context.palette.navy,
           ),
         ),
       ],

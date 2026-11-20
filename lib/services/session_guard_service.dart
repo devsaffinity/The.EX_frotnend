@@ -6,6 +6,7 @@ import 'dart:math';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/widgets.dart';
 import 'package:gathera/constants/app_colors.dart';
+import 'package:gathera/constants/app_palette.dart';
 import 'package:gathera/constants/app_strings.dart';
 import 'package:gathera/data/firestore_service.dart';
 import 'package:gathera/routes/app_routes.dart';
@@ -214,7 +215,7 @@ class SessionGuardService extends GetxService with WidgetsBindingObserver {
       AppStrings.signedOutTitle,
       AppStrings.signedOutOtherDevice,
       snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: AppColors.actionNavy,
+      backgroundColor: AppPalette.current.navyFill,
       colorText: AppColors.white,
       margin: const EdgeInsets.all(16),
       duration: const Duration(seconds: 5),

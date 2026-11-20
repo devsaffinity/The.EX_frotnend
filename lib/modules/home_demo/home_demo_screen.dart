@@ -11,7 +11,7 @@ class HomeDemoScreen extends GetView<HomeDemoController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: context.palette.background,
       body: SafeArea(
         child: Padding(
           padding: context.symmetricPadding(horizontal: 0.06, vertical: 0.03),
@@ -22,14 +22,14 @@ class HomeDemoScreen extends GetView<HomeDemoController> {
                 'Home Demo',
                 fontSize: context.sp(0.07),
                 fontWeight: FontWeight.w600,
-                color: AppColors.textPrimary,
+                color: context.palette.textPrimary,
               ),
               SizedBox(height: context.hp(0.008)),
               AppTextWidget(
                 'Choose which home state you want to show to the client.',
                 fontSize: context.sp(0.036),
                 fontWeight: FontWeight.w400,
-                color: AppColors.textSecondary,
+                color: context.palette.textSecondary,
               ),
               SizedBox(height: context.hp(0.035)),
               _DemoCard(
@@ -74,9 +74,9 @@ class _DemoCard extends StatelessWidget {
       width: double.infinity,
       padding: context.symmetricPadding(horizontal: 0.05, vertical: 0.025),
       decoration: BoxDecoration(
-        color: AppColors.cardBackground,
+        color: context.palette.card,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: context.palette.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -85,14 +85,14 @@ class _DemoCard extends StatelessWidget {
             title,
             fontSize: context.sp(0.052),
             fontWeight: FontWeight.w600,
-            color: AppColors.textPrimary,
+            color: context.palette.textPrimary,
           ),
           SizedBox(height: context.hp(0.008)),
           AppTextWidget(
             subtitle,
             fontSize: context.sp(0.036),
             fontWeight: FontWeight.w400,
-            color: AppColors.textSecondary,
+            color: context.palette.textSecondary,
             height: 1.45,
           ),
           SizedBox(height: context.hp(0.02)),
@@ -102,7 +102,7 @@ class _DemoCard extends StatelessWidget {
             child: ElevatedButton(
               onPressed: onTap,
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.actionNavy,
+                backgroundColor: context.palette.navyFill,
                 elevation: 0,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(32),

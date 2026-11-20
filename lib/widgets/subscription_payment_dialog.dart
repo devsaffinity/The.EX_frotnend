@@ -30,7 +30,7 @@ class ContinueSecurePaymentDialog extends StatelessWidget {
             AppStrings.continueToSecurePaymentBody,
             fontSize: context.sp(0.032),
             fontWeight: FontWeight.w400,
-            color: AppColors.textPrimary,
+            color: context.palette.textPrimary,
             textAlign: TextAlign.center,
             height: 1.35,
           ),
@@ -42,7 +42,7 @@ class ContinueSecurePaymentDialog extends StatelessWidget {
               child: OutlinedButton(
                 onPressed: Get.back,
                 style: OutlinedButton.styleFrom(
-                  side: const BorderSide(color: AppColors.actionNavy),
+                  side: BorderSide(color: context.palette.navy),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(30),
                   ),
@@ -52,7 +52,7 @@ class ContinueSecurePaymentDialog extends StatelessWidget {
                   AppStrings.cancel,
                   fontSize: context.sp(0.031),
                   fontWeight: FontWeight.w400,
-                  color: AppColors.actionNavy,
+                  color: context.palette.navy,
                 ),
               ),
             ),
@@ -61,7 +61,7 @@ class ContinueSecurePaymentDialog extends StatelessWidget {
               child: ElevatedButton(
                 onPressed: onContinue,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.actionNavy,
+                  backgroundColor: context.palette.navyFill,
                   elevation: 0,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(30),
@@ -119,7 +119,7 @@ class SubscriptionActivatedDialog extends StatelessWidget {
           AppStrings.subscriptionActivatedBody,
           fontSize: context.sp(0.031),
           fontWeight: FontWeight.w400,
-          color: AppColors.textPrimary,
+          color: context.palette.textPrimary,
           textAlign: TextAlign.center,
           height: 1.35,
         ),
@@ -129,7 +129,7 @@ class SubscriptionActivatedDialog extends StatelessWidget {
           child: ElevatedButton(
             onPressed: onGoHome,
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.actionNavy,
+              backgroundColor: context.palette.navyFill,
               elevation: 0,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(30),
@@ -182,7 +182,7 @@ class SubscriptionFailedDialog extends StatelessWidget {
           message ?? AppStrings.subscriptionFailedBody,
           fontSize: context.sp(0.031),
           fontWeight: FontWeight.w400,
-          color: AppColors.textPrimary,
+          color: context.palette.textPrimary,
           textAlign: TextAlign.center,
           height: 1.35,
         ),
@@ -193,7 +193,7 @@ class SubscriptionFailedDialog extends StatelessWidget {
               child: OutlinedButton(
                 onPressed: onTryAgain,
                 style: OutlinedButton.styleFrom(
-                  side: const BorderSide(color: AppColors.actionNavy),
+                  side: BorderSide(color: context.palette.navy),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(30),
                   ),
@@ -203,7 +203,7 @@ class SubscriptionFailedDialog extends StatelessWidget {
                   AppStrings.tryAgain,
                   fontSize: context.sp(0.031),
                   fontWeight: FontWeight.w400,
-                  color: AppColors.actionNavy,
+                  color: context.palette.navy,
                 ),
               ),
             ),
@@ -212,7 +212,7 @@ class SubscriptionFailedDialog extends StatelessWidget {
               child: ElevatedButton(
                 onPressed: Get.back,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.actionNavy,
+                  backgroundColor: context.palette.navyFill,
                   elevation: 0,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(30),
@@ -257,7 +257,7 @@ class _SubscriptionDialogFrame extends StatelessWidget {
               context.hp(0.03),
             ),
             decoration: BoxDecoration(
-              color: AppColors.white,
+              color: context.palette.surface,
               borderRadius: BorderRadius.circular(8),
               boxShadow: <BoxShadow>[
                 BoxShadow(
@@ -278,7 +278,7 @@ class _SubscriptionDialogFrame extends StatelessWidget {
               child: Icon(
                 Icons.close_rounded,
                 size: context.wp(0.05),
-                color: AppColors.textPrimary,
+                color: context.palette.textPrimary,
               ),
             ),
           ),

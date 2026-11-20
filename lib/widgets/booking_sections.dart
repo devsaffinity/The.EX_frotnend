@@ -15,7 +15,7 @@ class BookingSectionTitle extends StatelessWidget {
       title,
       fontSize: context.sp(0.04),
       fontWeight: FontWeight.w700,
-      color: AppColors.textPrimary,
+      color: context.palette.textPrimary,
     );
   }
 }
@@ -66,7 +66,7 @@ class BookingBulletSection extends StatelessWidget {
                     child: AppTextWidget(
                       item,
                       fontSize: context.sp(0.032),
-                      color: AppColors.textPrimary,
+                      color: context.palette.textPrimary,
                       height: 1.4,
                     ),
                   ),
@@ -104,8 +104,8 @@ class BookingActionButton extends StatelessWidget {
       child: ElevatedButton(
         onPressed: (!enabled || busy) ? null : onTap,
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.actionNavy,
-          disabledBackgroundColor: AppColors.actionNavy.withValues(alpha: 0.4),
+          backgroundColor: context.palette.navyFill,
+          disabledBackgroundColor: context.palette.navyFill.withValues(alpha: 0.4),
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(32),

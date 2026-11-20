@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:gathera/constants/app_colors.dart';
 import 'package:gathera/extension/extension.dart';
 import 'package:gathera/widgets/app_text_widget.dart';
 
@@ -45,7 +44,7 @@ class TicketOptionCard extends StatelessWidget {
           vertical: context.hp(0.018),
         ),
         decoration: BoxDecoration(
-          color: backgroundColor,
+          color: context.palette.tint(backgroundColor),
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
             color: isSelected ? borderColor : borderColor.withValues(alpha: 0.7),
@@ -99,7 +98,7 @@ class TicketOptionCard extends StatelessWidget {
                             child: AppTextWidget(
                               availability,
                               fontSize: context.sp(0.026),
-                              color: AppColors.textPrimary,
+                              color: context.palette.textPrimary,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                             ),
@@ -122,7 +121,7 @@ class TicketOptionCard extends StatelessWidget {
             AppTextWidget(
               description,
               fontSize: context.sp(0.03),
-              color: AppColors.textPrimary,
+              color: context.palette.textPrimary,
               height: 1.45,
             ),
           ],

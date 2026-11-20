@@ -3,6 +3,7 @@ import 'package:gathera/constants/app_colors.dart';
 import 'package:gathera/constants/app_strings.dart';
 import 'package:gathera/widgets/app_text_widget.dart';
 import 'package:get/get.dart';
+import 'package:gathera/extension/extension.dart';
 
 /// A review-before-redirect dialog. The app never charges in-app — this simply
 /// confirms the selection before handing off to the provider's external page.
@@ -29,7 +30,7 @@ class BookingReviewDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      backgroundColor: AppColors.white,
+      backgroundColor: context.palette.surface,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       title: AppTextWidget(title, fontSize: 18, fontWeight: FontWeight.w600),
       content: Column(
@@ -40,14 +41,14 @@ class BookingReviewDialog extends StatelessWidget {
             itemName,
             fontSize: 15,
             fontWeight: FontWeight.w600,
-            color: AppColors.textPrimary,
+            color: context.palette.textPrimary,
           ),
           for (final String line in detailLines) ...<Widget>[
             const SizedBox(height: 4),
             AppTextWidget(
               line,
               fontSize: 13,
-              color: AppColors.textSecondary,
+              color: context.palette.textSecondary,
             ),
           ],
           const SizedBox(height: 8),
@@ -55,13 +56,13 @@ class BookingReviewDialog extends StatelessWidget {
             priceLabel,
             fontSize: 16,
             fontWeight: FontWeight.w700,
-            color: AppColors.textPrimary,
+            color: context.palette.textPrimary,
           ),
           const SizedBox(height: 12),
           AppTextWidget(
             AppStrings.externalRedirectNote,
             fontSize: 13,
-            color: AppColors.textSecondary,
+            color: context.palette.textSecondary,
             height: 1.35,
           ),
         ],
@@ -72,13 +73,13 @@ class BookingReviewDialog extends StatelessWidget {
           child: AppTextWidget(
             AppStrings.cancel,
             fontSize: 14,
-            color: AppColors.textSecondary,
+            color: context.palette.textSecondary,
           ),
         ),
         ElevatedButton(
           onPressed: onConfirm,
           style: ElevatedButton.styleFrom(
-            backgroundColor: AppColors.actionNavy,
+            backgroundColor: context.palette.navyFill,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(24),
             ),

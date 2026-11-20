@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gathera/constants/app_assets.dart';
-import 'package:gathera/constants/app_colors.dart';
 import 'package:gathera/constants/app_strings.dart';
 import 'package:gathera/data/models/speaker_doc.dart';
 import 'package:gathera/extension/extension.dart';
@@ -24,7 +23,7 @@ class SpeakersScreen extends GetView<SpeakersController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: context.palette.background,
       body: SafeArea(
         child: Padding(
           padding: context.symmetricPadding(horizontal: 0.045, vertical: 0.02),
@@ -38,8 +37,8 @@ class SpeakersScreen extends GetView<SpeakersController> {
                       AppAssets.backArrow,
                       width: context.wp(0.038),
                       height: context.wp(0.038),
-                      colorFilter: const ColorFilter.mode(
-                        AppColors.primary,
+                      colorFilter: ColorFilter.mode(
+                        context.palette.primary,
                         BlendMode.srcIn,
                       ),
                     ),
@@ -53,8 +52,8 @@ class SpeakersScreen extends GetView<SpeakersController> {
                     ),
                   ),
                   PopupMenuButton<String>(
-                    color: AppColors.white,
-                    surfaceTintColor: AppColors.white,
+                    color: context.palette.surface,
+                    surfaceTintColor: context.palette.surface,
                     position: PopupMenuPosition.under,
                     padding: EdgeInsets.zero,
                     offset: const Offset(-12, 18),
@@ -76,7 +75,7 @@ class SpeakersScreen extends GetView<SpeakersController> {
                               child: AppTextWidget(
                                 item,
                                 fontSize: context.sp(0.03),
-                                color: AppColors.textPrimary,
+                                color: context.palette.textPrimary,
                               ),
                             ),
                           )
@@ -84,10 +83,10 @@ class SpeakersScreen extends GetView<SpeakersController> {
                     },
                     child: _CircleIconButton(
                       onTap: null,
-                      child: const Icon(
+                      child: Icon(
                         Icons.menu_rounded,
                         size: 18,
-                        color: AppColors.primary,
+                        color: context.palette.primary,
                       ),
                     ),
                   ),
@@ -100,22 +99,22 @@ class SpeakersScreen extends GetView<SpeakersController> {
                   vertical: context.hp(0.015),
                 ),
                 decoration: BoxDecoration(
-                  color: AppColors.white,
+                  color: context.palette.surface,
                   borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: AppColors.border),
+                  border: Border.all(color: context.palette.border),
                 ),
                 child: Row(
                   children: <Widget>[
-                    const Icon(
+                    Icon(
                       Icons.search_rounded,
                       size: 18,
-                      color: AppColors.primary,
+                      color: context.palette.primary,
                     ),
                     SizedBox(width: context.wp(0.025)),
                     AppTextWidget(
                       AppStrings.searchSpeaker,
                       fontSize: context.sp(0.03),
-                      color: AppColors.textSecondary,
+                      color: context.palette.textSecondary,
                     ),
                   ],
                 ),
@@ -124,9 +123,9 @@ class SpeakersScreen extends GetView<SpeakersController> {
               Expanded(
                 child: Obx(() {
                   if (controller.isLoading.value) {
-                    return const Center(
+                    return Center(
                       child: CircularProgressIndicator(
-                        color: AppColors.primary,
+                        color: context.palette.primary,
                       ),
                     );
                   }
@@ -135,7 +134,7 @@ class SpeakersScreen extends GetView<SpeakersController> {
                       child: AppTextWidget(
                         AppStrings.noSpeakersYet,
                         fontSize: context.sp(0.032),
-                        color: AppColors.textSecondary,
+                        color: context.palette.textSecondary,
                       ),
                     );
                   }
@@ -157,9 +156,9 @@ class SpeakersScreen extends GetView<SpeakersController> {
                           vertical: context.hp(0.018),
                         ),
                         decoration: BoxDecoration(
-                          color: AppColors.white,
+                          color: context.palette.surface,
                           borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: AppColors.border),
+                          border: Border.all(color: context.palette.border),
                         ),
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -184,7 +183,7 @@ class SpeakersScreen extends GetView<SpeakersController> {
                                   AppTextWidget(
                                     role,
                                     fontSize: context.sp(0.028),
-                                    color: AppColors.textSecondary,
+                                    color: context.palette.textSecondary,
                                     height: 1.3,
                                   ),
                                   SizedBox(height: context.hp(0.014)),
@@ -205,7 +204,7 @@ class SpeakersScreen extends GetView<SpeakersController> {
                                           child: AppTextWidget(
                                             tag,
                                             fontSize: context.sp(0.024),
-                                            color: AppColors.textPrimary,
+                                            color: context.palette.textPrimary,
                                           ),
                                         ),
                                       const Spacer(),
@@ -216,7 +215,7 @@ class SpeakersScreen extends GetView<SpeakersController> {
                                           AppStrings.viewProfile,
                                           fontSize: context.sp(0.028),
                                           fontWeight: FontWeight.w600,
-                                          color: AppColors.primary,
+                                          color: context.palette.primary,
                                         ),
                                       ),
                                     ],
@@ -255,8 +254,8 @@ class _CircleIconButton extends StatelessWidget {
       height: context.wp(0.1),
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: AppColors.white,
-        border: Border.all(color: AppColors.primary),
+        color: context.palette.surface,
+        border: Border.all(color: context.palette.primary),
       ),
       child: Center(child: child),
     );

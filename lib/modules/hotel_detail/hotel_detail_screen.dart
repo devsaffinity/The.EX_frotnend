@@ -19,7 +19,7 @@ class HotelDetailScreen extends GetView<HotelDetailController> {
     final bool hasMap = h.eventLocation != null || h.hotelLocation != null;
 
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: context.palette.background,
       body: SafeArea(
         child: Padding(
           padding: context.symmetricPadding(horizontal: 0.05, vertical: 0.02),
@@ -54,7 +54,7 @@ class HotelDetailScreen extends GetView<HotelDetailController> {
                             h.name,
                             fontSize: context.sp(0.055),
                             fontWeight: FontWeight.w700,
-                            color: AppColors.textPrimary,
+                            color: context.palette.textPrimary,
                           ),
                         ),
                         if (h.rating != null) ...<Widget>[
@@ -68,7 +68,7 @@ class HotelDetailScreen extends GetView<HotelDetailController> {
                             h.rating!.toStringAsFixed(1),
                             fontSize: context.sp(0.036),
                             fontWeight: FontWeight.w600,
-                            color: AppColors.textPrimary,
+                            color: context.palette.textPrimary,
                           ),
                         ],
                       ],
@@ -80,7 +80,7 @@ class HotelDetailScreen extends GetView<HotelDetailController> {
                           : AppStrings.priceUnavailable,
                       fontSize: context.sp(0.045),
                       fontWeight: FontWeight.w700,
-                      color: AppColors.textPrimary,
+                      color: context.palette.textPrimary,
                     ),
                     if (h.description.isNotEmpty) ...<Widget>[
                       SizedBox(height: context.hp(0.024)),
@@ -89,7 +89,7 @@ class HotelDetailScreen extends GetView<HotelDetailController> {
                       AppTextWidget(
                         h.description,
                         fontSize: context.sp(0.032),
-                        color: AppColors.textPrimary,
+                        color: context.palette.textPrimary,
                         height: 1.5,
                       ),
                     ],
@@ -112,7 +112,7 @@ class HotelDetailScreen extends GetView<HotelDetailController> {
                       AppTextWidget(
                         h.address,
                         fontSize: context.sp(0.032),
-                        color: AppColors.textPrimary,
+                        color: context.palette.textPrimary,
                         height: 1.4,
                       ),
                     ],
@@ -137,14 +137,14 @@ class HotelDetailScreen extends GetView<HotelDetailController> {
                             Icon(
                               Icons.map_rounded,
                               size: context.wp(0.045),
-                              color: AppColors.actionNavy,
+                              color: context.palette.navy,
                             ),
                             SizedBox(width: context.wp(0.02)),
                             AppTextWidget(
                               AppStrings.openInGoogleMaps,
                               fontSize: context.sp(0.032),
                               fontWeight: FontWeight.w600,
-                              color: AppColors.actionNavy,
+                              color: context.palette.navy,
                             ),
                           ],
                         ),
@@ -159,13 +159,13 @@ class HotelDetailScreen extends GetView<HotelDetailController> {
                             AppStrings.viewEventDetails,
                             fontSize: context.sp(0.034),
                             fontWeight: FontWeight.w600,
-                            color: AppColors.actionNavy,
+                            color: context.palette.navy,
                           ),
                           SizedBox(width: context.wp(0.01)),
                           Icon(
                             Icons.arrow_forward_rounded,
                             size: context.wp(0.045),
-                            color: AppColors.actionNavy,
+                            color: context.palette.navy,
                           ),
                         ],
                       ),
@@ -202,7 +202,7 @@ class _StaySummary extends StatelessWidget {
       width: double.infinity,
       padding: context.symmetricPadding(horizontal: 0.04, vertical: 0.018),
       decoration: BoxDecoration(
-        color: AppColors.softCream,
+        color: context.palette.tint(AppColors.softCream),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
@@ -254,14 +254,14 @@ class _Row extends StatelessWidget {
             label,
             fontSize: context.sp(0.033),
             fontWeight: bold ? FontWeight.w700 : FontWeight.w400,
-            color: AppColors.textPrimary,
+            color: context.palette.textPrimary,
           ),
         ),
         AppTextWidget(
           value,
           fontSize: context.sp(0.033),
           fontWeight: bold ? FontWeight.w700 : FontWeight.w500,
-          color: AppColors.textPrimary,
+          color: context.palette.textPrimary,
         ),
       ],
     );
@@ -278,14 +278,14 @@ class _FacilityChip extends StatelessWidget {
     return Container(
       padding: context.symmetricPadding(horizontal: 0.03, vertical: 0.008),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: context.palette.surface,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: context.palette.border),
       ),
       child: AppTextWidget(
         label,
         fontSize: context.sp(0.03),
-        color: AppColors.textPrimary,
+        color: context.palette.textPrimary,
       ),
     );
   }
@@ -319,11 +319,11 @@ class _Gallery extends StatelessWidget {
                     if (p == null) return child;
                     return Container(
                       width: context.wp(0.7),
-                      color: AppColors.softCream,
-                      child: const Center(
+                      color: context.palette.tint(AppColors.softCream),
+                      child: Center(
                         child: CircularProgressIndicator(
                           strokeWidth: 2,
-                          color: AppColors.actionNavy,
+                          color: context.palette.navy,
                         ),
                       ),
                     );
@@ -331,10 +331,10 @@ class _Gallery extends StatelessWidget {
               errorBuilder: (BuildContext c, Object e, StackTrace? s) =>
                   Container(
                     width: context.wp(0.7),
-                    color: AppColors.softCream,
+                    color: context.palette.tint(AppColors.softCream),
                     child: Icon(
                       Icons.broken_image_outlined,
-                      color: AppColors.textSecondary,
+                      color: context.palette.textSecondary,
                       size: context.wp(0.1),
                     ),
                   ),

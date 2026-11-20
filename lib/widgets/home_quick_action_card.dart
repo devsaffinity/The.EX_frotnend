@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:gathera/constants/app_colors.dart';
 import 'package:gathera/extension/extension.dart';
 import 'package:gathera/widgets/app_text_widget.dart';
 
@@ -28,7 +27,7 @@ class HomeQuickActionCard extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.all(context.wp(0.027)),
         decoration: BoxDecoration(
-          color: const Color(0xFFF4F5FA),
+          color: context.palette.tint(Color(0xFFF4F5FA)),
           borderRadius: BorderRadius.circular(16),
         ),
         child: Column(
@@ -37,9 +36,9 @@ class HomeQuickActionCard extends StatelessWidget {
             Container(
               width: context.wp(0.062),
               height: context.wp(0.062),
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: AppColors.actionNavy,
+                color: context.palette.navyFill,
               ),
               child: Center(
                 child: SvgPicture.asset(
@@ -58,7 +57,7 @@ class HomeQuickActionCard extends StatelessWidget {
               title,
               fontSize: context.sp(0.03),
               fontWeight: FontWeight.w500,
-              color: AppColors.textPrimary,
+              color: context.palette.textPrimary,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
@@ -71,7 +70,7 @@ class HomeQuickActionCard extends StatelessWidget {
                     child: AppTextWidget(
                       subtitle,
                       fontSize: context.sp(0.022),
-                      color: AppColors.textSecondary,
+                      color: context.palette.textSecondary,
                       height: 1.25,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
@@ -85,7 +84,7 @@ class HomeQuickActionCard extends StatelessWidget {
                           cta,
                           fontSize: context.sp(0.024),
                           fontWeight: FontWeight.w500,
-                          color: AppColors.actionNavy,
+                          color: context.palette.navy,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -93,7 +92,7 @@ class HomeQuickActionCard extends StatelessWidget {
                       Icon(
                         Icons.arrow_forward_rounded,
                         size: context.wp(0.04),
-                        color: AppColors.actionNavy,
+                        color: context.palette.navy,
                       ),
                     ],
                   ),

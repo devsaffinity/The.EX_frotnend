@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:gathera/constants/app_assets.dart';
-import 'package:gathera/constants/app_colors.dart';
 import 'package:gathera/extension/extension.dart';
 import 'package:gathera/widgets/app_text_widget.dart';
 import 'package:gathera/widgets/network_avatar.dart';
@@ -44,25 +43,25 @@ class EventScheduleSessionCard extends StatelessWidget {
           context.hp(0.013),
         ),
         decoration: BoxDecoration(
-          color: AppColors.white,
+          color: context.palette.surface,
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: AppColors.border),
+          border: Border.all(color: context.palette.border),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             Row(
               children: <Widget>[
-                const Icon(
+                Icon(
                   Icons.access_time_filled_rounded,
                   size: 14,
-                  color: AppColors.primary,
+                  color: context.palette.primary,
                 ),
                 const SizedBox(width: 6),
                 AppTextWidget(
                   time,
                   fontSize: context.sp(0.026),
-                  color: AppColors.textSecondary,
+                  color: context.palette.textSecondary,
                 ),
                 const Spacer(),
                 InkWell(
@@ -75,7 +74,7 @@ class EventScheduleSessionCard extends StatelessWidget {
                       size: context.wp(0.038),
                       color: isFavorite
                           ? const Color(0xFFD88C8C)
-                          : AppColors.primary,
+                          : context.palette.primary,
                     ),
                   ),
                 ),
@@ -112,21 +111,21 @@ class EventScheduleSessionCard extends StatelessWidget {
                         AppTextWidget(
                           speakerRole,
                           fontSize: context.sp(0.0225),
-                          color: AppColors.textSecondary,
+                          color: context.palette.textSecondary,
                         ),
                       ],
                     ),
                   ),
-                  const Icon(
+                  Icon(
                     Icons.location_on_rounded,
                     size: 15,
-                    color: AppColors.primary,
+                    color: context.palette.primary,
                   ),
                   const SizedBox(width: 4),
                   AppTextWidget(
                     venue,
                     fontSize: context.sp(0.0235),
-                    color: AppColors.textPrimary,
+                    color: context.palette.textPrimary,
                   ),
                 ],
               ),

@@ -14,7 +14,7 @@ class SavedSessionsScreen extends GetView<SavedSessionsController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: context.palette.background,
       body: SafeArea(
         child: Padding(
           padding: context.symmetricPadding(horizontal: 0.055, vertical: 0.018),
@@ -59,7 +59,7 @@ class _SavedPageHeader extends StatelessWidget {
           title,
           fontSize: context.sp(0.047),
           fontWeight: FontWeight.w600,
-          color: AppColors.textPrimary,
+          color: context.palette.textPrimary,
         ),
       ],
     );
@@ -78,7 +78,7 @@ class _SavedSessionCard extends StatelessWidget {
     return Container(
       padding: context.symmetricPadding(horizontal: 0.04, vertical: 0.014),
       decoration: BoxDecoration(
-        color: const Color(0xFFFCFAF3),
+        color: context.palette.tint(Color(0xFFFCFAF3)),
         borderRadius: BorderRadius.circular(10),
       ),
       child: Column(
@@ -89,7 +89,7 @@ class _SavedSessionCard extends StatelessWidget {
               Icon(
                 Icons.watch_later_rounded,
                 size: context.wp(0.041),
-                color: AppColors.bg_color,
+                color: context.palette.navy,
               ),
               SizedBox(width: context.wp(0.018)),
               AppTextWidget(
@@ -110,7 +110,7 @@ class _SavedSessionCard extends StatelessWidget {
             session.title,
             fontSize: context.sp(0.039),
             fontWeight: FontWeight.w500,
-            color: AppColors.textPrimary,
+            color: context.palette.textPrimary,
           ),
           SizedBox(height: context.hp(0.013)),
           Row(
@@ -137,7 +137,7 @@ class _SavedSessionCard extends StatelessWidget {
                     AppTextWidget(
                       session.role,
                       fontSize: context.sp(0.026),
-                      color: AppColors.textPrimary,
+                      color: context.palette.textPrimary,
                     ),
                   ],
                 ),
@@ -145,7 +145,7 @@ class _SavedSessionCard extends StatelessWidget {
               Icon(
                 Icons.location_on_rounded,
                 size: context.wp(0.038),
-                color: AppColors.bg_color,
+                color: context.palette.navy,
               ),
               SizedBox(width: context.wp(0.014)),
               AppTextWidget(

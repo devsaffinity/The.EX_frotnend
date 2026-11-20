@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:gathera/constants/app_colors.dart';
 import 'package:gathera/constants/app_strings.dart';
 import 'package:gathera/extension/extension.dart';
 import 'package:gathera/modules/notification/notification_controller.dart';
@@ -14,7 +13,7 @@ class NotificationScreen extends GetView<NotificationController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: context.palette.background,
       body: SafeArea(
         child: Padding(
           padding: context.symmetricPadding(horizontal: 0.055, vertical: 0.022),
@@ -31,14 +30,14 @@ class NotificationScreen extends GetView<NotificationController> {
                       height: context.wp(0.095),
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        border: Border.all(color: AppColors.primary),
-                        color: AppColors.white,
+                        border: Border.all(color: context.palette.primary),
+                        color: context.palette.surface,
                       ),
                       child: Center(
                         child: Icon(
                           Icons.arrow_back_ios_new_rounded,
                           size: context.sp(0.04),
-                          color: AppColors.primary,
+                          color: context.palette.primary,
                         ),
                       ),
                     ),
@@ -78,14 +77,14 @@ class NotificationScreen extends GetView<NotificationController> {
                                 fontWeight: isSelected
                                     ? FontWeight.w600
                                     : FontWeight.w400,
-                                color: AppColors.textPrimary,
+                                color: context.palette.textPrimary,
                               ),
                               SizedBox(height: context.hp(0.009)),
                               Container(
                                 width: context.wp(0.09),
                                 height: 1.4,
                                 color: isSelected
-                                    ? AppColors.textPrimary
+                                    ? context.palette.navyFill
                                     : Colors.transparent,
                               ),
                             ],
@@ -104,7 +103,7 @@ class NotificationScreen extends GetView<NotificationController> {
                     vertical: context.hp(0.02),
                   ),
                   decoration: BoxDecoration(
-                    color: AppColors.white,
+                    color: context.palette.surface,
                     borderRadius: BorderRadius.circular(26),
                     boxShadow: const <BoxShadow>[
                       BoxShadow(
@@ -154,7 +153,7 @@ class _SectionBlock extends StatelessWidget {
         AppTextWidget(
           title,
           fontSize: context.sp(0.0265),
-          color: AppColors.textSecondary,
+          color: context.palette.textSecondary,
         ),
         SizedBox(height: context.hp(0.012)),
         ...List<Widget>.generate(

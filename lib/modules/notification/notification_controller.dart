@@ -8,7 +8,7 @@ import 'package:gathera/modules/notification/notification_model.dart';
 class NotificationController extends GetxController {
   final RxInt selectedTabIndex = 0.obs;
 
-  final List<NotificationModel> notifications = const <NotificationModel>[
+  final List<NotificationModel> notifications = <NotificationModel>[
     NotificationModel(
       iconPath: AppAssets.ticket_bold,
       title: AppStrings.accessApproved,

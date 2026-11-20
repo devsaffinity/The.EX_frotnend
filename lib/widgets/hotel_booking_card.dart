@@ -35,9 +35,9 @@ class HotelBookingCard extends StatelessWidget {
       borderRadius: BorderRadius.circular(12),
       child: Container(
         decoration: BoxDecoration(
-          color: AppColors.white,
+          color: context.palette.surface,
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: AppColors.border),
+          border: Border.all(color: context.palette.border),
           boxShadow: <BoxShadow>[
             BoxShadow(
               color: AppColors.overlay.withValues(alpha: 0.04),
@@ -121,7 +121,7 @@ class HotelBookingCard extends StatelessWidget {
                         text: TextSpan(
                           style: TextStyle(
                             fontFamily: AppStrings.fontFamily,
-                            color: AppColors.textPrimary,
+                            color: context.palette.textPrimary,
                           ),
                           children: <TextSpan>[
                             TextSpan(
@@ -149,25 +149,25 @@ class HotelBookingCard extends StatelessWidget {
                       Icon(
                         Icons.location_on_rounded,
                         size: context.wp(0.035),
-                        color: AppColors.actionNavy,
+                        color: context.palette.navy,
                       ),
                       SizedBox(width: context.wp(0.008)),
                       AppTextWidget(
                         distance,
                         fontSize: context.sp(0.026),
-                        color: AppColors.textSecondary,
+                        color: context.palette.textSecondary,
                       ),
                       SizedBox(width: context.wp(0.04)),
                       Icon(
                         Icons.schedule_rounded,
                         size: context.wp(0.035),
-                        color: AppColors.actionNavy,
+                        color: context.palette.navy,
                       ),
                       SizedBox(width: context.wp(0.008)),
                       AppTextWidget(
                         amenities.first,
                         fontSize: context.sp(0.026),
-                        color: AppColors.textSecondary,
+                        color: context.palette.textSecondary,
                       ),
                     ],
                   ),
@@ -194,12 +194,12 @@ class HotelBookingCard extends StatelessWidget {
                         height: context.wp(0.075),
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          border: Border.all(color: AppColors.bg_color),
+                          border: Border.all(color: context.palette.navy),
                         ),
                         child: Icon(
                           Icons.arrow_forward_rounded,
                           size: context.wp(0.045),
-                          color: AppColors.actionNavy,
+                          color: context.palette.navy,
                         ),
                       ),
                     ],
@@ -225,12 +225,12 @@ class _HotelMeta extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        Icon(icon, size: context.wp(0.033), color: AppColors.textSecondary),
+        Icon(icon, size: context.wp(0.033), color: context.palette.textSecondary),
         SizedBox(width: context.wp(0.008)),
         AppTextWidget(
           text,
           fontSize: context.sp(0.026),
-          color: AppColors.textPrimary,
+          color: context.palette.textPrimary,
         ),
       ],
     );

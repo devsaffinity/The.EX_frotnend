@@ -9,6 +9,7 @@ class GroupMemberTile extends StatelessWidget {
   final String role;
   final Color avatarColor;
   final Color avatarTextColor;
+  final bool isOnline;
 
   const GroupMemberTile({
     super.key,
@@ -17,6 +18,7 @@ class GroupMemberTile extends StatelessWidget {
     required this.role,
     required this.avatarColor,
     required this.avatarTextColor,
+    this.isOnline = false,
   });
 
   @override
@@ -25,21 +27,43 @@ class GroupMemberTile extends StatelessWidget {
       padding: EdgeInsets.only(bottom: context.hp(0.016)),
       child: Row(
         children: <Widget>[
-          Container(
-            width: context.wp(0.078),
-            height: context.wp(0.078),
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: avatarColor,
-            ),
-            child: Center(
-              child: AppTextWidget(
-                initials,
-                fontSize: context.sp(0.0265),
-                color: avatarTextColor,
-                fontWeight: FontWeight.w600,
+          Stack(
+            clipBehavior: Clip.none,
+            children: <Widget>[
+              Container(
+                width: context.wp(0.078),
+                height: context.wp(0.078),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: avatarColor,
+                ),
+                child: Center(
+                  child: AppTextWidget(
+                    initials,
+                    fontSize: context.sp(0.0265),
+                    color: avatarTextColor,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
               ),
-            ),
+              if (isOnline)
+                Positioned(
+                  right: 0,
+                  bottom: 0,
+                  child: Container(
+                    width: context.wp(0.022),
+                    height: context.wp(0.022),
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: AppColors.successGreen,
+                      border: Border.all(
+                        color: context.palette.surface,
+                        width: context.wp(0.004),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
           ),
           SizedBox(width: context.wp(0.032)),
           Expanded(
@@ -55,7 +79,7 @@ class GroupMemberTile extends StatelessWidget {
                 AppTextWidget(
                   role,
                   fontSize: context.sp(0.027),
-                  color: AppColors.textSecondary,
+                  color: context.palette.textSecondary,
                 ),
               ],
             ),

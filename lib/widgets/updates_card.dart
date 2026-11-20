@@ -48,7 +48,7 @@ class UpdatesCard extends StatelessWidget {
           vertical: context.hp(0.018),
         ),
         decoration: BoxDecoration(
-          color: cardColor,
+          color: context.palette.tint(cardColor),
           borderRadius: BorderRadius.circular(16),
         ),
         child: Column(
@@ -87,7 +87,7 @@ class UpdatesCard extends StatelessWidget {
                 AppTextWidget(
                   time,
                   fontSize: context.sp(0.03),
-                  color: AppColors.textSecondary,
+                  color: context.palette.textSecondary,
                 ),
               ],
             ),
@@ -96,13 +96,13 @@ class UpdatesCard extends StatelessWidget {
               title,
               fontSize: context.sp(0.046),
               fontWeight: FontWeight.w600,
-              color: AppColors.textPrimary,
+              color: context.palette.textPrimary,
             ),
             SizedBox(height: context.hp(0.01)),
             AppTextWidget(
               body,
               fontSize: context.sp(0.035),
-              color: AppColors.textPrimary,
+              color: context.palette.textPrimary,
               height: 1.42,
             ),
             SizedBox(height: context.hp(0.018)),

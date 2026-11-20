@@ -10,8 +10,8 @@ class BookingLoading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Center(
-      child: CircularProgressIndicator(color: AppColors.actionNavy),
+    return Center(
+      child: CircularProgressIndicator(color: context.palette.navy),
     );
   }
 }
@@ -29,7 +29,7 @@ class BookingEmpty extends StatelessWidget {
         child: AppTextWidget(
           message,
           fontSize: context.sp(0.034),
-          color: AppColors.textSecondary,
+          color: context.palette.textSecondary,
           textAlign: TextAlign.center,
         ),
       ),
@@ -53,7 +53,7 @@ class BookingError extends StatelessWidget {
             child: AppTextWidget(
               AppStrings.bookingLoadError,
               fontSize: context.sp(0.034),
-              color: AppColors.textSecondary,
+              color: context.palette.textSecondary,
               textAlign: TextAlign.center,
             ),
           ),
@@ -61,7 +61,7 @@ class BookingError extends StatelessWidget {
           ElevatedButton(
             onPressed: onRetry,
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.actionNavy,
+              backgroundColor: context.palette.navyFill,
               elevation: 0,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(24),

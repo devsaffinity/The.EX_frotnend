@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:gathera/constants/app_colors.dart';
+import 'package:gathera/constants/app_palette.dart';
 import 'package:gathera/data/firestore_service.dart';
 import 'package:gathera/data/models/app_user.dart';
 import 'package:gathera/data/storage_service.dart';
@@ -94,7 +95,7 @@ class EditProfileController extends GetxController {
       error ? 'Error' : 'Saved',
       message,
       snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: error ? AppColors.softCoral : AppColors.actionNavy,
+      backgroundColor: error ? AppColors.softCoral : AppPalette.current.navyFill,
       colorText: AppColors.white,
       margin: const EdgeInsets.all(16),
     );

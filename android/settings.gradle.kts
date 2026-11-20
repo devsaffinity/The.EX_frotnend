@@ -12,6 +12,7 @@ pluginManagement {
 
     repositories {
         google()
+        maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2/") }
         mavenCentral()
         gradlePluginPortal()
     }
@@ -24,6 +25,30 @@ plugins {
     id("com.google.gms.google-services") version("4.3.15") apply false
     // END: FlutterFire Configuration
     id("org.jetbrains.kotlin.android") version "2.2.0" apply false
+}
+
+// Maven Central is very slow / resets connections on some networks. Route it
+// through Google's mirror of Maven Central for every project and every plugin
+// (including the buildscript classpath of Flutter plugins such as record_android).
+val mavenCentralMirror = "https://maven-central.storage-download.googleapis.com/maven2/"
+
+fun RepositoryHandler.useMavenCentralMirror() {
+    all {
+        val repo = this
+        if (repo is MavenArtifactRepository) {
+            val current = repo.url.toString()
+            if (current.startsWith("https://repo.maven.apache.org/maven2") ||
+                current.startsWith("https://repo1.maven.org/maven2")
+            ) {
+                repo.setUrl(mavenCentralMirror)
+            }
+        }
+    }
+}
+
+gradle.allprojects {
+    buildscript.repositories.useMavenCentralMirror()
+    repositories.useMavenCentralMirror()
 }
 
 include(":app")

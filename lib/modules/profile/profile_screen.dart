@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gathera/constants/app_assets.dart';
 import 'package:gathera/constants/app_colors.dart';
+import 'package:gathera/constants/app_palette.dart';
 import 'package:gathera/constants/app_strings.dart';
 import 'package:gathera/extension/extension.dart';
 import 'package:gathera/modules/profile/profile_controller.dart';
 import 'package:gathera/modules/profile/profile_model.dart';
+import 'package:gathera/services/theme_service.dart';
 import 'package:gathera/widgets/app_text_widget.dart';
 import 'package:gathera/widgets/home_bottom_nav.dart';
 import 'package:gathera/widgets/network_avatar.dart';
@@ -16,8 +18,9 @@ class ProfileScreen extends GetView<ProfileController> {
 
   @override
   Widget build(BuildContext context) {
+    final AppPalette palette = context.palette;
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: palette.background,
       bottomNavigationBar: Obx(
         () => HomeBottomNav(
           currentIndex: controller.currentNavIndex.value,
@@ -69,8 +72,8 @@ class ProfileScreen extends GetView<ProfileController> {
                           imageUrl: controller.photoUrl,
                           size: context.wp(0.20),
                           placeholderIcon: Icons.person,
-                          backgroundColor: AppColors.whiteSoft,
-                          textColor: AppColors.textSecondary,
+                          backgroundColor: palette.surfaceSoft,
+                          textColor: palette.textSecondary,
                         ),
                       ),
                       Positioned(
@@ -104,7 +107,7 @@ class ProfileScreen extends GetView<ProfileController> {
                           () => AppTextWidget(
                             controller.displaySubtitle,
                             fontSize: context.sp(0.040),
-                            color: AppColors.textSecondary,
+                            color: palette.textSecondary,
                           ),
                         ),
                       ],
@@ -113,22 +116,29 @@ class ProfileScreen extends GetView<ProfileController> {
                   InkWell(
                     onTap: controller.openEditProfile,
                     borderRadius: BorderRadius.circular(20),
-                    child: Icon(Icons.edit_square, size: context.wp(0.045)),
+                    child: Icon(
+                      Icons.edit_square,
+                      size: context.wp(0.045),
+                      color: palette.textPrimary,
+                    ),
                   ),
                 ],
               ),
               SizedBox(height: context.hp(0.028)),
               Expanded(
                 child: ListView.builder(
-                  itemCount: controller.options.length + 1,
+                  itemCount: controller.options.length + 2,
                   itemBuilder: (BuildContext context, int index) {
-                    if (index == controller.options.length) {
+                    if (index == 0) {
+                      return const _DarkModeTile();
+                    }
+                    if (index == controller.options.length + 1) {
                       return Padding(
                         padding: EdgeInsets.only(top: context.hp(0.022)),
                         child: _LogoutText(onTap: controller.showLogoutDialog),
                       );
                     }
-                    final ProfileOptionModel item = controller.options[index];
+                    final ProfileOptionModel item = controller.options[index - 1];
                     return _ProfileLineTile(
                       title: item.title,
                       iconPath: item.iconPath,
@@ -180,14 +190,13 @@ class _ProfileLineTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppPalette palette = context.palette;
     return InkWell(
       onTap: onTap,
       child: Container(
         height: context.hp(0.072),
-        decoration: const BoxDecoration(
-          border: Border(
-            bottom: BorderSide(color: AppColors.divider, width: 1),
-          ),
+        decoration: BoxDecoration(
+          border: Border(bottom: BorderSide(color: palette.divider, width: 1)),
         ),
         child: Row(
           children: <Widget>[
@@ -196,8 +205,8 @@ class _ProfileLineTile extends StatelessWidget {
               iconPath,
               width: context.wp(0.048),
               height: context.wp(0.048),
-              colorFilter: const ColorFilter.mode(
-                AppColors.textPrimary,
+              colorFilter: ColorFilter.mode(
+                palette.textPrimary,
                 BlendMode.srcIn,
               ),
             ),
@@ -207,11 +216,55 @@ class _ProfileLineTile extends StatelessWidget {
                 title,
                 fontSize: context.sp(0.037),
                 fontWeight: FontWeight.w400,
-                color: AppColors.textPrimary,
               ),
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Row with a switch that flips between light and dark mode. The choice is
+/// stored by [ThemeService], so it is restored on the next launch.
+class _DarkModeTile extends StatelessWidget {
+  const _DarkModeTile();
+
+  @override
+  Widget build(BuildContext context) {
+    final AppPalette palette = context.palette;
+    return Container(
+      height: context.hp(0.072),
+      decoration: BoxDecoration(
+        border: Border(bottom: BorderSide(color: palette.divider, width: 1)),
+      ),
+      child: Row(
+        children: <Widget>[
+          SizedBox(width: context.wp(0.01)),
+          Icon(
+            Icons.dark_mode_outlined,
+            size: context.wp(0.048),
+            color: palette.textPrimary,
+          ),
+          SizedBox(width: context.wp(0.04)),
+          Expanded(
+            child: AppTextWidget(
+              AppStrings.darkMode,
+              fontSize: context.sp(0.037),
+              fontWeight: FontWeight.w400,
+            ),
+          ),
+          Obx(
+            () => Switch(
+              value: ThemeService.to.isDark.value,
+              onChanged: ThemeService.to.setDark,
+              activeTrackColor: palette.accent,
+              activeThumbColor: palette.onAccent,
+              inactiveTrackColor: palette.surfaceSoft,
+              inactiveThumbColor: palette.textSecondary,
+            ),
+          ),
+        ],
       ),
     );
   }

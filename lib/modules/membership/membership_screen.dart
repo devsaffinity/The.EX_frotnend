@@ -15,7 +15,7 @@ class MembershipScreen extends GetView<MembershipController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: context.palette.background,
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.fromLTRB(
@@ -34,7 +34,7 @@ class MembershipScreen extends GetView<MembershipController> {
                     AppStrings.membership,
                     fontSize: context.wp(0.045),
                     fontWeight: FontWeight.w500,
-                    color: AppColors.textPrimary,
+                    color: context.palette.textPrimary,
                   ),
                   const Spacer(),
                 ],
@@ -51,7 +51,7 @@ class MembershipScreen extends GetView<MembershipController> {
                 AppStrings.continueYourJourney,
                 fontSize: context.wp(0.065),
                 fontWeight: FontWeight.w600,
-                color: AppColors.textPrimary,
+                color: context.palette.textPrimary,
                 textAlign: TextAlign.center,
               ),
               SizedBox(height: context.hp(0.01)),
@@ -59,7 +59,7 @@ class MembershipScreen extends GetView<MembershipController> {
                 AppStrings.continueJourneySubtitle,
                 fontSize: context.wp(0.036),
                 fontWeight: FontWeight.w400,
-                color: AppColors.textSecondary,
+                color: context.palette.textSecondary,
                 textAlign: TextAlign.center,
                 height: 1.35,
               ),
@@ -88,7 +88,7 @@ class MembershipScreen extends GetView<MembershipController> {
                 child: ElevatedButton(
                   onPressed: controller.onViewPlansTap,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.actionNavy,
+                    backgroundColor: context.palette.navyFill,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(30),
@@ -130,9 +130,9 @@ class _MembershipFeatureTile extends StatelessWidget {
         Container(
           width: context.wp(0.09),
           height: context.wp(0.09),
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: Color(0xFFFFF7F1),
+            color: context.palette.tint(Color(0xFFFFF7F1)),
           ),
           child: Center(
             child: SvgPicture.asset(
@@ -155,14 +155,14 @@ class _MembershipFeatureTile extends StatelessWidget {
                 title,
                 fontSize: context.wp(0.043),
                 fontWeight: FontWeight.w500,
-                color: AppColors.textPrimary,
+                color: context.palette.textPrimary,
               ),
               SizedBox(height: context.hp(0.004)),
               AppTextWidget(
                 subtitle,
                 fontSize: context.wp(0.032),
                 fontWeight: FontWeight.w400,
-                color: AppColors.textPrimary,
+                color: context.palette.textPrimary,
                 height: 1.35,
               ),
             ],

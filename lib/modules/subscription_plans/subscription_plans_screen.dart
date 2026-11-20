@@ -12,7 +12,7 @@ class SubscriptionPlansScreen extends GetView<SubscriptionPlansController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: context.palette.background,
       body: SafeArea(
         child: Padding(
           padding: context.symmetricPadding(horizontal: 0.045, vertical: 0.02),
@@ -24,22 +24,22 @@ class SubscriptionPlansScreen extends GetView<SubscriptionPlansController> {
                 AppStrings.subscriptionPlans,
                 fontSize: context.sp(0.047),
                 fontWeight: FontWeight.w600,
-                color: AppColors.textPrimary,
+                color: context.palette.textPrimary,
               ),
               SizedBox(height: context.hp(0.004)),
               AppTextWidget(
                 AppStrings.selectSuitablePlan,
                 fontSize: context.sp(0.03),
                 fontWeight: FontWeight.w400,
-                color: AppColors.textSecondary,
+                color: context.palette.textSecondary,
               ),
               SizedBox(height: context.hp(0.03)),
               Expanded(
                 child: Obx(() {
                   if (controller.isLoading.value) {
-                    return const Center(
+                    return Center(
                       child: CircularProgressIndicator(
-                        color: AppColors.actionNavy,
+                        color: context.palette.navy,
                       ),
                     );
                   }
@@ -52,7 +52,7 @@ class SubscriptionPlansScreen extends GetView<SubscriptionPlansController> {
                         child: AppTextWidget(
                           AppStrings.plansUnavailable,
                           fontSize: context.sp(0.034),
-                          color: AppColors.textSecondary,
+                          color: context.palette.textSecondary,
                           textAlign: TextAlign.center,
                         ),
                       ),
@@ -90,8 +90,8 @@ class SubscriptionPlansScreen extends GetView<SubscriptionPlansController> {
                         ? null
                         : controller.onSubscribeNowTap,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.actionNavy,
-                      disabledBackgroundColor: AppColors.actionNavy.withValues(
+                      backgroundColor: context.palette.navyFill,
+                      disabledBackgroundColor: context.palette.navyFill.withValues(
                         alpha: 0.5,
                       ),
                       elevation: 0,
@@ -139,7 +139,7 @@ class _PurchaseFooter extends GetView<SubscriptionPlansController> {
               AppStrings.restorePurchases,
               fontSize: context.sp(0.032),
               fontWeight: FontWeight.w500,
-              color: AppColors.actionNavy,
+              color: context.palette.navy,
             ),
           ),
         ),
@@ -147,7 +147,7 @@ class _PurchaseFooter extends GetView<SubscriptionPlansController> {
           AppStrings.autoRenewNotice,
           fontSize: context.sp(0.024),
           fontWeight: FontWeight.w400,
-          color: AppColors.textSecondary,
+          color: context.palette.textSecondary,
           textAlign: TextAlign.center,
         ),
         SizedBox(height: context.hp(0.008)),
@@ -161,7 +161,7 @@ class _PurchaseFooter extends GetView<SubscriptionPlansController> {
             AppTextWidget(
               '  ·  ',
               fontSize: context.sp(0.026),
-              color: AppColors.textSecondary,
+              color: context.palette.textSecondary,
             ),
             _LegalLink(
               label: AppStrings.privacyPolicyLink,
@@ -188,7 +188,7 @@ class _LegalLink extends StatelessWidget {
         label,
         fontSize: context.sp(0.026),
         fontWeight: FontWeight.w500,
-        color: AppColors.actionNavy,
+        color: context.palette.navy,
         decoration: TextDecoration.underline,
       ),
     );
@@ -220,10 +220,10 @@ class _PlanCard extends StatelessWidget {
           vertical: context.hp(0.02),
         ),
         decoration: BoxDecoration(
-          color: const Color(0xFFFFFDF8),
+          color: context.palette.tint(Color(0xFFFFFDF8)),
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
-            color: isSelected ? AppColors.actionNavy : Colors.transparent,
+            color: isSelected ? context.palette.navy : Colors.transparent,
             width: isSelected ? 1 : 0,
           ),
         ),
@@ -240,7 +240,7 @@ class _PlanCard extends StatelessWidget {
                         plan.title,
                         fontSize: context.sp(0.039),
                         fontWeight: FontWeight.w500,
-                        color: AppColors.textPrimary,
+                        color: context.palette.textPrimary,
                       ),
                       if (plan.badge != null) ...<Widget>[
                         SizedBox(width: context.wp(0.02)),
@@ -268,7 +268,7 @@ class _PlanCard extends StatelessWidget {
                   text: TextSpan(
                     style: TextStyle(
                       fontFamily: AppStrings.fontFamily,
-                      color: AppColors.textPrimary,
+                      color: context.palette.textPrimary,
                     ),
                     children: <TextSpan>[
                       TextSpan(
@@ -311,7 +311,7 @@ class _PlanCard extends StatelessWidget {
                       child: Icon(
                         Icons.check_circle_outline_rounded,
                         size: context.wp(0.04),
-                        color: AppColors.textPrimary,
+                        color: context.palette.textPrimary,
                       ),
                     ),
                     SizedBox(width: context.wp(0.02)),
@@ -320,7 +320,7 @@ class _PlanCard extends StatelessWidget {
                         feature,
                         fontSize: context.sp(0.031),
                         fontWeight: FontWeight.w400,
-                        color: AppColors.textPrimary,
+                        color: context.palette.textPrimary,
                       ),
                     ),
                   ],

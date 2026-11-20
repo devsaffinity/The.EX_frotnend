@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:gathera/constants/app_colors.dart';
+import 'package:gathera/constants/app_palette.dart';
 import 'package:gathera/constants/app_strings.dart';
 import 'package:gathera/extension/extension.dart';
 
@@ -12,10 +12,10 @@ class AuthTextField extends StatelessWidget {
   final IconData? suffixIcon;
   final VoidCallback? onSuffixTap;
   final ValueChanged<String>? onChanged;
-  final Color fillColor;
-  final Color iconColor;
-  final Color textColor;
-  final Color hintColor;
+  final Color? fillColor;
+  final Color? iconColor;
+  final Color? textColor;
+  final Color? hintColor;
   final double? height;
 
   const AuthTextField({
@@ -28,15 +28,20 @@ class AuthTextField extends StatelessWidget {
     this.suffixIcon,
     this.onSuffixTap,
     this.onChanged,
-    this.fillColor = AppColors.whiteSoft,
-    this.iconColor = AppColors.textSecondary,
-    this.textColor = AppColors.textPrimary,
-    this.hintColor = AppColors.textSecondary,
+    this.fillColor,
+    this.iconColor,
+    this.textColor,
+    this.hintColor,
     this.height,
   });
 
   @override
   Widget build(BuildContext context) {
+    final AppPalette palette = context.palette;
+    final Color fillColor = this.fillColor ?? palette.surfaceSoft;
+    final Color iconColor = this.iconColor ?? palette.textSecondary;
+    final Color textColor = this.textColor ?? palette.textPrimary;
+    final Color hintColor = this.hintColor ?? palette.textSecondary;
     return SizedBox(
       height: height ?? context.hp(0.058),
       child: TextField(

@@ -14,7 +14,7 @@ class ContentDetailScreen extends GetView<ContentDetailController> {
   Widget build(BuildContext context) {
     final content = controller.content;
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: context.palette.background,
       body: SafeArea(
         child: Padding(
           padding: context.symmetricPadding(horizontal: 0.055, vertical: 0.018),
@@ -40,15 +40,15 @@ class ContentDetailScreen extends GetView<ContentDetailController> {
                         height: context.wp(0.1),
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: AppColors.white,
-                          border: Border.all(color: AppColors.actionNavy),
+                          color: context.palette.surface,
+                          border: Border.all(color: context.palette.navy),
                         ),
                         child: Icon(
                           controller.isSaved.value
                               ? Icons.bookmark
                               : Icons.bookmark_border_rounded,
                           size: context.wp(0.05),
-                          color: AppColors.actionNavy,
+                          color: context.palette.navy,
                         ),
                       ),
                     ),
@@ -64,7 +64,7 @@ class ContentDetailScreen extends GetView<ContentDetailController> {
                       content.title,
                       fontSize: context.sp(0.055),
                       fontWeight: FontWeight.w700,
-                      color: AppColors.textPrimary,
+                      color: context.palette.textPrimary,
                       height: 1.25,
                     ),
                     SizedBox(height: context.hp(0.012)),
@@ -76,7 +76,7 @@ class ContentDetailScreen extends GetView<ContentDetailController> {
                               '${AppStrings.byAuthor} ${content.speaker}',
                               fontSize: context.sp(0.032),
                               fontWeight: FontWeight.w500,
-                              color: AppColors.textSecondary,
+                              color: context.palette.textSecondary,
                             ),
                           ),
                         if (content.category.isNotEmpty)
@@ -86,14 +86,14 @@ class ContentDetailScreen extends GetView<ContentDetailController> {
                               vertical: context.hp(0.006),
                             ),
                             decoration: BoxDecoration(
-                              color: AppColors.softCream,
+                              color: context.palette.tint(AppColors.softCream),
                               borderRadius: BorderRadius.circular(20),
-                              border: Border.all(color: AppColors.border),
+                              border: Border.all(color: context.palette.border),
                             ),
                             child: AppTextWidget(
                               content.category,
                               fontSize: context.sp(0.026),
-                              color: AppColors.textPrimary,
+                              color: context.palette.textPrimary,
                             ),
                           ),
                       ],
@@ -102,7 +102,7 @@ class ContentDetailScreen extends GetView<ContentDetailController> {
                     AppTextWidget(
                       content.description,
                       fontSize: context.sp(0.032),
-                      color: AppColors.textPrimary,
+                      color: context.palette.textPrimary,
                       height: 1.6,
                       textAlign: TextAlign.start,
                     ),
@@ -121,8 +121,8 @@ class ContentDetailScreen extends GetView<ContentDetailController> {
                         ? null
                         : controller.downloadPdf,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.actionNavy,
-                      disabledBackgroundColor: AppColors.actionNavy,
+                      backgroundColor: context.palette.navyFill,
+                      disabledBackgroundColor: context.palette.navyFill,
                       elevation: 0,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(32),

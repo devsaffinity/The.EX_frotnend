@@ -16,7 +16,7 @@ class GroupDetailScreen extends GetView<GroupDetailController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: context.palette.background,
       body: SafeArea(
         child: Padding(
           padding: context.symmetricPadding(horizontal: 0.05, vertical: 0.02),
@@ -30,15 +30,15 @@ class GroupDetailScreen extends GetView<GroupDetailController> {
                       AppAssets.backArrow,
                       width: context.wp(0.04),
                       height: context.wp(0.04),
-                      colorFilter: const ColorFilter.mode(
-                        AppColors.primary,
+                      colorFilter: ColorFilter.mode(
+                        context.palette.primary,
                         BlendMode.srcIn,
                       ),
                     ),
                   ),
                   const Spacer(),
                   PopupMenuButton<String>(
-                    color: AppColors.white,
+                    color: context.palette.surface,
                     elevation: 8,
                     padding: EdgeInsets.zero,
                     shape: RoundedRectangleBorder(
@@ -59,7 +59,7 @@ class GroupDetailScreen extends GetView<GroupDetailController> {
                             child: AppTextWidget(
                               AppStrings.addMembers,
                               fontSize: context.sp(0.031),
-                              color: AppColors.textPrimary,
+                              color: context.palette.textPrimary,
                             ),
                           ),
                           PopupMenuItem<String>(
@@ -67,7 +67,7 @@ class GroupDetailScreen extends GetView<GroupDetailController> {
                             child: AppTextWidget(
                               AppStrings.changeName,
                               fontSize: context.sp(0.031),
-                              color: AppColors.textPrimary,
+                              color: context.palette.textPrimary,
                             ),
                           ),
                         ],
@@ -76,7 +76,7 @@ class GroupDetailScreen extends GetView<GroupDetailController> {
                       child: Icon(
                         Icons.menu_rounded,
                         size: context.wp(0.052),
-                        color: AppColors.primary,
+                        color: context.palette.primary,
                       ),
                     ),
                   ),
@@ -86,9 +86,9 @@ class GroupDetailScreen extends GetView<GroupDetailController> {
               Container(
                 width: context.wp(0.19),
                 height: context.wp(0.19),
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: Color(0xFFFCE2E3),
+                  color: context.palette.tint(Color(0xFFFCE2E3)),
                 ),
                 child: Icon(
                   Icons.chat_bubble_rounded,
@@ -108,29 +108,29 @@ class GroupDetailScreen extends GetView<GroupDetailController> {
               AppTextWidget(
                 AppStrings.communityOnline,
                 fontSize: context.sp(0.032),
-                color: AppColors.textSecondary,
+                color: context.palette.textSecondary,
               ),
               SizedBox(height: context.hp(0.012)),
               AppTextWidget(
                 AppStrings.createdBy,
                 fontSize: context.sp(0.029),
-                color: AppColors.textSecondary,
+                color: context.palette.textSecondary,
               ),
               SizedBox(height: context.hp(0.022)),
               Container(
                 height: context.hp(0.058),
                 padding: EdgeInsets.symmetric(horizontal: context.wp(0.038)),
                 decoration: BoxDecoration(
-                  color: AppColors.white,
+                  color: context.palette.surface,
                   borderRadius: BorderRadius.circular(30),
-                  border: Border.all(color: AppColors.border),
+                  border: Border.all(color: context.palette.border),
                 ),
                 child: Row(
                   children: <Widget>[
                     Icon(
                       Icons.search_rounded,
                       size: context.wp(0.045),
-                      color: AppColors.primary,
+                      color: context.palette.primary,
                     ),
                     SizedBox(width: context.wp(0.02)),
                     Expanded(
@@ -139,7 +139,7 @@ class GroupDetailScreen extends GetView<GroupDetailController> {
                         style: TextStyle(
                           fontFamily: AppStrings.fontFamily,
                           fontSize: context.sp(0.029),
-                          color: AppColors.textPrimary,
+                          color: context.palette.textPrimary,
                         ),
                         decoration: const InputDecoration(
                           isCollapsed: true,
@@ -177,6 +177,7 @@ class GroupDetailScreen extends GetView<GroupDetailController> {
                           role: member.role,
                           avatarColor: member.avatarColor,
                           avatarTextColor: member.avatarTextColor,
+                          isOnline: true,
                         ),
                       ),
                       SizedBox(height: context.hp(0.008)),
@@ -184,7 +185,7 @@ class GroupDetailScreen extends GetView<GroupDetailController> {
                         child: AppTextWidget(
                           AppStrings.viewMoreMembers,
                           fontSize: context.sp(0.031),
-                          color: AppColors.primary,
+                          color: context.palette.primary,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -208,7 +209,7 @@ class GroupDetailScreen extends GetView<GroupDetailController> {
       context: context,
       builder: (BuildContext ctx) {
         return AlertDialog(
-          backgroundColor: AppColors.white,
+          backgroundColor: context.palette.surface,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
           ),
@@ -223,11 +224,11 @@ class GroupDetailScreen extends GetView<GroupDetailController> {
             style: TextStyle(
               fontFamily: AppStrings.fontFamily,
               fontSize: context.sp(0.032),
-              color: AppColors.textPrimary,
+              color: context.palette.textPrimary,
             ),
             decoration: InputDecoration(
               filled: true,
-              fillColor: AppColors.whiteSoft,
+              fillColor: context.palette.surfaceSoft,
               hintText: AppStrings.groupName,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(10),
@@ -241,7 +242,7 @@ class GroupDetailScreen extends GetView<GroupDetailController> {
               child: AppTextWidget(
                 AppStrings.cancel,
                 fontSize: context.sp(0.032),
-                color: AppColors.textSecondary,
+                color: context.palette.textSecondary,
               ),
             ),
             ElevatedButton(
@@ -250,7 +251,7 @@ class GroupDetailScreen extends GetView<GroupDetailController> {
                 Navigator.of(ctx).pop();
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.actionNavy,
+                backgroundColor: context.palette.navyFill,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(24),
                 ),
@@ -281,8 +282,8 @@ class _CircleIconButton extends StatelessWidget {
       height: context.wp(0.1),
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: AppColors.white,
-        border: Border.all(color: AppColors.primary),
+        color: context.palette.surface,
+        border: Border.all(color: context.palette.primary),
       ),
       child: Center(child: child),
     );
@@ -310,7 +311,7 @@ class _SectionTitle extends StatelessWidget {
       title,
       fontSize: context.sp(0.031),
       fontWeight: FontWeight.w400,
-      color: AppColors.textSecondary,
+      color: context.palette.textSecondary,
     );
   }
 }

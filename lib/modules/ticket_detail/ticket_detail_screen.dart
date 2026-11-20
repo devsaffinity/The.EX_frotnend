@@ -27,7 +27,7 @@ class TicketDetailScreen extends GetView<TicketDetailController> {
     ].where((String s) => s.isNotEmpty).join(' - ');
 
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: context.palette.background,
       body: SafeArea(
         child: Padding(
           padding: context.symmetricPadding(horizontal: 0.05, vertical: 0.02),
@@ -60,7 +60,7 @@ class TicketDetailScreen extends GetView<TicketDetailController> {
                             t.name,
                             fontSize: context.sp(0.055),
                             fontWeight: FontWeight.w700,
-                            color: AppColors.textPrimary,
+                            color: context.palette.textPrimary,
                           ),
                         ),
                         if (t.type.isNotEmpty)
@@ -70,14 +70,14 @@ class TicketDetailScreen extends GetView<TicketDetailController> {
                               vertical: context.hp(0.006),
                             ),
                             decoration: BoxDecoration(
-                              color: AppColors.softCream,
+                              color: context.palette.tint(AppColors.softCream),
                               borderRadius: BorderRadius.circular(20),
-                              border: Border.all(color: AppColors.border),
+                              border: Border.all(color: context.palette.border),
                             ),
                             child: AppTextWidget(
                               t.type,
                               fontSize: context.sp(0.028),
-                              color: AppColors.textPrimary,
+                              color: context.palette.textPrimary,
                             ),
                           ),
                       ],
@@ -91,7 +91,7 @@ class TicketDetailScreen extends GetView<TicketDetailController> {
                               : controller.priceLabel,
                           fontSize: context.sp(0.05),
                           fontWeight: FontWeight.w700,
-                          color: AppColors.textPrimary,
+                          color: context.palette.textPrimary,
                         ),
                         const Spacer(),
                         AppTextWidget(
@@ -128,7 +128,7 @@ class TicketDetailScreen extends GetView<TicketDetailController> {
                       AppTextWidget(
                         t.description,
                         fontSize: context.sp(0.032),
-                        color: AppColors.textPrimary,
+                        color: context.palette.textPrimary,
                         height: 1.5,
                       ),
                     ],
@@ -198,13 +198,13 @@ class _IconLine extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: <Widget>[
-        Icon(icon, size: context.wp(0.045), color: AppColors.textSecondary),
+        Icon(icon, size: context.wp(0.045), color: context.palette.textSecondary),
         SizedBox(width: context.wp(0.02)),
         Expanded(
           child: AppTextWidget(
             text,
             fontSize: context.sp(0.032),
-            color: AppColors.textPrimary,
+            color: context.palette.textPrimary,
           ),
         ),
       ],
@@ -232,17 +232,17 @@ class _LinkChip extends StatelessWidget {
         padding: context.symmetricPadding(horizontal: 0.04, vertical: 0.01),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(24),
-          border: Border.all(color: AppColors.actionNavy),
+          border: Border.all(color: context.palette.navy),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            Icon(icon, size: context.wp(0.042), color: AppColors.actionNavy),
+            Icon(icon, size: context.wp(0.042), color: context.palette.navy),
             SizedBox(width: context.wp(0.02)),
             AppTextWidget(
               label,
               fontSize: context.sp(0.032),
-              color: AppColors.actionNavy,
+              color: context.palette.navy,
               fontWeight: FontWeight.w500,
             ),
           ],
@@ -267,13 +267,13 @@ class _ViewEventLink extends StatelessWidget {
             AppStrings.viewEventDetails,
             fontSize: context.sp(0.034),
             fontWeight: FontWeight.w600,
-            color: AppColors.actionNavy,
+            color: context.palette.navy,
           ),
           SizedBox(width: context.wp(0.01)),
           Icon(
             Icons.arrow_forward_rounded,
             size: context.wp(0.045),
-            color: AppColors.actionNavy,
+            color: context.palette.navy,
           ),
         ],
       ),

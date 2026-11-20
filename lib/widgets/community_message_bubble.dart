@@ -111,17 +111,17 @@ class CommunityMessageBubble extends StatelessWidget {
                         placeholder: (_, __) => Container(
                           width: context.wp(0.5),
                           height: context.wp(0.5),
-                          color: AppColors.whiteSoft,
+                          color: context.palette.surfaceSoft,
                           alignment: Alignment.center,
-                          child: const CircularProgressIndicator(
+                          child: CircularProgressIndicator(
                             strokeWidth: 2,
-                            color: AppColors.primary,
+                            color: context.palette.primary,
                           ),
                         ),
                         errorWidget: (_, __, ___) => Container(
                           width: context.wp(0.5),
                           height: context.wp(0.3),
-                          color: AppColors.whiteSoft,
+                          color: context.palette.surfaceSoft,
                           alignment: Alignment.center,
                           child: const Icon(Icons.broken_image_outlined),
                         ),
@@ -170,7 +170,7 @@ class CommunityMessageBubble extends StatelessWidget {
                                       vertical: context.hp(0.0025),
                                     ),
                                     decoration: BoxDecoration(
-                                      color: const Color(0xFFFFE8B9),
+                                      color: context.palette.tint(Color(0xFFFFE8B9)),
                                       borderRadius: BorderRadius.circular(10),
                                     ),
                                     child: AppTextWidget(
@@ -239,7 +239,7 @@ class _ReactionChip extends StatelessWidget {
           AppTextWidget(
             reaction.count,
             fontSize: context.sp(0.02),
-            color: AppColors.textSecondary,
+            color: context.palette.textSecondary,
             fontWeight: FontWeight.w400,
           ),
         ],

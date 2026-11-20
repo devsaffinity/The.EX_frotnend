@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:gathera/constants/app_colors.dart';
 import 'package:gathera/extension/extension.dart';
 import 'package:gathera/widgets/app_text_widget.dart';
 
@@ -57,7 +56,7 @@ class NotificationItemCard extends StatelessWidget {
               AppTextWidget(
                 body,
                 fontSize: context.sp(0.0305),
-                color: AppColors.textSecondary,
+                color: context.palette.textSecondary,
                 height: 1.35,
               ),
             ],
@@ -67,7 +66,7 @@ class NotificationItemCard extends StatelessWidget {
         AppTextWidget(
           time,
           fontSize: context.sp(0.028),
-          color: AppColors.textSecondary,
+          color: context.palette.textSecondary,
         ),
       ],
     );

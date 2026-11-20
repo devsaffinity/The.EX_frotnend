@@ -16,7 +16,7 @@ class CommunityChatScreen extends GetView<CommunityChatController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: context.palette.background,
       body: SafeArea(
         child: Padding(
           padding: context.symmetricPadding(horizontal: 0.05, vertical: 0.02),
@@ -46,7 +46,7 @@ class CommunityChatScreen extends GetView<CommunityChatController> {
                             AppTextWidget(
                               AppStrings.communityOnline,
                               fontSize: context.sp(0.027),
-                              color: AppColors.textSecondary,
+                              color: context.palette.textSecondary,
                             ),
                           ],
                         ),
@@ -54,7 +54,7 @@ class CommunityChatScreen extends GetView<CommunityChatController> {
                     ),
                   ),
                   PopupMenuButton<String>(
-                    color: AppColors.white,
+                    color: context.palette.surface,
                     elevation: 8,
                     padding: EdgeInsets.zero,
                     shape: RoundedRectangleBorder(
@@ -69,7 +69,7 @@ class CommunityChatScreen extends GetView<CommunityChatController> {
                             child: AppTextWidget(
                               AppStrings.communityInfo,
                               fontSize: context.sp(0.031),
-                              color: AppColors.textPrimary,
+                              color: context.palette.textPrimary,
                             ),
                           ),
                           PopupMenuItem<String>(
@@ -77,7 +77,7 @@ class CommunityChatScreen extends GetView<CommunityChatController> {
                             child: AppTextWidget(
                               AppStrings.search,
                               fontSize: context.sp(0.031),
-                              color: AppColors.textPrimary,
+                              color: context.palette.textPrimary,
                             ),
                           ),
                           PopupMenuItem<String>(
@@ -85,7 +85,7 @@ class CommunityChatScreen extends GetView<CommunityChatController> {
                             child: AppTextWidget(
                               AppStrings.muteNotifications,
                               fontSize: context.sp(0.031),
-                              color: AppColors.textPrimary,
+                              color: context.palette.textPrimary,
                             ),
                           ),
                           PopupMenuItem<String>(
@@ -93,7 +93,7 @@ class CommunityChatScreen extends GetView<CommunityChatController> {
                             child: AppTextWidget(
                               AppStrings.exitGroup,
                               fontSize: context.sp(0.031),
-                              color: AppColors.textPrimary,
+                              color: context.palette.textPrimary,
                             ),
                           ),
                         ],
@@ -117,7 +117,7 @@ class CommunityChatScreen extends GetView<CommunityChatController> {
                       vertical: context.hp(0.012),
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFFCEAEA),
+                      color: context.palette.tint(Color(0xFFFCEAEA)),
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Row(
@@ -132,7 +132,7 @@ class CommunityChatScreen extends GetView<CommunityChatController> {
                           child: AppTextWidget(
                             '${pinned.sender}: ${pinned.body}',
                             fontSize: context.sp(0.025),
-                            color: AppColors.textPrimary,
+                            color: context.palette.textPrimary,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -143,7 +143,7 @@ class CommunityChatScreen extends GetView<CommunityChatController> {
                           child: Icon(
                             Icons.close_rounded,
                             size: context.wp(0.04),
-                            color: AppColors.textSecondary,
+                            color: context.palette.textSecondary,
                           ),
                         ),
                       ],
@@ -153,25 +153,25 @@ class CommunityChatScreen extends GetView<CommunityChatController> {
               }),
               Row(
                 children: <Widget>[
-                  const Expanded(child: Divider(color: AppColors.border)),
+                  Expanded(child: Divider(color: context.palette.border)),
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: context.wp(0.03)),
                     child: AppTextWidget(
                       AppStrings.today,
                       fontSize: context.sp(0.027),
-                      color: AppColors.textSecondary,
+                      color: context.palette.textSecondary,
                     ),
                   ),
-                  const Expanded(child: Divider(color: AppColors.border)),
+                  Expanded(child: Divider(color: context.palette.border)),
                 ],
               ),
               SizedBox(height: context.hp(0.016)),
               Expanded(
                 child: Obx(() {
                   if (controller.isLoading.value) {
-                    return const Center(
+                    return Center(
                       child: CircularProgressIndicator(
-                        color: AppColors.actionNavy,
+                        color: context.palette.navy,
                       ),
                     );
                   }
@@ -180,7 +180,7 @@ class CommunityChatScreen extends GetView<CommunityChatController> {
                       child: AppTextWidget(
                         AppStrings.noMessagesYet,
                         fontSize: context.sp(0.03),
-                        color: AppColors.textSecondary,
+                        color: context.palette.textSecondary,
                       ),
                     );
                   }
@@ -239,7 +239,7 @@ class CommunityChatScreen extends GetView<CommunityChatController> {
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(30),
                           border: Border.all(
-                            color: AppColors.actionNavy.withValues(alpha: 0.5),
+                            color: context.palette.navy.withValues(alpha: 0.5),
                           ),
                         ),
                         child: Align(
@@ -253,7 +253,7 @@ class CommunityChatScreen extends GetView<CommunityChatController> {
                             ),
                             style: TextStyle(
                               fontSize: context.sp(0.03),
-                              color: AppColors.textPrimary,
+                              color: context.palette.textPrimary,
                               fontFamily: AppStrings.fontFamily,
                             ),
                           ),
@@ -280,9 +280,9 @@ class CommunityChatScreen extends GetView<CommunityChatController> {
                       child: Container(
                         width: context.wp(0.102),
                         height: context.wp(0.102),
-                        decoration: const BoxDecoration(
+                        decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: AppColors.actionNavy,
+                          color: context.palette.navyFill,
                         ),
                         child: controller.isSending.value
                             ? Padding(
@@ -327,16 +327,16 @@ class _CircleBackButton extends StatelessWidget {
         height: context.wp(0.1),
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: AppColors.white,
-          border: Border.all(color: AppColors.actionNavy),
+          color: context.palette.surface,
+          border: Border.all(color: context.palette.navy),
         ),
         child: Center(
           child: SvgPicture.asset(
             AppAssets.backArrow,
             width: context.wp(0.038),
             height: context.wp(0.038),
-            colorFilter: const ColorFilter.mode(
-              AppColors.actionNavy,
+            colorFilter: ColorFilter.mode(
+              context.palette.navy,
               BlendMode.srcIn,
             ),
           ),
@@ -358,13 +358,13 @@ class _MenuCircleButton extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: AppColors.white,
-        border: Border.all(color: AppColors.actionNavy),
+        color: context.palette.surface,
+        border: Border.all(color: context.palette.navy),
       ),
       child: Icon(
         Icons.menu_rounded,
         size: size * 0.52,
-        color: AppColors.actionNavy,
+        color: context.palette.navy,
       ),
     );
   }
@@ -393,7 +393,7 @@ class _RecordingBar extends StatelessWidget {
             height: context.wp(0.102),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: AppColors.white,
+              color: context.palette.surface,
               border: Border.all(color: AppColors.softCoral),
             ),
             child: Icon(
@@ -411,7 +411,7 @@ class _RecordingBar extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(30),
               border: Border.all(
-                color: AppColors.actionNavy.withValues(alpha: 0.5),
+                color: context.palette.navy.withValues(alpha: 0.5),
               ),
             ),
             child: Row(
@@ -428,7 +428,7 @@ class _RecordingBar extends StatelessWidget {
                 AppTextWidget(
                   '${AppStrings.recording}  $label',
                   fontSize: context.sp(0.03),
-                  color: AppColors.textPrimary,
+                  color: context.palette.textPrimary,
                 ),
               ],
             ),
@@ -441,9 +441,9 @@ class _RecordingBar extends StatelessWidget {
           child: Container(
             width: context.wp(0.102),
             height: context.wp(0.102),
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: AppColors.actionNavy,
+              color: context.palette.navyFill,
             ),
             child: Icon(
               Icons.send_rounded,
@@ -470,10 +470,10 @@ class _ActionCircleButton extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: AppColors.white,
-        border: Border.all(color: AppColors.actionNavy.withValues(alpha: 0.6)),
+        color: context.palette.surface,
+        border: Border.all(color: context.palette.navy.withValues(alpha: 0.6)),
       ),
-      child: Icon(icon, size: size * 0.5, color: AppColors.actionNavy),
+      child: Icon(icon, size: size * 0.5, color: context.palette.navy),
     );
   }
 }

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:gathera/constants/app_colors.dart';
+import 'package:gathera/constants/app_palette.dart';
 import 'package:gathera/data/firestore_service.dart';
 import 'package:gathera/modules/session_detail/session_detail_model.dart';
 import 'package:gathera/routes/app_routes.dart';
@@ -103,7 +104,7 @@ class SessionDetailController extends GetxController {
       error ? 'Error' : 'Reminder',
       message,
       snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: error ? AppColors.softCoral : AppColors.actionNavy,
+      backgroundColor: error ? AppColors.softCoral : AppPalette.current.navyFill,
       colorText: AppColors.white,
       margin: const EdgeInsets.all(16),
     );

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:gathera/constants/app_colors.dart';
 import 'package:gathera/constants/app_strings.dart';
 import 'package:gathera/extension/extension.dart';
 import 'package:gathera/widgets/app_text_widget.dart';
@@ -28,13 +27,13 @@ class SkipButton extends StatelessWidget {
               AppStrings.skip,
               fontSize: context.sp(0.034),
               fontWeight: FontWeight.w500,
-              color: AppColors.textSecondary,
+              color: context.palette.textSecondary,
             ),
             SizedBox(width: context.wp(0.008)),
             Icon(
               Icons.arrow_forward_rounded,
               size: context.wp(0.04),
-              color: AppColors.textSecondary,
+              color: context.palette.textSecondary,
             ),
           ],
         ),

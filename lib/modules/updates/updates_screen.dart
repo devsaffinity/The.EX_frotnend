@@ -17,7 +17,7 @@ class UpdatesScreen extends GetView<UpdatesController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: context.palette.background,
       bottomNavigationBar: Obx(
         () => HomeBottomNav(
           currentIndex: controller.currentNavIndex.value,
@@ -53,13 +53,13 @@ class UpdatesScreen extends GetView<UpdatesController> {
                         AppTextWidget(
                           AppStrings.sectionWave,
                           fontSize: context.sp(0.028),
-                          color: AppColors.textSecondary,
+                          color: context.palette.textSecondary,
                         ),
                       ],
                     ),
                   ),
                   PopupMenuButton<String>(
-                    color: AppColors.white,
+                    color: context.palette.surface,
                     elevation: 8,
                     padding: EdgeInsets.zero,
                     shape: RoundedRectangleBorder(
@@ -103,13 +103,13 @@ class UpdatesScreen extends GetView<UpdatesController> {
                       height: context.wp(0.1),
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: AppColors.white,
-                        border: Border.all(color: AppColors.bg_color),
+                        color: context.palette.surface,
+                        border: Border.all(color: context.palette.navy),
                       ),
                       child: Icon(
                         Icons.menu_rounded,
                         size: context.wp(0.06),
-                        color: AppColors.bg_color,
+                        color: context.palette.navy,
                       ),
                     ),
                   ),
@@ -135,9 +135,9 @@ class UpdatesScreen extends GetView<UpdatesController> {
                                 vertical: context.hp(0.01),
                               ),
                               decoration: BoxDecoration(
-                                color: isSelected ? AppColors.bg_color : AppColors.white,
+                                color: isSelected ? context.palette.navyFill : context.palette.surface,
                                 borderRadius: BorderRadius.circular(10),
-                                border: Border.all(color: AppColors.bg_color),
+                                border: Border.all(color: context.palette.navy),
                               ),
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
@@ -154,7 +154,7 @@ class UpdatesScreen extends GetView<UpdatesController> {
                                         width: context.wp(0.034),
                                         height: context.wp(0.034),
                                         colorFilter: ColorFilter.mode(
-                                          isSelected ? AppColors.white : AppColors.bg_color,
+                                          isSelected ? AppColors.white : context.palette.navy,
                                           BlendMode.srcIn,
                                         ),
                                       ),
@@ -163,7 +163,7 @@ class UpdatesScreen extends GetView<UpdatesController> {
                                     controller.tabs[index],
                                     fontSize: context.sp(0.027),
                                     fontWeight: FontWeight.w400,
-                                    color: isSelected ? AppColors.white : AppColors.bg_color,
+                                    color: isSelected ? AppColors.white : context.palette.navy,
                                   ),
                                 ],
                               ),
@@ -179,9 +179,9 @@ class UpdatesScreen extends GetView<UpdatesController> {
               Expanded(
                 child: Obx(() {
                   if (controller.isLoading.value) {
-                    return const Center(
+                    return Center(
                       child: CircularProgressIndicator(
-                        color: AppColors.primary,
+                        color: context.palette.primary,
                       ),
                     );
                   }
@@ -193,7 +193,7 @@ class UpdatesScreen extends GetView<UpdatesController> {
                       child: AppTextWidget(
                         AppStrings.noUpdatesYet,
                         fontSize: context.sp(0.032),
-                        color: AppColors.textSecondary,
+                        color: context.palette.textSecondary,
                       ),
                     );
                   }
