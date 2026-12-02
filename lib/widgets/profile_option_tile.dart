@@ -29,7 +29,9 @@ class ProfileOptionTile extends StatelessWidget {
         decoration: BoxDecoration(
           color: context.palette.surface,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: context.palette.border.withValues(alpha: 0.6)),
+          border: Border.all(
+            color: context.palette.border.withValues(alpha: 0.6),
+          ),
         ),
         child: Row(
           children: <Widget>[
@@ -39,7 +41,9 @@ class ProfileOptionTile extends StatelessWidget {
               height: context.wp(0.11),
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: context.palette.tint(Color(0xFFF4F5FA)), // 🔥 softer bg like UI
+                color: context.palette.tint(
+                  Color(0xFFF4F5FA),
+                ), // 🔥 softer bg like UI
               ),
               child: Center(
                 child: SvgPicture.asset(

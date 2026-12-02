@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:gathera/constants/app_colors.dart';
 import 'package:gathera/extension/extension.dart';
 import 'package:get/get.dart';
 
 class AppBackButton extends StatelessWidget {
   final VoidCallback? onTap;
-  final Color color;
+
+  /// Defaults to the theme's navy (light in dark mode so it stays visible).
+  final Color? color;
   final double? size;
   final double? iconSize;
   final double borderWidth;
@@ -13,7 +14,7 @@ class AppBackButton extends StatelessWidget {
   const AppBackButton({
     super.key,
     this.onTap,
-    this.color = AppColors.actionNavy,
+    this.color,
     this.size,
     this.iconSize,
     this.borderWidth = 1.1,
@@ -23,6 +24,7 @@ class AppBackButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final double resolvedSize = size ?? context.wp(0.095);
     final double resolvedIconSize = iconSize ?? context.wp(0.035);
+    final Color color = this.color ?? context.palette.navy;
 
     return InkWell(
       onTap: onTap ?? () => Get.back<void>(),

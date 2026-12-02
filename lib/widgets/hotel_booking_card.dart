@@ -225,7 +225,11 @@ class _HotelMeta extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        Icon(icon, size: context.wp(0.033), color: context.palette.textSecondary),
+        Icon(
+          icon,
+          size: context.wp(0.033),
+          color: context.palette.textSecondary,
+        ),
         SizedBox(width: context.wp(0.008)),
         AppTextWidget(
           text,

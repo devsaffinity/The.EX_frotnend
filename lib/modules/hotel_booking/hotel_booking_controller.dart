@@ -31,17 +31,19 @@ class HotelBookingController extends GetxController {
       return;
     }
     _sub?.cancel();
-    _sub = FirestoreService.to.hotels(eventId).listen(
-      (List<HotelDoc> list) {
-        hotels.assignAll(list);
-        isLoading.value = false;
-        hasError.value = false;
-      },
-      onError: (Object _) {
-        isLoading.value = false;
-        hasError.value = true;
-      },
-    );
+    _sub = FirestoreService.to
+        .hotels(eventId)
+        .listen(
+          (List<HotelDoc> list) {
+            hotels.assignAll(list);
+            isLoading.value = false;
+            hasError.value = false;
+          },
+          onError: (Object _) {
+            isLoading.value = false;
+            hasError.value = true;
+          },
+        );
   }
 
   Future<void> retry() => _load();

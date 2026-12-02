@@ -122,26 +122,26 @@ class _AnimatedLogoIntro extends StatefulWidget {
 
 class _AnimatedLogoIntroState extends State<_AnimatedLogoIntro>
     with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 2200),
-  )..forward().whenComplete(
-      () => Get.find<SplashController>().markOpeningComplete(),
-    );
+  late final AnimationController _c =
+      AnimationController(
+          vsync: this,
+          duration: const Duration(milliseconds: 2200),
+        )
+        ..forward().whenComplete(
+          () => Get.find<SplashController>().markOpeningComplete(),
+        );
 
   late final Animation<double> _logoFade = CurvedAnimation(
     parent: _c,
     curve: const Interval(0.00, 0.35, curve: Curves.easeOut),
   );
-  late final Animation<double> _logoScale = Tween<double>(
-    begin: 0.88,
-    end: 1.0,
-  ).animate(
-    CurvedAnimation(
-      parent: _c,
-      curve: const Interval(0.00, 0.45, curve: Curves.easeOutCubic),
-    ),
-  );
+  late final Animation<double> _logoScale = Tween<double>(begin: 0.88, end: 1.0)
+      .animate(
+        CurvedAnimation(
+          parent: _c,
+          curve: const Interval(0.00, 0.45, curve: Curves.easeOutCubic),
+        ),
+      );
   late final Animation<double> _sheen = CurvedAnimation(
     parent: _c,
     curve: const Interval(0.32, 0.72, curve: Curves.easeInOut),
@@ -150,15 +150,13 @@ class _AnimatedLogoIntroState extends State<_AnimatedLogoIntro>
     parent: _c,
     curve: const Interval(0.50, 0.80, curve: Curves.easeOut),
   );
-  late final Animation<double> _taglineRise = Tween<double>(
-    begin: 14,
-    end: 0,
-  ).animate(
-    CurvedAnimation(
-      parent: _c,
-      curve: const Interval(0.50, 0.80, curve: Curves.easeOutCubic),
-    ),
-  );
+  late final Animation<double> _taglineRise = Tween<double>(begin: 14, end: 0)
+      .animate(
+        CurvedAnimation(
+          parent: _c,
+          curve: const Interval(0.50, 0.80, curve: Curves.easeOutCubic),
+        ),
+      );
   late final Animation<double> _sparkleFade = CurvedAnimation(
     parent: _c,
     curve: const Interval(0.55, 1.00, curve: Curves.easeOut),

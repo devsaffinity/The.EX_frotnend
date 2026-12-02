@@ -104,7 +104,9 @@ class SessionDetailController extends GetxController {
       error ? 'Error' : 'Reminder',
       message,
       snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: error ? AppColors.softCoral : AppPalette.current.navyFill,
+      backgroundColor: error
+          ? AppColors.softCoral
+          : AppPalette.current.navyFill,
       colorText: AppColors.white,
       margin: const EdgeInsets.all(16),
     );

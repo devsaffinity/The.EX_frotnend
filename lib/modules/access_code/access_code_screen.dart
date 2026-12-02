@@ -337,7 +337,7 @@ class _WelcomeAboardPage extends GetView<AccessCodeController> {
 
   @override
   Widget build(BuildContext context) {
-    final BrandTheme brand = BrandTheme.current();
+    final BrandTheme brand = BrandTheme.current(dark: context.palette.isDark);
     return Container(
       decoration: BoxDecoration(
         color: brand.previewBg,
@@ -374,8 +374,9 @@ class _WelcomeAboardPage extends GetView<AccessCodeController> {
           Positioned.fill(
             child: DecoratedBox(
               decoration: BoxDecoration(
-                gradient: brand.isMen
-                    // Lift the navy panel to just under the logo so the white
+                gradient: brand.usesDarkPlate
+                    // Lift the dark panel (navy for MAN.EX, burgundy for GAL.EX
+                    // in dark mode) to just under the logo so the white
                     // heading never lands on the plate's light header.
                     ? LinearGradient(
                         begin: Alignment.topCenter,
@@ -386,7 +387,11 @@ class _WelcomeAboardPage extends GetView<AccessCodeController> {
                           brand.previewBg.withValues(alpha: 0.97),
                           brand.previewBg,
                         ],
-                        stops: const <double>[0.0, 0.14, 0.26, 0.45],
+                        // The GAL.EX heading sits higher than MAN.EX's, so its
+                        // burgundy panel starts a little earlier.
+                        stops: brand.isMen
+                            ? const <double>[0.0, 0.14, 0.26, 0.45]
+                            : const <double>[0.0, 0.11, 0.185, 0.40],
                       )
                     // GAL.EX keeps its pale plate, but the roses behind the
                     // heading are busy enough to swallow the burgundy type.
@@ -651,7 +656,7 @@ class _PreviewCard extends StatelessWidget {
                 AppTextWidget(
                   body,
                   fontSize: context.sp(0.03),
-                  color: AppColors.textSecondary,
+                  color: brand.previewCardBody,
                   height: 1.3,
                 ),
               ],

@@ -202,7 +202,9 @@ class SessionDetailScreen extends GetView<SessionDetailController> {
                             NetworkAvatar(
                               imageUrl: session.speakerImage,
                               size: context.wp(0.11),
-                              fallbackAsset: AppAssets.speakerOne,
+                              initials: NetworkAvatar.initialsOf(
+                                session.speakerName,
+                              ),
                             ),
                             SizedBox(width: context.wp(0.03)),
                             Expanded(

@@ -60,6 +60,11 @@ class AppPalette extends ThemeExtension<AppPalette> {
   /// Drop shadow under raised surfaces.
   final Color shadow;
 
+  /// When set, pastel fills turned dark by [tint] are pulled toward this hue
+  /// (GAL.EX: rose / burgundy) so they match the track instead of keeping
+  /// their own (olive from cream, navy from pale blue).
+  final double? tintHue;
+
   const AppPalette({
     required this.isDark,
     required this.background,
@@ -80,6 +85,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
     required this.primaryFill,
     required this.navInactive,
     required this.shadow,
+    this.tintHue,
   });
 
   static const AppPalette light = AppPalette(
@@ -124,6 +130,33 @@ class AppPalette extends ThemeExtension<AppPalette> {
     primaryFill: Color(0xFF3C459B),
     navInactive: Color(0xFF5E6578),
     shadow: Color(0x66000000),
+    // Pastel fills turn navy, not olive: this is the MAN.EX / standard dark.
+    tintHue: 228,
+  );
+
+  /// Dark mode on the GAL.EX side: burgundy-black surfaces with pink accents
+  /// (the women's track colors, see `TrackTheme`).
+  static const AppPalette darkGalEx = AppPalette(
+    isDark: true,
+    background: Color(0xFF140A0E),
+    surface: Color(0xFF1F1117),
+    surfaceSoft: Color(0xFF2B1920),
+    card: Color(0xFF241319),
+    cardSelected: Color(0xFF35202A),
+    softFill: Color(0xFF3A1F2B),
+    textPrimary: Color(0xFFF5ECEF),
+    textSecondary: Color(0xFFB7A2AA),
+    border: Color(0xFF3A242C),
+    divider: Color(0xFF2E1C23),
+    accent: Color(0xFFF2B8C6),
+    onAccent: Color(0xFF3A0B19),
+    navy: Color(0xFFF2B8C6),
+    navyFill: Color(0xFF7A1B35),
+    primary: Color(0xFFEFA9BC),
+    primaryFill: Color(0xFF8A2442),
+    navInactive: Color(0xFF7A6169),
+    shadow: Color(0x66000000),
+    tintHue: 345,
   );
 
   /// Palette of the active theme, for code that has no BuildContext (controllers).
@@ -137,7 +170,15 @@ class AppPalette extends ThemeExtension<AppPalette> {
       return lightColor;
     }
     final HSLColor hsl = HSLColor.fromColor(lightColor);
+    double hue = hsl.hue;
+    final double? target = tintHue;
+    if (target != null) {
+      // Move most of the way toward the track hue along the shorter arc.
+      final double delta = ((target - hue + 540) % 360) - 180;
+      hue = (hue + delta * 0.9) % 360;
+    }
     return hsl
+        .withHue(hue)
         .withLightness(0.19)
         .withSaturation((hsl.saturation * 0.55).clamp(0.0, 0.35))
         .toColor()
@@ -165,6 +206,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
     Color? primaryFill,
     Color? navInactive,
     Color? shadow,
+    double? tintHue,
   }) {
     return AppPalette(
       isDark: isDark ?? this.isDark,
@@ -186,6 +228,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
       primaryFill: primaryFill ?? this.primaryFill,
       navInactive: navInactive ?? this.navInactive,
       shadow: shadow ?? this.shadow,
+      tintHue: tintHue ?? this.tintHue,
     );
   }
 
@@ -215,6 +258,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
       primaryFill: mix(primaryFill, other.primaryFill),
       navInactive: mix(navInactive, other.navInactive),
       shadow: mix(shadow, other.shadow),
+      tintHue: t < 0.5 ? tintHue : other.tintHue,
     );
   }
 }

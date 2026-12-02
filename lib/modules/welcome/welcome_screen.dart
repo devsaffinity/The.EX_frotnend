@@ -35,7 +35,10 @@ class WelcomeScreen extends GetView<WelcomeController> {
                       children: <Widget>[
                         Image.asset(
                           AppAssets.theExLogo,
-                          width: context.wp(0.325).clamp(118.0, 150.0).toDouble(),
+                          width: context
+                              .wp(0.325)
+                              .clamp(118.0, 150.0)
+                              .toDouble(),
                           fit: BoxFit.contain,
                         ),
                         SizedBox(height: context.hp(0.014)),
@@ -114,10 +117,7 @@ class _IntroImageSection extends StatelessWidget {
           maxWidth: context.wp(0.82),
           maxHeight: context.hp(0.37),
         ),
-        child: Image.asset(
-          AppAssets.introImage,
-          fit: BoxFit.contain,
-        ),
+        child: Image.asset(AppAssets.introImage, fit: BoxFit.contain),
       ),
     );
   }

@@ -14,13 +14,18 @@ class UpdateDetailScreen extends GetView<UpdateDetailController> {
   @override
   Widget build(BuildContext context) {
     final update = controller.updateItem;
-    final String authorRole = update.authorRole ?? AppStrings.communityLeadShort;
-    final String detailIntro = update.detailIntro ?? AppStrings.logisticsDetailIntro;
-    final String detailOutro = update.detailOutro ?? AppStrings.logisticsDetailOutro;
+    final String authorRole =
+        update.authorRole ?? AppStrings.communityLeadShort;
+    final String detailIntro =
+        update.detailIntro ?? AppStrings.logisticsDetailIntro;
+    final String detailOutro =
+        update.detailOutro ?? AppStrings.logisticsDetailOutro;
     final String detailDate = update.detailDate ?? AppStrings.thursdayApr3;
     final String detailTime = update.detailTime ?? AppStrings.updateDetailTime;
-    final String detailVenue = update.detailVenue ?? AppStrings.updateDetailVenue;
-    final String detailParking = update.detailParking ?? AppStrings.parkingValue;
+    final String detailVenue =
+        update.detailVenue ?? AppStrings.updateDetailVenue;
+    final String detailParking =
+        update.detailParking ?? AppStrings.parkingValue;
 
     return Scaffold(
       backgroundColor: context.palette.background,
@@ -59,38 +64,39 @@ class UpdateDetailScreen extends GetView<UpdateDetailController> {
                       borderRadius: BorderRadius.circular(14),
                     ),
                     offset: Offset(-context.wp(0.03), context.hp(0.055)),
-                    itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
-                      PopupMenuItem<String>(
-                        value: AppStrings.addToCalendar,
-                        child: SizedBox(
-                          width: context.wp(0.28),
-                          child: AppTextWidget(
-                            AppStrings.addToCalendar,
-                            fontSize: context.sp(0.032),
+                    itemBuilder: (BuildContext context) =>
+                        <PopupMenuEntry<String>>[
+                          PopupMenuItem<String>(
+                            value: AppStrings.addToCalendar,
+                            child: SizedBox(
+                              width: context.wp(0.28),
+                              child: AppTextWidget(
+                                AppStrings.addToCalendar,
+                                fontSize: context.sp(0.032),
+                              ),
+                            ),
                           ),
-                        ),
-                      ),
-                      PopupMenuItem<String>(
-                        value: AppStrings.share,
-                        child: SizedBox(
-                          width: context.wp(0.28),
-                          child: AppTextWidget(
-                            AppStrings.share,
-                            fontSize: context.sp(0.032),
+                          PopupMenuItem<String>(
+                            value: AppStrings.share,
+                            child: SizedBox(
+                              width: context.wp(0.28),
+                              child: AppTextWidget(
+                                AppStrings.share,
+                                fontSize: context.sp(0.032),
+                              ),
+                            ),
                           ),
-                        ),
-                      ),
-                      PopupMenuItem<String>(
-                        value: AppStrings.delete,
-                        child: SizedBox(
-                          width: context.wp(0.28),
-                          child: AppTextWidget(
-                            AppStrings.delete,
-                            fontSize: context.sp(0.032),
+                          PopupMenuItem<String>(
+                            value: AppStrings.delete,
+                            child: SizedBox(
+                              width: context.wp(0.28),
+                              child: AppTextWidget(
+                                AppStrings.delete,
+                                fontSize: context.sp(0.032),
+                              ),
+                            ),
                           ),
-                        ),
-                      ),
-                    ],
+                        ],
                     child: _CircleIconButton(
                       onTap: null,
                       child: Icon(
@@ -232,13 +238,25 @@ class UpdateDetailScreen extends GetView<UpdateDetailController> {
                             fontWeight: FontWeight.w600,
                           ),
                           SizedBox(height: context.hp(0.016)),
-                          _DetailRow(label: AppStrings.dateLabel, value: detailDate),
+                          _DetailRow(
+                            label: AppStrings.dateLabel,
+                            value: detailDate,
+                          ),
                           SizedBox(height: context.hp(0.012)),
-                          _DetailRow(label: AppStrings.timeLabel, value: detailTime),
+                          _DetailRow(
+                            label: AppStrings.timeLabel,
+                            value: detailTime,
+                          ),
                           SizedBox(height: context.hp(0.012)),
-                          _DetailRow(label: AppStrings.venueLabel, value: detailVenue),
+                          _DetailRow(
+                            label: AppStrings.venueLabel,
+                            value: detailVenue,
+                          ),
                           SizedBox(height: context.hp(0.012)),
-                          _DetailRow(label: AppStrings.parkingLabel, value: detailParking),
+                          _DetailRow(
+                            label: AppStrings.parkingLabel,
+                            value: detailParking,
+                          ),
                         ],
                       ),
                     ),
@@ -262,7 +280,9 @@ class UpdateDetailScreen extends GetView<UpdateDetailController> {
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(30),
                         ),
-                        padding: EdgeInsets.symmetric(vertical: context.hp(0.018)),
+                        padding: EdgeInsets.symmetric(
+                          vertical: context.hp(0.018),
+                        ),
                       ),
                       child: AppTextWidget(
                         AppStrings.addToCalendar,
@@ -281,7 +301,9 @@ class UpdateDetailScreen extends GetView<UpdateDetailController> {
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(30),
                         ),
-                        padding: EdgeInsets.symmetric(vertical: context.hp(0.018)),
+                        padding: EdgeInsets.symmetric(
+                          vertical: context.hp(0.018),
+                        ),
                       ),
                       child: AppTextWidget(
                         AppStrings.share,
@@ -305,10 +327,7 @@ class _CircleIconButton extends StatelessWidget {
   final VoidCallback? onTap;
   final Widget child;
 
-  const _CircleIconButton({
-    required this.onTap,
-    required this.child,
-  });
+  const _CircleIconButton({required this.onTap, required this.child});
 
   @override
   Widget build(BuildContext context) {
@@ -339,10 +358,7 @@ class _DetailRow extends StatelessWidget {
   final String label;
   final String value;
 
-  const _DetailRow({
-    required this.label,
-    required this.value,
-  });
+  const _DetailRow({required this.label, required this.value});
 
   @override
   Widget build(BuildContext context) {

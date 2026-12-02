@@ -84,7 +84,11 @@ class BookingReviewDialog extends StatelessWidget {
               borderRadius: BorderRadius.circular(24),
             ),
           ),
-          child: AppTextWidget(actionLabel, fontSize: 14, color: AppColors.white),
+          child: AppTextWidget(
+            actionLabel,
+            fontSize: 14,
+            color: AppColors.white,
+          ),
         ),
       ],
     );

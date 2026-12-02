@@ -22,11 +22,26 @@ class UpdatesScreen extends GetView<UpdatesController> {
         () => HomeBottomNav(
           currentIndex: controller.currentNavIndex.value,
           items: const <HomeBottomNavItemData>[
-            HomeBottomNavItemData(iconPath: AppAssets.home, label: AppStrings.navHome),
-            HomeBottomNavItemData(iconPath: AppAssets.schedule, label: AppStrings.navSchedule),
-            HomeBottomNavItemData(iconPath: AppAssets.community, label: AppStrings.navCommunity),
-            HomeBottomNavItemData(iconPath: AppAssets.updates, label: AppStrings.navUpdates),
-            HomeBottomNavItemData(iconPath: AppAssets.user, label: AppStrings.navProfile),
+            HomeBottomNavItemData(
+              iconPath: AppAssets.home,
+              label: AppStrings.navHome,
+            ),
+            HomeBottomNavItemData(
+              iconPath: AppAssets.schedule,
+              label: AppStrings.navSchedule,
+            ),
+            HomeBottomNavItemData(
+              iconPath: AppAssets.community,
+              label: AppStrings.navCommunity,
+            ),
+            HomeBottomNavItemData(
+              iconPath: AppAssets.updates,
+              label: AppStrings.navUpdates,
+            ),
+            HomeBottomNavItemData(
+              iconPath: AppAssets.user,
+              label: AppStrings.navProfile,
+            ),
           ],
           onTap: controller.onNavTap,
         ),
@@ -66,38 +81,39 @@ class UpdatesScreen extends GetView<UpdatesController> {
                       borderRadius: BorderRadius.circular(14),
                     ),
                     offset: Offset(-context.wp(0.03), context.hp(0.055)),
-                    itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
-                      PopupMenuItem<String>(
-                        value: AppStrings.pinned,
-                        child: SizedBox(
-                          width: context.wp(0.28),
-                          child: AppTextWidget(
-                            AppStrings.pinned,
-                            fontSize: context.sp(0.03),
+                    itemBuilder: (BuildContext context) =>
+                        <PopupMenuEntry<String>>[
+                          PopupMenuItem<String>(
+                            value: AppStrings.pinned,
+                            child: SizedBox(
+                              width: context.wp(0.28),
+                              child: AppTextWidget(
+                                AppStrings.pinned,
+                                fontSize: context.sp(0.03),
+                              ),
+                            ),
                           ),
-                        ),
-                      ),
-                      PopupMenuItem<String>(
-                        value: AppStrings.readAll,
-                        child: SizedBox(
-                          width: context.wp(0.28),
-                          child: AppTextWidget(
-                            AppStrings.readAll,
-                            fontSize: context.sp(0.03),
+                          PopupMenuItem<String>(
+                            value: AppStrings.readAll,
+                            child: SizedBox(
+                              width: context.wp(0.28),
+                              child: AppTextWidget(
+                                AppStrings.readAll,
+                                fontSize: context.sp(0.03),
+                              ),
+                            ),
                           ),
-                        ),
-                      ),
-                      PopupMenuItem<String>(
-                        value: AppStrings.delete,
-                        child: SizedBox(
-                          width: context.wp(0.28),
-                          child: AppTextWidget(
-                            AppStrings.delete,
-                            fontSize: context.sp(0.03),
+                          PopupMenuItem<String>(
+                            value: AppStrings.delete,
+                            child: SizedBox(
+                              width: context.wp(0.28),
+                              child: AppTextWidget(
+                                AppStrings.delete,
+                                fontSize: context.sp(0.03),
+                              ),
+                            ),
                           ),
-                        ),
-                      ),
-                    ],
+                        ],
                     child: Container(
                       width: context.wp(0.1),
                       height: context.wp(0.1),
@@ -120,58 +136,66 @@ class UpdatesScreen extends GetView<UpdatesController> {
                 () => SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
                   child: Row(
-                    children: List<Widget>.generate(
-                      controller.tabs.length,
-                      (int index) {
-                        final bool isSelected = controller.selectedTabIndex.value == index;
-                        return Padding(
-                          padding: EdgeInsets.only(right: context.wp(0.02)),
-                          child: InkWell(
-                            onTap: () => controller.selectTab(index),
-                            borderRadius: BorderRadius.circular(10),
-                            child: Container(
-                              padding: EdgeInsets.symmetric(
-                                horizontal: context.wp(0.035),
-                                vertical: context.hp(0.01),
-                              ),
-                              decoration: BoxDecoration(
-                                color: isSelected ? context.palette.navyFill : context.palette.surface,
-                                borderRadius: BorderRadius.circular(10),
-                                border: Border.all(color: context.palette.navy),
-                              ),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: <Widget>[
-                                  if (index > 0)
-                                    Padding(
-                                      padding: EdgeInsets.only(right: context.wp(0.014)),
-                                      child: SvgPicture.asset(
-                                        index == 1
-                                            ? AppAssets.boxes
-                                            : index == 2
-                                                ? AppAssets.announcement
-                                                : AppAssets.solidSchedule,
-                                        width: context.wp(0.034),
-                                        height: context.wp(0.034),
-                                        colorFilter: ColorFilter.mode(
-                                          isSelected ? AppColors.white : context.palette.navy,
-                                          BlendMode.srcIn,
-                                        ),
+                    children: List<Widget>.generate(controller.tabs.length, (
+                      int index,
+                    ) {
+                      final bool isSelected =
+                          controller.selectedTabIndex.value == index;
+                      return Padding(
+                        padding: EdgeInsets.only(right: context.wp(0.02)),
+                        child: InkWell(
+                          onTap: () => controller.selectTab(index),
+                          borderRadius: BorderRadius.circular(10),
+                          child: Container(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: context.wp(0.035),
+                              vertical: context.hp(0.01),
+                            ),
+                            decoration: BoxDecoration(
+                              color: isSelected
+                                  ? context.palette.navyFill
+                                  : context.palette.surface,
+                              borderRadius: BorderRadius.circular(10),
+                              border: Border.all(color: context.palette.navy),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: <Widget>[
+                                if (index > 0)
+                                  Padding(
+                                    padding: EdgeInsets.only(
+                                      right: context.wp(0.014),
+                                    ),
+                                    child: SvgPicture.asset(
+                                      index == 1
+                                          ? AppAssets.boxes
+                                          : index == 2
+                                          ? AppAssets.announcement
+                                          : AppAssets.solidSchedule,
+                                      width: context.wp(0.034),
+                                      height: context.wp(0.034),
+                                      colorFilter: ColorFilter.mode(
+                                        isSelected
+                                            ? AppColors.white
+                                            : context.palette.navy,
+                                        BlendMode.srcIn,
                                       ),
                                     ),
-                                  AppTextWidget(
-                                    controller.tabs[index],
-                                    fontSize: context.sp(0.027),
-                                    fontWeight: FontWeight.w400,
-                                    color: isSelected ? AppColors.white : context.palette.navy,
                                   ),
-                                ],
-                              ),
+                                AppTextWidget(
+                                  controller.tabs[index],
+                                  fontSize: context.sp(0.027),
+                                  fontWeight: FontWeight.w400,
+                                  color: isSelected
+                                      ? AppColors.white
+                                      : context.palette.navy,
+                                ),
+                              ],
                             ),
                           ),
-                        );
-                      },
-                    ),
+                        ),
+                      );
+                    }),
                   ),
                 ),
               ),

@@ -166,7 +166,6 @@ class SpeakersScreen extends GetView<SpeakersController> {
                             NetworkAvatar(
                               imageUrl: item.avatar,
                               size: context.wp(0.12),
-                              fallbackAsset: AppAssets.speakerOne,
                               initials: item.initials,
                             ),
                             SizedBox(width: context.wp(0.03)),
@@ -196,10 +195,13 @@ class SpeakersScreen extends GetView<SpeakersController> {
                                             vertical: context.hp(0.006),
                                           ),
                                           decoration: BoxDecoration(
-                                            color: _kTagColors[
-                                                index % _kTagColors.length],
-                                            borderRadius:
-                                                BorderRadius.circular(20),
+                                            color: context.palette.tint(
+                                              _kTagColors[index %
+                                                  _kTagColors.length],
+                                            ),
+                                            borderRadius: BorderRadius.circular(
+                                              20,
+                                            ),
                                           ),
                                           child: AppTextWidget(
                                             tag,
@@ -242,10 +244,7 @@ class _CircleIconButton extends StatelessWidget {
   final VoidCallback? onTap;
   final Widget child;
 
-  const _CircleIconButton({
-    required this.onTap,
-    required this.child,
-  });
+  const _CircleIconButton({required this.onTap, required this.child});
 
   @override
   Widget build(BuildContext context) {

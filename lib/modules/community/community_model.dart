@@ -4,10 +4,7 @@ class CommunitySectionModel {
   final String title;
   final List<CommunityChannelModel> channels;
 
-  const CommunitySectionModel({
-    required this.title,
-    required this.channels,
-  });
+  const CommunitySectionModel({required this.title, required this.channels});
 }
 
 class CommunityChannelModel {

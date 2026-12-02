@@ -239,7 +239,9 @@ class _PlanOption extends StatelessWidget {
                   ? Icons.radio_button_checked_rounded
                   : Icons.radio_button_unchecked_rounded,
               size: context.wp(0.055),
-              color: selected ? context.palette.navy : context.palette.textSecondary,
+              color: selected
+                  ? context.palette.navy
+                  : context.palette.textSecondary,
             ),
             SizedBox(width: context.wp(0.03)),
             Expanded(

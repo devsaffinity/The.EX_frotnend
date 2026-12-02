@@ -6,7 +6,9 @@ import 'package:gathera/data/models/event_doc.dart';
 import 'package:gathera/data/models/session_doc.dart';
 import 'package:gathera/data/models/speaker_doc.dart';
 import 'package:gathera/modules/session_detail/session_detail_model.dart';
+import 'package:gathera/routes/app_nav.dart';
 import 'package:gathera/routes/app_routes.dart';
+import 'package:gathera/services/community_path_service.dart';
 import 'package:get/get.dart';
 
 class EventScheduleController extends GetxController {
@@ -37,6 +39,7 @@ class EventScheduleController extends GetxController {
   StreamSubscription<List<EventDoc>>? _eventsSub;
   StreamSubscription<List<SessionDoc>>? _sessionsSub;
   StreamSubscription<List<SpeakerDoc>>? _speakersSub;
+  StreamSubscription<Map<String, Map<String, dynamic>>>? _favoritesSub;
 
   /// Distinct session dates, sorted ascending. Used to build the day tabs.
   List<String> get dayDates {
@@ -65,10 +68,19 @@ class EventScheduleController extends GetxController {
     showBackButton = Get.arguments == true;
     _eventsSub = FirestoreService.to.events().listen(_onEvents);
     _sessionsSub = FirestoreService.to.sessions().listen((List<SessionDoc> s) {
-      _allSessions.assignAll(s);
+      // Only this user's track (GAL.EX / MAN.EX) plus shared sessions.
+      _allSessions.assignAll(
+        SessionDoc.forTrack(s, isMen: CommunityPathService.isMensPath),
+      );
       isLoading.value = false;
     });
     _speakersSub = FirestoreService.to.speakers().listen(_speakers.assignAll);
+    // The sessions this user has hearted (also shown under Saved Sessions).
+    _favoritesSub = FirestoreService.to.favoriteSessions().listen((
+      Map<String, Map<String, dynamic>> saved,
+    ) {
+      favorites.assignAll(saved.keys);
+    });
   }
 
   Future<void> _onEvents(List<EventDoc> events) async {
@@ -119,18 +131,48 @@ class EventScheduleController extends GetxController {
     selectedDayIndex.value = index;
   }
 
-  void toggleFavorite(String sessionId) {
-    if (favorites.contains(sessionId)) {
-      favorites.remove(sessionId);
+  /// Hearts or un-hearts [session]. The heart is saved to the user's account,
+  /// so the session shows under Saved Sessions and the heart stays filled.
+  Future<void> toggleFavorite(SessionDoc session) async {
+    if (FirestoreService.to.currentUid == null) {
+      return;
+    }
+    final String id = session.id;
+    final bool wasSaved = favorites.contains(id);
+    // Show the change straight away; the database stream confirms it.
+    if (wasSaved) {
+      favorites.remove(id);
     } else {
-      favorites.add(sessionId);
+      favorites.add(id);
+    }
+    try {
+      await FirestoreService.to.toggleFavorite(
+        sessionId: id,
+        data: <String, dynamic>{
+          'title': session.name,
+          'location': session.location.isEmpty
+              ? session.eventSchedule
+              : session.location,
+          'day': session.date,
+          'time': session.displayTime,
+          'speaker': session.speaker,
+          'speakerId': session.speakerId,
+        },
+      );
+    } catch (_) {
+      // Could not save: put the heart back.
+      if (wasSaved) {
+        favorites.add(id);
+      } else {
+        favorites.remove(id);
+      }
     }
   }
 
   void onNavTap(int index) {
     currentNavIndex.value = index;
     if (index == 0) {
-      Get.offAllNamed(AppRoutes.home);
+      AppNav.backToHome();
     } else if (index == 2) {
       Get.offNamed(AppRoutes.community);
     } else if (index == 3) {
@@ -156,7 +198,7 @@ class EventScheduleController extends GetxController {
       AppRoutes.sessionDetail,
       arguments: SessionDetailModel(
         title: session.name,
-        time: session.time,
+        time: session.displayTime,
         day: session.date,
         location: location,
         speakerName: session.speaker.isEmpty
@@ -191,6 +233,7 @@ class EventScheduleController extends GetxController {
     _eventsSub?.cancel();
     _sessionsSub?.cancel();
     _speakersSub?.cancel();
+    _favoritesSub?.cancel();
     super.onClose();
   }
 }

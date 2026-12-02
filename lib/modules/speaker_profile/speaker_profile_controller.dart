@@ -6,6 +6,7 @@ import 'package:gathera/data/models/session_doc.dart';
 import 'package:gathera/data/models/speaker_doc.dart';
 import 'package:gathera/modules/session_detail/session_detail_model.dart';
 import 'package:gathera/routes/app_routes.dart';
+import 'package:gathera/services/community_path_service.dart';
 import 'package:get/get.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -57,7 +58,9 @@ class SpeakerProfileController extends GetxController {
       List<SessionDoc> all,
     ) {
       sessions.assignAll(
-        all.where((SessionDoc s) {
+        SessionDoc.forTrack(all, isMen: CommunityPathService.isMensPath).where((
+          SessionDoc s,
+        ) {
           if (_speakerId.isNotEmpty && s.speakerId == _speakerId) {
             return true;
           }
@@ -128,7 +131,7 @@ class SpeakerProfileController extends GetxController {
       AppRoutes.sessionDetail,
       arguments: SessionDetailModel(
         title: session.name,
-        time: session.time,
+        time: session.displayTime,
         day: session.date,
         location: location,
         speakerName: displayName,

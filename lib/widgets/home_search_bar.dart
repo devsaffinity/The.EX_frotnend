@@ -19,7 +19,10 @@ class HomeSearchBar extends StatelessWidget {
       decoration: BoxDecoration(
         color: context.palette.surface,
         borderRadius: BorderRadius.circular(30),
-        border: Border.all(color: context.palette.border.withValues(alpha: 0.6), width: 1),
+        border: Border.all(
+          color: context.palette.border.withValues(alpha: 0.6),
+          width: 1,
+        ),
       ),
       child: Row(
         children: <Widget>[

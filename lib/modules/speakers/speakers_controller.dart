@@ -21,13 +21,10 @@ class SpeakersController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    _sub = FirestoreService.to.speakers().listen(
-      (List<SpeakerDoc> data) {
-        speakers.assignAll(data);
-        isLoading.value = false;
-      },
-      onError: (Object _) => isLoading.value = false,
-    );
+    _sub = FirestoreService.to.speakers().listen((List<SpeakerDoc> data) {
+      speakers.assignAll(data);
+      isLoading.value = false;
+    }, onError: (Object _) => isLoading.value = false);
   }
 
   void onMenuSelected(String value) {

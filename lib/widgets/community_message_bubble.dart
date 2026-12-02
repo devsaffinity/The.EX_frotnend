@@ -170,7 +170,9 @@ class CommunityMessageBubble extends StatelessWidget {
                                       vertical: context.hp(0.0025),
                                     ),
                                     decoration: BoxDecoration(
-                                      color: context.palette.tint(Color(0xFFFFE8B9)),
+                                      color: context.palette.tint(
+                                        Color(0xFFFFE8B9),
+                                      ),
                                       borderRadius: BorderRadius.circular(10),
                                     ),
                                     child: AppTextWidget(

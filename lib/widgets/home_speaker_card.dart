@@ -6,6 +6,7 @@ import 'package:gathera/constants/app_strings.dart';
 import 'package:gathera/data/firestore_parsers.dart';
 import 'package:gathera/extension/extension.dart';
 import 'package:gathera/widgets/app_text_widget.dart';
+import 'package:gathera/widgets/data_uri_image.dart';
 
 class HomeSpeakerCard extends StatelessWidget {
   final String imagePath;
@@ -41,7 +42,19 @@ class HomeSpeakerCard extends StatelessWidget {
           children: <Widget>[
             ClipRRect(
               borderRadius: BorderRadius.circular(12),
-              child: Parse.isUsableImageUrl(imageUrl)
+              child: DataUriImage.isDataImage(imageUrl)
+                  ? DataUriImage(
+                      uri: imageUrl,
+                      width: context.wp(0.19),
+                      height: context.hp(0.102),
+                      fallback: Image.asset(
+                        imagePath,
+                        width: context.wp(0.19),
+                        height: context.hp(0.102),
+                        fit: BoxFit.cover,
+                      ),
+                    )
+                  : Parse.isUsableImageUrl(imageUrl)
                   ? CachedNetworkImage(
                       imageUrl: imageUrl,
                       width: context.wp(0.19),

@@ -72,6 +72,7 @@ class AppStrings {
       'App Store account settings.';
   static const String freeSuffix = 'free';
   static const String thenPrefix = 'then';
+
   /// Shown after a successful purchase: the subscription and the Content
   /// Library are the same thing to the user, so the confirmation leads there
   /// rather than dropping them back on Home.
@@ -118,7 +119,8 @@ class AppStrings {
   static const String selectYourGroup = 'Select your group to continue';
   // First-login welcome / content preview.
   static const String welcomeAboard = 'Welcome aboard';
-  static const String welcomePreviewSubtitle = 'Here\'s what\'s waiting for you inside';
+  static const String welcomePreviewSubtitle =
+      'Here\'s what\'s waiting for you inside';
   static const String previewAnnouncementsTitle = 'Announcements';
   static const String previewAnnouncementsBody =
       'Stay on top of the latest event updates and news.';
@@ -233,8 +235,7 @@ class AppStrings {
       'Renews monthly, cancel anytime';
   static const String renews = 'Renews';
   static const String cancelAnytime = 'cancel anytime';
-  static const String oneTimePaymentNote =
-      'One-time payment · lifetime access';
+  static const String oneTimePaymentNote = 'One-time payment · lifetime access';
   static const String proceedToPayment = 'Proceed to Payment';
   static const String continueToSecurePayment = 'Continue to Secure\nPayment';
   static const String continueToSecurePaymentBody =
@@ -288,7 +289,6 @@ class AppStrings {
   static const String navCommunity = 'Community';
   static const String navUpdates = 'Updates';
   static const String navProfile = 'Profile';
-  static const String coFounderTechSummit = 'Co-founder, TechSummit';
   static const String Updates = 'View All Updates';
   static const String demoState = 'Demo';
   static const String newUser = 'New User';
@@ -297,6 +297,13 @@ class AppStrings {
   static const String bookEvent = 'Book Event';
   static const String eventSchedule = 'Event Schedule';
   static const String featuredEvent = 'Featured Event';
+  static const String sharedSession = 'Shared';
+  static const String videoLoadFailed = 'This video could not be loaded.';
+  static const String documentLoadFailed = 'This document could not be loaded.';
+  static const String openInBrowser = 'Open in browser';
+  static const String openDocument = 'Open document';
+  static const String pagesSuffix = 'pages';
+  static const String noFileYet = 'No file has been attached to this item yet.';
   static const String techSummitGlobal = 'TechSummit Global 2025';
   static const String techSummitDescription =
       'An inspiring exploration of where artificial intelligence is headed,covering breakthroughs in reasoning, autonomy, and human machine teaming.';
@@ -307,18 +314,9 @@ class AppStrings {
   static const String day1 = 'Day 1';
   static const String day2 = 'Day 2';
   static const String day3 = 'Day 3';
-  static const String openingKeynote = 'Opening Keynote: AI & The Next Decade';
-  static const String marcusReid = 'Marcus Reid';
   static const String coFounder = 'Co-Founder, TechSummit';
-  static const String buildingScalableAi =
-      'Building Scalable AI Systems in Production';
   static const String Building =
       'Building Emotional Strength in Modern Leadership';
-  static const String mayaChen = 'Maya Chen';
-  static const String vpEngineering = 'VP Engineering, DataFlow';
-  static const String deepTechMentorship =
-      '1:1 Career Mentorship: Breaking into Deep Tech';
-  static const String productLead = 'Director Product, NeuralLabs';
   static const String speakers = 'Speakers';
   static const String allSpeakers = 'All Speakers';
   static const String searchSpeaker = 'Search speaker';
@@ -646,7 +644,7 @@ class AppStrings {
   static const String liveChat = 'Live chat';
   static const String liveChatSubtitle = 'Typically replies in 2 min';
   static const String emailSupport = 'Email support';
-  static const String supportEmail = 'support@fitnessapp.com';
+  static const String supportEmail = 'become@theex.community';
   static const String faq = 'FAQ';
   static const String browseCommonQuestions = 'Browse common questions';
   static const String reportIssue = 'Report an issue';
@@ -690,6 +688,9 @@ class AppStrings {
       'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Eget ornare quam vel facilisis feugiat amet sagittis arcu, tortor. Sapien, consequat ultrices morbi orci semper sit nulla. Leo auctor ut etiam est, et aliquet ut vivamus. Odio vulputate est id tincidunt fames.';
   static const String editProfile = 'Edit Profile';
   static const String savedSessions = 'Saved Sessions';
+  static const String noSavedSessions = 'No saved sessions yet';
+  static const String noSavedSessionsBody =
+      'Tap the heart on a session in the Schedule and it will be saved here.';
   static const String savedHotels = 'Saved Hotels';
   static const String theGrandAlcott = 'The Grand Alcott';
   static const String amberResidences = 'Amber Residences';
@@ -842,7 +843,8 @@ class AppStrings {
       'You will stop seeing their messages in every channel. You can undo this '
       'from Your Community, under Blocked.';
   static const String blockConfirm = 'Block';
-  static const String blockedDone = 'Member blocked. Their messages are hidden.';
+  static const String blockedDone =
+      'Member blocked. Their messages are hidden.';
   static const String unblockedDone = 'Member unblocked.';
   static const String blockedMembers = 'Blocked members';
   static const String messageBlockedByFilter =

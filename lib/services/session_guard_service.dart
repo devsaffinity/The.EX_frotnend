@@ -137,7 +137,8 @@ class SessionGuardService extends GetxService with WidgetsBindingObserver {
     _loggingOut = true;
     await _sub?.cancel();
     _sub = null;
-    final String uid = _guardedUid ?? FirebaseAuth.instance.currentUser?.uid ?? '';
+    final String uid =
+        _guardedUid ?? FirebaseAuth.instance.currentUser?.uid ?? '';
     final String local = _localSessionId;
     _guardedUid = null;
     await _box.remove(_kSessionId);
@@ -154,21 +155,23 @@ class SessionGuardService extends GetxService with WidgetsBindingObserver {
     }
     _sub?.cancel();
     _guardedUid = uid;
-    _sub = FirestoreService.to.activeSessionStream(uid).listen(
-      (String remote) {
-        // Empty means unset/cleared (our own logout or an admin reset) — ignore
-        // to avoid false positives; a real takeover writes a new id.
-        if (remote.isEmpty) {
-          return;
-        }
-        if (remote != _localSessionId) {
-          forceLogout();
-        }
-      },
-      onError: (_) {
-        // Ignore transient listener errors; resume-check will reconcile.
-      },
-    );
+    _sub = FirestoreService.to
+        .activeSessionStream(uid)
+        .listen(
+          (String remote) {
+            // Empty means unset/cleared (our own logout or an admin reset) — ignore
+            // to avoid false positives; a real takeover writes a new id.
+            if (remote.isEmpty) {
+              return;
+            }
+            if (remote != _localSessionId) {
+              forceLogout();
+            }
+          },
+          onError: (_) {
+            // Ignore transient listener errors; resume-check will reconcile.
+          },
+        );
   }
 
   /// Re-checks ownership when the app returns to the foreground (the snapshot

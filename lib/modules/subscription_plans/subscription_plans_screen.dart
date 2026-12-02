@@ -91,9 +91,8 @@ class SubscriptionPlansScreen extends GetView<SubscriptionPlansController> {
                         : controller.onSubscribeNowTap,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: context.palette.navyFill,
-                      disabledBackgroundColor: context.palette.navyFill.withValues(
-                        alpha: 0.5,
-                      ),
+                      disabledBackgroundColor: context.palette.navyFill
+                          .withValues(alpha: 0.5),
                       elevation: 0,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(32),
@@ -132,9 +131,7 @@ class _PurchaseFooter extends GetView<SubscriptionPlansController> {
         SizedBox(height: context.hp(0.006)),
         Obx(
           () => TextButton(
-            onPressed: controller.isRestoring.value
-                ? null
-                : controller.restore,
+            onPressed: controller.isRestoring.value ? null : controller.restore,
             child: AppTextWidget(
               AppStrings.restorePurchases,
               fontSize: context.sp(0.032),

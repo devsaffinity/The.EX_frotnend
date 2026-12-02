@@ -5,6 +5,7 @@ import 'package:gathera/extension/extension.dart';
 class AppTextWidget extends StatelessWidget {
   final String text;
   final double fontSize;
+
   /// Defaults to the theme's primary text color.
   final Color? color;
   final FontWeight fontWeight;

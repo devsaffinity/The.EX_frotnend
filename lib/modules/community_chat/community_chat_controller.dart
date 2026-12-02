@@ -319,10 +319,7 @@ class CommunityChatController extends GetxController {
                   },
                 ),
                 ListTile(
-                  leading: const Icon(
-                    Icons.block,
-                    color: AppColors.softCoral,
-                  ),
+                  leading: const Icon(Icons.block, color: AppColors.softCoral),
                   title: const Text(
                     AppStrings.blockMember,
                     style: TextStyle(color: AppColors.softCoral),
@@ -353,7 +350,10 @@ class CommunityChatController extends GetxController {
           children: <Widget>[
             Text(
               AppStrings.reportBody,
-              style: TextStyle(color: AppPalette.current.textSecondary, height: 1.4),
+              style: TextStyle(
+                color: AppPalette.current.textSecondary,
+                height: 1.4,
+              ),
             ),
             const SizedBox(height: 14),
             TextField(
@@ -414,7 +414,10 @@ class CommunityChatController extends GetxController {
         title: const Text(AppStrings.blockTitle),
         content: Text(
           AppStrings.blockBody,
-          style: TextStyle(color: AppPalette.current.textSecondary, height: 1.4),
+          style: TextStyle(
+            color: AppPalette.current.textSecondary,
+            height: 1.4,
+          ),
         ),
         actions: <Widget>[
           TextButton(

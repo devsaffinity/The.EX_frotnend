@@ -31,17 +31,19 @@ class TicketPurchaseController extends GetxController {
       return;
     }
     _sub?.cancel();
-    _sub = FirestoreService.to.tickets(eventId).listen(
-      (List<TicketDoc> list) {
-        tickets.assignAll(list);
-        isLoading.value = false;
-        hasError.value = false;
-      },
-      onError: (Object _) {
-        isLoading.value = false;
-        hasError.value = true;
-      },
-    );
+    _sub = FirestoreService.to
+        .tickets(eventId)
+        .listen(
+          (List<TicketDoc> list) {
+            tickets.assignAll(list);
+            isLoading.value = false;
+            hasError.value = false;
+          },
+          onError: (Object _) {
+            isLoading.value = false;
+            hasError.value = true;
+          },
+        );
   }
 
   Future<void> retry() => _load();

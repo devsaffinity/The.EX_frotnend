@@ -67,7 +67,6 @@ class SpeakerProfileScreen extends GetView<SpeakerProfileController> {
                             NetworkAvatar(
                               imageUrl: controller.displayImageUrl,
                               size: context.wp(0.17),
-                              fallbackAsset: AppAssets.speakerOne,
                               initials: s?.initials ?? '',
                             ),
                             SizedBox(height: context.hp(0.016)),
@@ -189,9 +188,10 @@ class SpeakerProfileScreen extends GetView<SpeakerProfileController> {
                                       vertical: context.hp(0.007),
                                     ),
                                     decoration: BoxDecoration(
-                                      color:
-                                          topicColors[entry.key %
-                                              topicColors.length],
+                                      color: context.palette.tint(
+                                        topicColors[entry.key %
+                                            topicColors.length],
+                                      ),
                                       borderRadius: BorderRadius.circular(18),
                                     ),
                                     child: AppTextWidget(
@@ -233,7 +233,7 @@ class SpeakerProfileScreen extends GetView<SpeakerProfileController> {
                                         subtitle:
                                             <String>[
                                                   session.date,
-                                                  session.time,
+                                                  session.displayTime,
                                                   session.location,
                                                 ]
                                                 .where(

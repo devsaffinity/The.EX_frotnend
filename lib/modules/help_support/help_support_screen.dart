@@ -9,6 +9,7 @@ import 'package:gathera/modules/help_support/help_support_model.dart';
 import 'package:gathera/widgets/app_back_button.dart';
 import 'package:gathera/widgets/app_text_widget.dart';
 import 'package:get/get.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class HelpSupportScreen extends GetView<HelpSupportController> {
   const HelpSupportScreen({super.key});
@@ -44,7 +45,9 @@ class HelpSupportScreen extends GetView<HelpSupportController> {
                     childAspectRatio: 1.42,
                   ),
                   itemBuilder: (BuildContext context, int index) {
-                    return _QuickHelpCard(item: controller.quickHelpItems[index]);
+                    return _QuickHelpCard(
+                      item: controller.quickHelpItems[index],
+                    );
                   },
                 ),
                 SizedBox(height: context.hp(0.034)),
@@ -55,7 +58,8 @@ class HelpSupportScreen extends GetView<HelpSupportController> {
                 ),
                 SizedBox(height: context.hp(0.014)),
                 ...controller.contactItems.map(
-                  (HelpSupportItemModel item) => _ContactSupportTile(item: item),
+                  (HelpSupportItemModel item) =>
+                      _ContactSupportTile(item: item),
                 ),
                 SizedBox(height: context.hp(0.02)),
                 const _ReportIssueCard(),
@@ -92,9 +96,7 @@ class _HelpSupportHeader extends StatelessWidget {
 class _QuickHelpCard extends StatelessWidget {
   final HelpSupportItemModel item;
 
-  const _QuickHelpCard({
-    required this.item,
-  });
+  const _QuickHelpCard({required this.item});
 
   @override
   Widget build(BuildContext context) {
@@ -153,66 +155,66 @@ class _QuickHelpCard extends StatelessWidget {
 class _ContactSupportTile extends StatelessWidget {
   final HelpSupportItemModel item;
 
-  const _ContactSupportTile({
-    required this.item,
-  });
+  const _ContactSupportTile({required this.item});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: context.hp(0.09),
-      decoration: BoxDecoration(
-        border: Border(
-          bottom: BorderSide(color: context.palette.divider),
+    final String? link = item.link;
+    return InkWell(
+      onTap: link == null ? null : () => launchUrl(Uri.parse(link)),
+      child: Container(
+        height: context.hp(0.09),
+        decoration: BoxDecoration(
+          border: Border(bottom: BorderSide(color: context.palette.divider)),
         ),
-      ),
-      child: Row(
-        children: <Widget>[
-          Container(
-            width: context.wp(0.09),
-            height: context.wp(0.09),
-            decoration: BoxDecoration(
-              color: context.palette.navyFill,
-              borderRadius: BorderRadius.circular(7),
-            ),
-            child: Center(
-              child: SvgPicture.asset(
-                item.iconPath,
-                width: context.wp(0.052),
-                height: context.wp(0.052),
-                colorFilter: const ColorFilter.mode(
-                  AppColors.white,
-                  BlendMode.srcIn,
+        child: Row(
+          children: <Widget>[
+            Container(
+              width: context.wp(0.09),
+              height: context.wp(0.09),
+              decoration: BoxDecoration(
+                color: context.palette.navyFill,
+                borderRadius: BorderRadius.circular(7),
+              ),
+              child: Center(
+                child: SvgPicture.asset(
+                  item.iconPath,
+                  width: context.wp(0.052),
+                  height: context.wp(0.052),
+                  colorFilter: const ColorFilter.mode(
+                    AppColors.white,
+                    BlendMode.srcIn,
+                  ),
                 ),
               ),
             ),
-          ),
-          SizedBox(width: context.wp(0.032)),
-          Expanded(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                AppTextWidget(
-                  item.title,
-                  fontSize: context.sp(0.040),
-                  fontWeight: FontWeight.w600,
-                ),
-                SizedBox(height: context.hp(0.003)),
-                AppTextWidget(
-                  item.subtitle,
-                  fontSize: context.sp(0.034),
-                  color: context.palette.textPrimary,
-                ),
-              ],
+            SizedBox(width: context.wp(0.032)),
+            Expanded(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  AppTextWidget(
+                    item.title,
+                    fontSize: context.sp(0.040),
+                    fontWeight: FontWeight.w600,
+                  ),
+                  SizedBox(height: context.hp(0.003)),
+                  AppTextWidget(
+                    item.subtitle,
+                    fontSize: context.sp(0.034),
+                    color: context.palette.textPrimary,
+                  ),
+                ],
+              ),
             ),
-          ),
-          Icon(
-            Icons.chevron_right_rounded,
-            size: context.wp(0.06),
-            color: context.palette.navy,
-          ),
-        ],
+            Icon(
+              Icons.chevron_right_rounded,
+              size: context.wp(0.06),
+              color: context.palette.navy,
+            ),
+          ],
+        ),
       ),
     );
   }

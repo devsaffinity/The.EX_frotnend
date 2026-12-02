@@ -8,7 +8,8 @@ import 'package:gathera/widgets/app_back_button.dart';
 import 'package:gathera/widgets/app_text_widget.dart';
 import 'package:get/get.dart';
 
-class NotificationSettingsScreen extends GetView<NotificationSettingsController> {
+class NotificationSettingsScreen
+    extends GetView<NotificationSettingsController> {
   const NotificationSettingsScreen({super.key});
 
   @override
@@ -47,10 +48,12 @@ class NotificationSettingsScreen extends GetView<NotificationSettingsController>
                       );
                     },
                     itemBuilder: (BuildContext context, int index) {
-                      final NotificationSettingModel item = controller.settings[index];
+                      final NotificationSettingModel item =
+                          controller.settings[index];
                       return _NotificationSettingTile(
                         item: item,
-                        onChanged: (bool value) => controller.toggleSetting(index, value),
+                        onChanged: (bool value) =>
+                            controller.toggleSetting(index, value),
                       );
                     },
                   ),
@@ -68,10 +71,7 @@ class _NotificationSettingTile extends StatelessWidget {
   final NotificationSettingModel item;
   final ValueChanged<bool> onChanged;
 
-  const _NotificationSettingTile({
-    required this.item,
-    required this.onChanged,
-  });
+  const _NotificationSettingTile({required this.item, required this.onChanged});
 
   @override
   Widget build(BuildContext context) {
@@ -112,8 +112,13 @@ class _NotificationSettingTile extends StatelessWidget {
           child: Switch(
             value: item.isEnabled,
             onChanged: onChanged,
-            activeThumbColor: AppColors.bg_color,
-            activeTrackColor: context.palette.tint(Color(0xFFE9E9E9)),
+            // Dark mode: the track's accent (pink on GAL.EX) when on.
+            activeThumbColor: context.palette.isDark
+                ? context.palette.onAccent
+                : AppColors.bg_color,
+            activeTrackColor: context.palette.isDark
+                ? context.palette.accent
+                : context.palette.tint(Color(0xFFE9E9E9)),
             inactiveThumbColor: AppColors.white,
             inactiveTrackColor: context.palette.tint(Color(0xFFE9E9E9)),
             materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,

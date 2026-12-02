@@ -3,12 +3,14 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:gathera/constants/app_assets.dart';
 import 'package:gathera/constants/app_colors.dart';
+import 'package:gathera/data/firestore_parsers.dart';
 import 'package:gathera/constants/app_strings.dart';
 import 'package:gathera/data/firestore_service.dart';
 import 'package:gathera/data/models/update_doc.dart';
 import 'package:gathera/modules/update_detail/update_detail_binding.dart';
 import 'package:gathera/modules/update_detail/update_detail_screen.dart';
 import 'package:gathera/modules/updates/updates_model.dart';
+import 'package:gathera/routes/app_nav.dart';
 import 'package:gathera/routes/app_routes.dart';
 import 'package:get/get.dart';
 
@@ -32,10 +34,7 @@ class UpdatesController extends GetxController {
     super.onInit();
     _sub = FirestoreService.to.updates().listen((List<UpdateDoc> docs) {
       _items.assignAll(
-        docs
-            .where((UpdateDoc d) => d.isPublished)
-            .map(_toItem)
-            .toList(),
+        docs.where((UpdateDoc d) => d.isPublished).map(_toItem).toList(),
       );
       isLoading.value = false;
     }, onError: (Object _) => isLoading.value = false);
@@ -49,9 +48,11 @@ class UpdatesController extends GetxController {
     }
     final String wanted = tabs[tab].toLowerCase();
     return _items
-        .where((UpdatesItemModel item) => item.tag.toLowerCase().startsWith(
-              wanted.substring(0, wanted.length.clamp(0, 6)),
-            ))
+        .where(
+          (UpdatesItemModel item) => item.tag.toLowerCase().startsWith(
+            wanted.substring(0, wanted.length.clamp(0, 6)),
+          ),
+        )
         .toList();
   }
 
@@ -70,7 +71,7 @@ class UpdatesController extends GetxController {
   void onNavTap(int index) {
     currentNavIndex.value = index;
     if (index == 0) {
-      Get.offAllNamed(AppRoutes.home);
+      AppNav.backToHome();
     } else if (index == 1) {
       Get.offNamed(AppRoutes.eventSchedule);
     } else if (index == 2) {
@@ -109,7 +110,7 @@ class UpdatesController extends GetxController {
       detailIntro: d.message.isNotEmpty ? d.message : d.summary,
       detailOutro: null,
       detailDate: d.details.date.isEmpty ? null : d.details.date,
-      detailTime: d.details.time.isEmpty ? null : d.details.time,
+      detailTime: d.details.time.isEmpty ? null : Parse.time12(d.details.time),
       detailVenue: d.details.venue.isEmpty ? null : d.details.venue,
       detailParking: d.details.parking.isEmpty ? null : d.details.parking,
       authorRole: d.authorRole.isEmpty ? null : d.authorRole,

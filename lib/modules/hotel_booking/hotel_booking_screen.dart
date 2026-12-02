@@ -236,7 +236,11 @@ class _MetaItem extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        Icon(icon, size: context.wp(0.04), color: context.palette.textSecondary),
+        Icon(
+          icon,
+          size: context.wp(0.04),
+          color: context.palette.textSecondary,
+        ),
         SizedBox(width: context.wp(0.012)),
         AppTextWidget(
           text,

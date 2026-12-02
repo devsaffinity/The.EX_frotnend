@@ -188,14 +188,15 @@ class FirestoreService extends GetxService {
   Future<String> activeEventId() async {
     final AppUser? user = await fetchCurrentUser();
     final String selected = user?.selectedEventId ?? '';
-    if (selected.isNotEmpty) {
-      return selected;
-    }
     try {
-      final QuerySnapshot<Map<String, dynamic>> q = await _events.limit(1).get();
-      return q.docs.isNotEmpty ? q.docs.first.id : '';
+      final QuerySnapshot<Map<String, dynamic>> q = await _events.get();
+      return EventDoc.currentId(
+        selected,
+        q.docs.map(EventDoc.fromSnap).toList(),
+      );
     } catch (_) {
-      return '';
+      // Could not read the events: keep the saved choice rather than none.
+      return selected;
     }
   }
 
@@ -342,8 +343,10 @@ class FirestoreService extends GetxService {
     return _users
         .doc(uid)
         .snapshots()
-        .map((DocumentSnapshot<Map<String, dynamic>> s) =>
-            (s.data()?['activeSessionId'] ?? '').toString());
+        .map(
+          (DocumentSnapshot<Map<String, dynamic>> s) =>
+              (s.data()?['activeSessionId'] ?? '').toString(),
+        );
   }
 
   /// Clears the active session, but only if it still belongs to [sessionId], so
@@ -440,6 +443,22 @@ class FirestoreService extends GetxService {
         .map((DocumentSnapshot<Map<String, dynamic>> s) => s.exists);
   }
 
+  /// Streams the signed-in user's favorited sessions as `sessionId -> saved data`.
+  Stream<Map<String, Map<String, dynamic>>> favoriteSessions() {
+    final String? uid = currentUid;
+    if (uid == null) {
+      return Stream<Map<String, Map<String, dynamic>>>.value(
+        <String, Map<String, dynamic>>{},
+      );
+    }
+    return _favorites(uid).snapshots().map(
+      (QuerySnapshot<Map<String, dynamic>> q) => <String, Map<String, dynamic>>{
+        for (final QueryDocumentSnapshot<Map<String, dynamic>> d in q.docs)
+          d.id: d.data(),
+      },
+    );
+  }
+
   /// Adds/removes a favorite session. Returns the new favorited state.
   Future<bool> toggleFavorite({
     required String sessionId,
@@ -485,6 +504,17 @@ class FirestoreService extends GetxService {
       });
       return list;
     });
+  }
+
+  /// One content item by id, or null when it no longer exists.
+  Future<ContentDoc?> contentById(String id) async {
+    if (id.isEmpty) {
+      return null;
+    }
+    final DocumentSnapshot<Map<String, dynamic>> snap = await _content
+        .doc(id)
+        .get();
+    return snap.exists ? ContentDoc.fromSnap(snap) : null;
   }
 
   /// Streams the signed-in user's saved content articles.

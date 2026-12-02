@@ -258,7 +258,12 @@ Path _ticketPath(Size size) {
       clockwise: false,
     )
     ..lineTo(size.width, size.height - radius)
-    ..quadraticBezierTo(size.width, size.height, size.width - radius, size.height)
+    ..quadraticBezierTo(
+      size.width,
+      size.height,
+      size.width - radius,
+      size.height,
+    )
     ..lineTo(radius, size.height)
     ..quadraticBezierTo(0, size.height, 0, size.height - radius)
     ..lineTo(0, notchY + notchRadius)
@@ -335,13 +340,25 @@ class _TicketDetailsCard extends StatelessWidget {
             fontWeight: FontWeight.w600,
           ),
           SizedBox(height: context.hp(0.022)),
-          const _TicketInfoRow(label: AppStrings.purchaseDate, value: 'June 10, 2026'),
+          const _TicketInfoRow(
+            label: AppStrings.purchaseDate,
+            value: 'June 10, 2026',
+          ),
           SizedBox(height: context.hp(0.018)),
-          const _TicketInfoRow(label: AppStrings.ticketHolder, value: 'John Doe'),
+          const _TicketInfoRow(
+            label: AppStrings.ticketHolder,
+            value: 'John Doe',
+          ),
           SizedBox(height: context.hp(0.018)),
-          const _TicketInfoRow(label: AppStrings.accessMethod, value: AppStrings.externalLink),
+          const _TicketInfoRow(
+            label: AppStrings.accessMethod,
+            value: AppStrings.externalLink,
+          ),
           SizedBox(height: context.hp(0.018)),
-          const _TicketInfoRow(label: AppStrings.referenceId, value: AppStrings.ticketReferenceValue),
+          const _TicketInfoRow(
+            label: AppStrings.referenceId,
+            value: AppStrings.ticketReferenceValue,
+          ),
         ],
       ),
     );
@@ -352,10 +369,7 @@ class _TicketInfoRow extends StatelessWidget {
   final String label;
   final String value;
 
-  const _TicketInfoRow({
-    required this.label,
-    required this.value,
-  });
+  const _TicketInfoRow({required this.label, required this.value});
 
   @override
   Widget build(BuildContext context) {

@@ -46,6 +46,7 @@ class AppColors {
   static const Color manExBg = Color(0xFF0E1B33);
   static const Color manExBgDeep = Color(0xFF0A1428);
   static const Color manExGold = Color(0xFFC9A84C);
+
   /// Darker gold for the tagline, which sits on the plate's light header
   /// where [manExGold] has too little contrast.
   static const Color manExGoldDeep = Color(0xFF8A6A1C);

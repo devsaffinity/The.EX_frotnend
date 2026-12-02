@@ -116,7 +116,8 @@ class HotelDetailScreen extends GetView<HotelDetailController> {
                         height: 1.4,
                       ),
                     ],
-                    if (h.startDate.isNotEmpty || h.endDate.isNotEmpty) ...<Widget>[
+                    if (h.startDate.isNotEmpty ||
+                        h.endDate.isNotEmpty) ...<Widget>[
                       SizedBox(height: context.hp(0.024)),
                       _StaySummary(controller: controller),
                     ],

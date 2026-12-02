@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:gathera/data/firestore_parsers.dart';
+import 'package:gathera/data/models/session_doc.dart';
 
 /// A document from the `speakers` collection.
 class SpeakerDoc {
@@ -41,20 +42,31 @@ class SpeakerDoc {
     required this.createdAt,
   });
 
+  /// The speaker leading [session]: matched by id first, then by name.
+  static SpeakerDoc? forSession(
+    Iterable<SpeakerDoc> speakers,
+    SessionDoc session,
+  ) {
+    for (final SpeakerDoc s in speakers) {
+      if (session.speakerId.isNotEmpty && s.id == session.speakerId) {
+        return s;
+      }
+    }
+    for (final SpeakerDoc s in speakers) {
+      if (session.speaker.isNotEmpty && s.name == session.speaker) {
+        return s;
+      }
+    }
+    return null;
+  }
+
   /// Whether [avatar] can be loaded as a network image.
   bool get hasUsableAvatar => Parse.isUsableImageUrl(avatar);
 
   /// Initials for an avatar placeholder, derived from [name].
   String get initials {
-    if (name.trim().isEmpty) {
-      return '?';
-    }
-    return name
-        .trim()
-        .split(RegExp(r'\s+'))
-        .take(2)
-        .map((String w) => w[0].toUpperCase())
-        .join();
+    final String result = Parse.initials(name);
+    return result.isEmpty ? '?' : result;
   }
 
   factory SpeakerDoc.fromSnap(DocumentSnapshot<Map<String, dynamic>> snap) {

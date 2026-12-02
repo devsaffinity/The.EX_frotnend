@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:gathera/constants/app_colors.dart';
 import 'package:gathera/constants/app_strings.dart';
 import 'package:gathera/data/booking_link.dart';
+import 'package:gathera/data/firestore_parsers.dart';
 import 'package:gathera/data/models/ticket_doc.dart';
 import 'package:gathera/extension/extension.dart';
 import 'package:gathera/modules/ticket_detail/ticket_detail_controller.dart';
@@ -22,8 +23,8 @@ class TicketDetailScreen extends GetView<TicketDetailController> {
       t.endDate,
     ].where((String s) => s.isNotEmpty).toSet().join(' → ');
     final String timeLine = <String>[
-      t.startTime,
-      t.endTime,
+      Parse.time12(t.startTime),
+      Parse.time12(t.endTime),
     ].where((String s) => s.isNotEmpty).join(' - ');
 
     return Scaffold(
@@ -115,7 +116,10 @@ class TicketDetailScreen extends GetView<TicketDetailController> {
                       BookingSectionTitle(title: AppStrings.dateAndTime),
                       SizedBox(height: context.hp(0.008)),
                       if (dateLine.isNotEmpty)
-                        _IconLine(icon: Icons.calendar_today_rounded, text: dateLine),
+                        _IconLine(
+                          icon: Icons.calendar_today_rounded,
+                          text: dateLine,
+                        ),
                       if (timeLine.isNotEmpty) ...<Widget>[
                         SizedBox(height: context.hp(0.006)),
                         _IconLine(icon: Icons.schedule_rounded, text: timeLine),
@@ -198,7 +202,11 @@ class _IconLine extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: <Widget>[
-        Icon(icon, size: context.wp(0.045), color: context.palette.textSecondary),
+        Icon(
+          icon,
+          size: context.wp(0.045),
+          color: context.palette.textSecondary,
+        ),
         SizedBox(width: context.wp(0.02)),
         Expanded(
           child: AppTextWidget(

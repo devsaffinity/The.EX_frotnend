@@ -88,19 +88,13 @@ class HotelLocationMap extends StatelessWidget {
               markers: <Marker>[
                 if (eventLocation != null)
                   _pin(
-                    LatLng(
-                      eventLocation!.latitude,
-                      eventLocation!.longitude,
-                    ),
+                    LatLng(eventLocation!.latitude, eventLocation!.longitude),
                     AppStrings.eventPinLabel,
                     AppColors.actionNavy,
                   ),
                 if (hotelLocation != null)
                   _pin(
-                    LatLng(
-                      hotelLocation!.latitude,
-                      hotelLocation!.longitude,
-                    ),
+                    LatLng(hotelLocation!.latitude, hotelLocation!.longitude),
                     AppStrings.hotelPinLabel,
                     AppColors.dustyRose,
                   ),

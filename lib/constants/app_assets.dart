@@ -93,6 +93,7 @@ class AppAssets {
   static const String bgTheEx = 'assets/images/bg_theex.jpg';
   static const String bgManEx = 'assets/images/bg_manex.jpg';
   static const String bgGalEx = 'assets/images/bg_galex.jpg';
+
   /// GAL.EX welcome-aboard sits on the pale marble plate rather than the
   /// burgundy one, matching the client's design for that screen.
   static const String bgGalExLight = 'assets/images/bg_galex_light.jpg';

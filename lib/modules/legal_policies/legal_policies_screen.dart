@@ -56,9 +56,13 @@ class LegalPoliciesScreen extends GetView<LegalPoliciesController> {
                         color: context.palette.textPrimary,
                       ),
                       SizedBox(height: context.hp(0.014)),
-                      const _LegalParagraph(text: AppStrings.legalTermsBodyThree),
+                      const _LegalParagraph(
+                        text: AppStrings.legalTermsBodyThree,
+                      ),
                       SizedBox(height: context.hp(0.038)),
-                      const _LegalParagraph(text: AppStrings.legalTermsBodyFour),
+                      const _LegalParagraph(
+                        text: AppStrings.legalTermsBodyFour,
+                      ),
                     ],
                   ),
                 ),
@@ -74,9 +78,7 @@ class LegalPoliciesScreen extends GetView<LegalPoliciesController> {
 class _LegalParagraph extends StatelessWidget {
   final String text;
 
-  const _LegalParagraph({
-    required this.text,
-  });
+  const _LegalParagraph({required this.text});
 
   @override
   Widget build(BuildContext context) {

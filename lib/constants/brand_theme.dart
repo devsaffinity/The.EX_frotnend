@@ -16,13 +16,23 @@ class BrandPillar {
 class BrandTheme {
   final bool isMen;
 
-  const BrandTheme(this.isMen);
+  /// Dark mode is on. MAN.EX's pages are navy already; GAL.EX's welcome-aboard
+  /// page is pale marble in light mode and burgundy in dark mode.
+  final bool dark;
+
+  const BrandTheme(this.isMen, {this.dark = false});
 
   /// Resolves from the community path the user was placed in.
-  factory BrandTheme.current() => BrandTheme(CommunityPathService.isMensPath);
+  factory BrandTheme.current({bool dark = false}) =>
+      BrandTheme(CommunityPathService.isMensPath, dark: dark);
+
+  /// The welcome-aboard page sits on a dark panel: always for MAN.EX, and for
+  /// GAL.EX in dark mode.
+  bool get usesDarkPlate => isMen || dark;
 
   String get name => isMen ? AppStrings.brandManEx : AppStrings.brandGalEx;
-  String get tagline => isMen ? AppStrings.manExTagline : AppStrings.galExTagline;
+  String get tagline =>
+      isMen ? AppStrings.manExTagline : AppStrings.galExTagline;
   String get about => isMen ? AppStrings.manExAbout : AppStrings.galExAbout;
   String get logo => isMen ? AppAssets.manExLogo : AppAssets.galExLogo;
 
@@ -33,8 +43,9 @@ class BrandTheme {
 
   /// Backdrop for the welcome-aboard page. MAN.EX reuses the navy plate;
   /// GAL.EX uses the pale marble one its design calls for.
-  String get previewBackground =>
-      isMen ? AppAssets.bgManEx : AppAssets.bgGalExLight;
+  String get previewBackground => isMen
+      ? AppAssets.bgManEx
+      : (dark ? AppAssets.bgGalEx : AppAssets.bgGalExLight);
 
   /// Gap between the tagline and the heading on the brand intro. The two
   /// plates break from header to panel at slightly different heights, so this
@@ -52,19 +63,32 @@ class BrandTheme {
   Color get accent => isMen ? AppColors.manExGold : AppColors.galExPink;
 
   // Welcome-aboard preview screen background + cards.
-  Color get previewBg => isMen ? AppColors.manExBg : AppColors.galExCard;
-  Color get previewCard => isMen ? AppColors.manExCard : AppColors.white;
+  Color get previewBg => isMen
+      ? AppColors.manExBg
+      : (dark ? AppColors.galExBg : AppColors.galExCard);
+  Color get previewCard => isMen
+      ? AppColors.manExCard
+      : (dark ? const Color(0xFF2F0F1B) : AppColors.white);
   Color get previewCardIconBg => isMen ? AppColors.manExBg : AppColors.galExBg;
-  Color get previewCardIcon => isMen ? AppColors.manExGold : AppColors.galExPink;
-  Color get previewTitle => isMen ? AppColors.white : AppColors.galExBg;
-  Color get previewSubtitle =>
-      isMen ? AppColors.white : AppColors.galExBg;
-  Color get previewCardTitle =>
-      isMen ? AppColors.textPrimary : AppColors.galExBg;
+  Color get previewCardIcon =>
+      isMen ? AppColors.manExGold : AppColors.galExPink;
+  Color get previewTitle => isMen || dark ? AppColors.white : AppColors.galExBg;
+  Color get previewSubtitle => isMen
+      ? AppColors.white
+      : (dark ? AppColors.galExCard : AppColors.galExBg);
+  Color get previewCardTitle => isMen
+      ? AppColors.textPrimary
+      : (dark ? AppColors.white : AppColors.galExBg);
+
+  /// Body text on a preview card.
+  Color get previewCardBody => isMen
+      ? AppColors.textSecondary
+      : (dark ? const Color(0xFFD9BEC7) : AppColors.textSecondary);
 
   // Button styling: on dark brand bg the button is the accent; text is dark.
   Color get buttonColor => accent;
-  Color get buttonTextColor => isMen ? AppColors.manExBgDeep : AppColors.galExBg;
+  Color get buttonTextColor =>
+      isMen ? AppColors.manExBgDeep : AppColors.galExBg;
 
   List<BrandPillar> get pillars => isMen
       ? const <BrandPillar>[

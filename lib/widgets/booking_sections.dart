@@ -105,7 +105,9 @@ class BookingActionButton extends StatelessWidget {
         onPressed: (!enabled || busy) ? null : onTap,
         style: ElevatedButton.styleFrom(
           backgroundColor: context.palette.navyFill,
-          disabledBackgroundColor: context.palette.navyFill.withValues(alpha: 0.4),
+          disabledBackgroundColor: context.palette.navyFill.withValues(
+            alpha: 0.4,
+          ),
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(32),

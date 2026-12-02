@@ -79,8 +79,7 @@ class AppUser {
       accessCode: Parse.str(d, <String>['accessCode']),
       appDownloadLink: Parse.str(d, <String>['appDownloadLink']),
       photoUrl: Parse.str(d, <String>['photoUrl', 'avatar', 'photoURL']),
-      communityPathIndex:
-          Parse.intOr(d, <String>['communityPathIndex'], -1),
+      communityPathIndex: Parse.intOr(d, <String>['communityPathIndex'], -1),
       invitedAt: Parse.dateTime(d, <String>['invitedAt']),
       blockedUserIds: (d['blockedUserIds'] as List<dynamic>? ?? <dynamic>[])
           .map((dynamic e) => e.toString())

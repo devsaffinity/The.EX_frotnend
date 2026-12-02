@@ -47,7 +47,9 @@ class TicketOptionCard extends StatelessWidget {
           color: context.palette.tint(backgroundColor),
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
-            color: isSelected ? borderColor : borderColor.withValues(alpha: 0.7),
+            color: isSelected
+                ? borderColor
+                : borderColor.withValues(alpha: 0.7),
             width: isSelected ? 1.2 : 1,
           ),
         ),

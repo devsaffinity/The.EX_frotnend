@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gathera/constants/app_assets.dart';
-import 'package:gathera/constants/app_colors.dart';
 import 'package:gathera/constants/app_strings.dart';
+import 'package:gathera/constants/track_theme.dart';
 import 'package:gathera/data/models/event_doc.dart';
 import 'package:gathera/data/models/session_doc.dart';
 import 'package:gathera/data/models/speaker_doc.dart';
@@ -103,11 +103,9 @@ class EventScheduleScreen extends GetView<EventScheduleController> {
               Expanded(
                 child: Obx(() {
                   final EventDoc? e = controller.event.value;
-                  final String dateRange = e == null
-                      ? ''
-                      : (e.endDate.isEmpty || e.endDate == e.startingDate
-                            ? e.startingDate
-                            : '${e.startingDate} - ${e.endDate}');
+                  // GAL.EX: burgundy and pink. MAN.EX: navy blue and black.
+                  final TrackTheme track = TrackTheme.of(context);
+                  final String dateRange = e == null ? '' : e.dateLabel;
                   final List<String> days = controller.dayDates;
                   final List<SessionDoc> sessions = controller.visibleSessions;
                   return ListView(
@@ -118,7 +116,11 @@ class EventScheduleScreen extends GetView<EventScheduleController> {
                           vertical: context.hp(0.018),
                         ),
                         decoration: BoxDecoration(
-                          color: context.palette.tint(Color(0xFFFEFBF4)),
+                          gradient: LinearGradient(
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                            colors: <Color>[track.deep, track.deeper],
+                          ),
                           borderRadius: BorderRadius.circular(18),
                         ),
                         child: Stack(
@@ -126,45 +128,80 @@ class EventScheduleScreen extends GetView<EventScheduleController> {
                             Positioned(
                               top: -context.wp(0.004),
                               right: context.wp(0.16),
-                              child: _FeaturedBubble(size: context.wp(0.08)),
+                              child: _FeaturedBubble(
+                                size: context.wp(0.08),
+                                color: track.decor,
+                              ),
                             ),
                             Positioned(
                               top: -context.wp(0.002),
                               right: -context.wp(0.012),
-                              child: _FeaturedBubble(size: context.wp(0.17)),
+                              child: _FeaturedBubble(
+                                size: context.wp(0.17),
+                                color: track.decor,
+                              ),
                             ),
                             Positioned(
                               top: context.wp(0.085),
                               right: context.wp(0.155),
-                              child: _FeaturedBubble(size: context.wp(0.046)),
+                              child: _FeaturedBubble(
+                                size: context.wp(0.046),
+                                color: track.decor,
+                              ),
                             ),
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               mainAxisSize: MainAxisSize.min,
                               children: <Widget>[
-                                Container(
-                                  padding: EdgeInsets.symmetric(
-                                    horizontal: context.wp(0.03),
-                                    vertical: context.hp(0.007),
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: context.palette.navyFill,
-                                    borderRadius: BorderRadius.circular(20),
-                                  ),
-                                  child: AppTextWidget(
-                                    (e?.type ?? '').isNotEmpty
-                                        ? e!.type
-                                        : AppStrings.featuredEvent,
-                                    fontSize: context.sp(0.0235),
-                                    color: AppColors.white,
-                                    fontWeight: FontWeight.w500,
-                                  ),
+                                Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: <Widget>[
+                                    Container(
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: context.wp(0.03),
+                                        vertical: context.hp(0.007),
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: track.chipBg,
+                                        borderRadius: BorderRadius.circular(20),
+                                      ),
+                                      child: AppTextWidget(
+                                        (e?.type ?? '').isNotEmpty
+                                            ? e!.type
+                                            : AppStrings.featuredEvent,
+                                        fontSize: context.sp(0.0235),
+                                        color: track.chipFg,
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
+                                    SizedBox(width: context.wp(0.02)),
+                                    // Which track this schedule is for.
+                                    Container(
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: context.wp(0.03),
+                                        vertical: context.hp(0.007),
+                                      ),
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(20),
+                                        border: Border.all(
+                                          color: track.onDeepAccent,
+                                        ),
+                                      ),
+                                      child: AppTextWidget(
+                                        track.name,
+                                        fontSize: context.sp(0.0235),
+                                        color: track.onDeepAccent,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                  ],
                                 ),
                                 SizedBox(height: context.hp(0.014)),
                                 AppTextWidget(
                                   e?.title ?? '',
                                   fontSize: context.sp(0.042),
                                   fontWeight: FontWeight.w500,
+                                  color: track.onDeep,
                                 ),
                                 if ((e?.description ?? '')
                                     .isNotEmpty) ...<Widget>[
@@ -172,7 +209,7 @@ class EventScheduleScreen extends GetView<EventScheduleController> {
                                   AppTextWidget(
                                     e!.description,
                                     fontSize: context.sp(0.0245),
-                                    color: context.palette.textPrimary,
+                                    color: track.onDeepMuted,
                                     height: 1.4,
                                   ),
                                 ],
@@ -183,6 +220,8 @@ class EventScheduleScreen extends GetView<EventScheduleController> {
                                       _MetaItem(
                                         icon: Icons.location_on_rounded,
                                         label: e!.room,
+                                        iconColor: track.onDeepAccent,
+                                        textColor: track.onDeep,
                                       ),
                                       SizedBox(width: context.wp(0.035)),
                                     ],
@@ -190,6 +229,8 @@ class EventScheduleScreen extends GetView<EventScheduleController> {
                                       _MetaItem(
                                         icon: Icons.calendar_month_rounded,
                                         label: dateRange,
+                                        iconColor: track.onDeepAccent,
+                                        textColor: track.onDeep,
                                       ),
                                   ],
                                 ),
@@ -226,9 +267,11 @@ class EventScheduleScreen extends GetView<EventScheduleController> {
                                               height: context.wp(0.06),
                                               decoration: BoxDecoration(
                                                 shape: BoxShape.circle,
-                                                color: context.palette.surfaceSoft,
+                                                color:
+                                                    context.palette.surfaceSoft,
                                                 border: Border.all(
-                                                  color: context.palette.surface,
+                                                  color:
+                                                      context.palette.surface,
                                                   width: 1.5,
                                                 ),
                                               ),
@@ -236,7 +279,9 @@ class EventScheduleScreen extends GetView<EventScheduleController> {
                                                 child: AppTextWidget(
                                                   '+12',
                                                   fontSize: context.sp(0.024),
-                                                  color: context.palette.textPrimary,
+                                                  color: context
+                                                      .palette
+                                                      .textPrimary,
                                                   fontWeight: FontWeight.w500,
                                                 ),
                                               ),
@@ -249,7 +294,7 @@ class EventScheduleScreen extends GetView<EventScheduleController> {
                                       child: AppTextWidget(
                                         AppStrings.peopleJoined,
                                         fontSize: context.sp(0.028),
-                                        color: context.palette.textSecondary,
+                                        color: track.onDeepMuted,
                                       ),
                                     ),
                                     InkWell(
@@ -258,7 +303,7 @@ class EventScheduleScreen extends GetView<EventScheduleController> {
                                         AppStrings.viewAllSpeakersShort,
                                         fontSize: context.sp(0.028),
                                         fontWeight: FontWeight.w500,
-                                        color: context.palette.navy,
+                                        color: track.onDeepAccent,
                                       ),
                                     ),
                                   ],
@@ -288,11 +333,13 @@ class EventScheduleScreen extends GetView<EventScheduleController> {
                                       vertical: 14,
                                     ),
                                     decoration: BoxDecoration(
-                                      color: context.palette.surface,
+                                      color: isSelected
+                                          ? track.deep
+                                          : context.palette.surface,
                                       borderRadius: BorderRadius.circular(12),
                                       border: Border.all(
                                         color: isSelected
-                                            ? context.palette.navy
+                                            ? track.accent
                                             : context.palette.border,
                                       ),
                                     ),
@@ -301,6 +348,9 @@ class EventScheduleScreen extends GetView<EventScheduleController> {
                                       fontSize: 14,
                                       fontWeight: FontWeight.w500,
                                       textAlign: TextAlign.center,
+                                      color: isSelected
+                                          ? track.onDeep
+                                          : context.palette.textPrimary,
                                     ),
                                   ),
                                 ),
@@ -347,7 +397,7 @@ class EventScheduleScreen extends GetView<EventScheduleController> {
                             return Padding(
                               padding: const EdgeInsets.only(bottom: 12),
                               child: EventScheduleSessionCard(
-                                time: session.time,
+                                time: session.displayTime,
                                 title: session.name,
                                 speakerName: session.speaker.isEmpty
                                     ? (sp?.name ?? '')
@@ -357,10 +407,22 @@ class EventScheduleScreen extends GetView<EventScheduleController> {
                                 venue: venue,
                                 isFavorite: controller.isFavorite(session.id),
                                 onFavoriteTap: () =>
-                                    controller.toggleFavorite(session.id),
+                                    controller.toggleFavorite(session),
                                 onTap: () => controller.onSessionTap(session),
                                 onSpeakerTap: () =>
                                     controller.onSpeakerTap(session),
+                                accentColor: track.accent,
+                                // "Shared" for sessions both tracks attend,
+                                // otherwise the track's own label.
+                                label: session.sharedAcrossTracks
+                                    ? AppStrings.sharedSession
+                                    : track.name,
+                                labelBackground: session.sharedAcrossTracks
+                                    ? null
+                                    : track.chipBg,
+                                labelForeground: session.sharedAcrossTracks
+                                    ? null
+                                    : track.chipFg,
                               ),
                             );
                           }).toList(),
@@ -379,18 +441,16 @@ class EventScheduleScreen extends GetView<EventScheduleController> {
 
 class _FeaturedBubble extends StatelessWidget {
   final double size;
+  final Color color;
 
-  const _FeaturedBubble({required this.size});
+  const _FeaturedBubble({required this.size, required this.color});
 
   @override
   Widget build(BuildContext context) {
     return Container(
       width: size,
       height: size,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: context.palette.tint(Color(0xFFF4E5DE)).withValues(alpha: 0.92),
-      ),
+      decoration: BoxDecoration(shape: BoxShape.circle, color: color),
     );
   }
 }
@@ -398,21 +458,24 @@ class _FeaturedBubble extends StatelessWidget {
 class _MetaItem extends StatelessWidget {
   final IconData icon;
   final String label;
+  final Color iconColor;
+  final Color textColor;
 
-  const _MetaItem({required this.icon, required this.label});
+  const _MetaItem({
+    required this.icon,
+    required this.label,
+    required this.iconColor,
+    required this.textColor,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        Icon(icon, size: context.wp(0.033), color: context.palette.primary),
+        Icon(icon, size: context.wp(0.033), color: iconColor),
         SizedBox(width: context.wp(0.01)),
-        AppTextWidget(
-          label,
-          fontSize: context.sp(0.027),
-          color: context.palette.textPrimary,
-        ),
+        AppTextWidget(label, fontSize: context.sp(0.027), color: textColor),
       ],
     );
   }

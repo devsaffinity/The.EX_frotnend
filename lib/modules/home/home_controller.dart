@@ -18,6 +18,7 @@ import 'package:gathera/modules/session_detail/session_detail_model.dart';
 import 'package:gathera/modules/ticket_purchase/ticket_purchase_binding.dart';
 import 'package:gathera/modules/ticket_purchase/ticket_purchase_screen.dart';
 import 'package:gathera/routes/app_routes.dart';
+import 'package:gathera/services/community_path_service.dart';
 import 'package:get/get.dart';
 
 class HomeController extends GetxController {
@@ -78,11 +79,11 @@ class HomeController extends GetxController {
       (List<SpeakerDoc> s) => featuredSpeakers.assignAll(s.take(6).toList()),
     );
     _sessionsSub = FirestoreService.to.sessions().listen((List<SessionDoc> s) {
-      final List<SessionDoc> sorted = <SessionDoc>[...s]
-        ..sort((SessionDoc a, SessionDoc b) {
-          final int byDate = a.date.compareTo(b.date);
-          return byDate != 0 ? byDate : a.time.compareTo(b.time);
-        });
+      // forTrack already orders by date, then start time.
+      final List<SessionDoc> sorted = SessionDoc.forTrack(
+        s,
+        isMen: CommunityPathService.isMensPath,
+      );
       scheduleSessions.assignAll(sorted.take(4).toList());
     });
     _eventsSub = FirestoreService.to.events().listen(_onEvents);
@@ -150,23 +151,21 @@ class HomeController extends GetxController {
   }
 
   String scheduleTime(SessionDoc s) {
-    final List<String> parts = s.time.split(':');
-    final int? hour = parts.isNotEmpty ? int.tryParse(parts.first) : null;
-    if (hour == null) {
-      return s.time;
+    final int minutes = s.startMinutes;
+    if (minutes > 24 * 60) {
+      return s.time; // not a readable clock time: show it untouched
     }
+    final int hour = minutes ~/ 60;
     final int h12 = hour % 12 == 0 ? 12 : hour % 12;
-    final String minute = parts.length > 1 ? parts[1].padLeft(2, '0') : '00';
-    return '$h12:$minute';
+    return '$h12:${(minutes % 60).toString().padLeft(2, '0')}';
   }
 
   String schedulePeriod(SessionDoc s) {
-    final List<String> parts = s.time.split(':');
-    final int? hour = parts.isNotEmpty ? int.tryParse(parts.first) : null;
-    if (hour == null) {
+    final int minutes = s.startMinutes;
+    if (minutes > 24 * 60) {
       return '';
     }
-    return hour < 12 ? AppStrings.am : AppStrings.pm;
+    return minutes ~/ 60 < 12 ? AppStrings.am : AppStrings.pm;
   }
 
   void onNavTap(int index) {
@@ -239,7 +238,7 @@ class HomeController extends GetxController {
       AppRoutes.sessionDetail,
       arguments: SessionDetailModel(
         title: session.name,
-        time: session.time,
+        time: session.displayTime,
         day: session.date,
         location: session.location.isEmpty
             ? session.eventSchedule

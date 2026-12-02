@@ -11,9 +11,7 @@ class NotificationSettingModel {
     required this.isEnabled,
   });
 
-  NotificationSettingModel copyWith({
-    bool? isEnabled,
-  }) {
+  NotificationSettingModel copyWith({bool? isEnabled}) {
     return NotificationSettingModel(
       groupTitle: groupTitle,
       title: title,

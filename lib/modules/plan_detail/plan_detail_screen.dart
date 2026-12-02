@@ -175,9 +175,8 @@ class PlanDetailScreen extends GetView<PlanDetailController> {
                         : controller.onProceedToPaymentTap,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: context.palette.navyFill,
-                      disabledBackgroundColor: context.palette.navyFill.withValues(
-                        alpha: 0.5,
-                      ),
+                      disabledBackgroundColor: context.palette.navyFill
+                          .withValues(alpha: 0.5),
                       elevation: 0,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(32),

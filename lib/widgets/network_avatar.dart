@@ -2,7 +2,9 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:gathera/constants/app_colors.dart';
 import 'package:gathera/data/firestore_parsers.dart';
+import 'package:gathera/extension/extension.dart';
 import 'package:gathera/widgets/app_text_widget.dart';
+import 'package:gathera/widgets/data_uri_image.dart';
 
 /// A circular avatar that loads [imageUrl] from the network when it is a usable
 /// http(s) url, and otherwise falls back to either [fallbackAsset] or an
@@ -14,8 +16,11 @@ class NetworkAvatar extends StatelessWidget {
   final String? fallbackAsset;
   final String initials;
   final IconData? placeholderIcon;
-  final Color backgroundColor;
-  final Color textColor;
+
+  /// Placeholder colors; default to the theme's (soft blue / primary in light
+  /// mode, the track's soft fill / accent in dark mode).
+  final Color? backgroundColor;
+  final Color? textColor;
 
   const NetworkAvatar({
     super.key,
@@ -24,11 +29,20 @@ class NetworkAvatar extends StatelessWidget {
     this.fallbackAsset,
     this.initials = '',
     this.placeholderIcon,
-    this.backgroundColor = AppColors.softBlue,
-    this.textColor = AppColors.primary,
+    this.backgroundColor,
+    this.textColor,
   });
 
-  Widget _placeholder() {
+  /// Up to two initials from a person's [name] ("Kelli-Ann Francis" -> "KF").
+  static String initialsOf(String name) => Parse.initials(name);
+
+  Widget _placeholder(BuildContext context) {
+    final bool dark = context.palette.isDark;
+    final Color backgroundColor =
+        this.backgroundColor ??
+        (dark ? context.palette.softFill : AppColors.softBlue);
+    final Color textColor =
+        this.textColor ?? (dark ? context.palette.accent : AppColors.primary);
     if (placeholderIcon != null) {
       return Container(
         color: backgroundColor,
@@ -53,16 +67,27 @@ class NetworkAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Widget child = Parse.isUsableImageUrl(imageUrl)
-        ? CachedNetworkImage(
-            imageUrl: imageUrl,
-            fit: BoxFit.cover,
-            width: size,
-            height: size,
-            placeholder: (_, __) => _placeholder(),
-            errorWidget: (_, __, ___) => _placeholder(),
-          )
-        : _placeholder();
+    final Widget child;
+    if (DataUriImage.isDataImage(imageUrl)) {
+      // The admin stores speaker photos inline as base64 data URIs.
+      child = DataUriImage(
+        uri: imageUrl,
+        width: size,
+        height: size,
+        fallback: _placeholder(context),
+      );
+    } else if (Parse.isUsableImageUrl(imageUrl)) {
+      child = CachedNetworkImage(
+        imageUrl: imageUrl,
+        fit: BoxFit.cover,
+        width: size,
+        height: size,
+        placeholder: (_, __) => _placeholder(context),
+        errorWidget: (_, __, ___) => _placeholder(context),
+      );
+    } else {
+      child = _placeholder(context);
+    }
 
     return ClipOval(
       child: SizedBox(width: size, height: size, child: child),

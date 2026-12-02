@@ -24,8 +24,9 @@ class HotelDetailController extends GetxController {
     hotel = Get.arguments as HotelDoc;
   }
 
-  String get nightlyLabel =>
-      hotel.hasValidPrice ? Money.format(hotel.nightlyPrice, hotel.currency) : '—';
+  String get nightlyLabel => hotel.hasValidPrice
+      ? Money.format(hotel.nightlyPrice, hotel.currency)
+      : '—';
 
   String get totalLabel => Money.format(hotel.baseTotal, hotel.currency);
 
@@ -66,7 +67,7 @@ class HotelDetailController extends GetxController {
       return;
     }
     isOpening.value = true;
-    final bool launched = await BookingLink.open(hotel.purchaseUrl);
+    final bool launched = await BookingLink.open(hotel.bookingUrl);
     isOpening.value = false;
     if (!launched) {
       _toast(AppStrings.couldNotOpenBooking, error: true);
@@ -79,10 +80,7 @@ class HotelDetailController extends GetxController {
       _toast(AppStrings.eventUnavailable, error: true);
       return;
     }
-    Get.to(
-      () => const EventScheduleScreen(),
-      binding: EventScheduleBinding(),
-    );
+    Get.to(() => const EventScheduleScreen(), binding: EventScheduleBinding());
   }
 
   /// Opens the hotel (or event) location in the external Google Maps app — a
@@ -104,7 +102,9 @@ class HotelDetailController extends GetxController {
       AppStrings.hotel,
       message,
       snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: error ? AppColors.softCoral : AppPalette.current.navyFill,
+      backgroundColor: error
+          ? AppColors.softCoral
+          : AppPalette.current.navyFill,
       colorText: AppColors.white,
       margin: const EdgeInsets.all(16),
     );

@@ -156,7 +156,8 @@ class CommunityScreen extends GetView<CommunityController> {
                                 icon: channel.icon,
                                 iconBackground: channel.iconBackground,
                                 iconColor: channel.iconColor,
-                                hasUnreadDot: channel.hasUnreadDot &&
+                                hasUnreadDot:
+                                    channel.hasUnreadDot &&
                                     !controller.allRead.value,
                                 onTap: () => controller.openChannel(channel),
                               ),
@@ -184,7 +185,11 @@ class _CommunityHeaderCard extends StatelessWidget {
       height: context.hp(0.108),
       padding: EdgeInsets.only(left: context.wp(0.045)),
       decoration: BoxDecoration(
-        color: context.palette.tint(Color(0xFFFEFBF4)),
+        // Dark mode uses the palette's own card color (burgundy-black on the
+        // GAL.EX side) rather than a darkened cream.
+        color: context.palette.isDark
+            ? context.palette.card
+            : context.palette.tint(Color(0xFFFEFBF4)),
         borderRadius: BorderRadius.circular(14),
       ),
       clipBehavior: Clip.hardEdge,
@@ -196,7 +201,9 @@ class _CommunityHeaderCard extends StatelessWidget {
             right: context.wp(0.18),
             child: _Bubble(
               size: context.wp(0.078),
-              color: const Color(0xFFF3E4DB),
+              color: context.palette.isDark
+                  ? context.palette.surfaceSoft
+                  : const Color(0xFFF3E4DB),
             ),
           ),
           Positioned(
@@ -204,7 +211,9 @@ class _CommunityHeaderCard extends StatelessWidget {
             right: -context.wp(0.03),
             child: _Bubble(
               size: context.wp(0.19),
-              color: const Color(0xFFF6E9E2),
+              color: context.palette.isDark
+                  ? context.palette.surfaceSoft
+                  : const Color(0xFFF6E9E2),
             ),
           ),
           Positioned(
@@ -212,7 +221,9 @@ class _CommunityHeaderCard extends StatelessWidget {
             right: context.wp(0.14),
             child: _Bubble(
               size: context.wp(0.05),
-              color: const Color(0xFFF1E0D8),
+              color: context.palette.isDark
+                  ? context.palette.surfaceSoft
+                  : const Color(0xFFF1E0D8),
             ),
           ),
           Align(
@@ -221,9 +232,21 @@ class _CommunityHeaderCard extends StatelessWidget {
               width: context.wp(0.69),
               child: Row(
                 children: <Widget>[
-                  SizedBox(
+                  Container(
                     width: context.wp(0.13),
                     height: context.hp(0.06),
+                    // The logo is dark artwork: give it a light backing in dark mode.
+                    padding: context.palette.isDark
+                        ? const EdgeInsets.all(4)
+                        : EdgeInsets.zero,
+                    decoration: context.palette.isDark
+                        ? BoxDecoration(
+                            color: CommunityPathService.isMensPath
+                                ? AppColors.manExCard
+                                : AppColors.galExCard,
+                            borderRadius: BorderRadius.circular(12),
+                          )
+                        : null,
                     child: Image.asset(
                       CommunityPathService.communityLogo,
                       fit: BoxFit.contain,

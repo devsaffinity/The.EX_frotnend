@@ -138,7 +138,8 @@ class ProfileScreen extends GetView<ProfileController> {
                         child: _LogoutText(onTap: controller.showLogoutDialog),
                       );
                     }
-                    final ProfileOptionModel item = controller.options[index - 1];
+                    final ProfileOptionModel item =
+                        controller.options[index - 1];
                     return _ProfileLineTile(
                       title: item.title,
                       iconPath: item.iconPath,

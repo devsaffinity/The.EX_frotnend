@@ -58,41 +58,39 @@ class NotificationScreen extends GetView<NotificationController> {
               SizedBox(height: context.hp(0.03)),
               Obx(
                 () => Row(
-                  children: List<Widget>.generate(
-                    2,
-                    (int index) {
-                      final bool isSelected =
-                          controller.selectedTabIndex.value == index;
-                      final String label =
-                          index == 0 ? AppStrings.all : AppStrings.unread;
-                      return Padding(
-                        padding: EdgeInsets.only(right: context.wp(0.09)),
-                        child: InkWell(
-                          onTap: () => controller.changeTab(index),
-                          child: Column(
-                            children: <Widget>[
-                              AppTextWidget(
-                                label,
-                                fontSize: context.sp(0.034),
-                                fontWeight: isSelected
-                                    ? FontWeight.w600
-                                    : FontWeight.w400,
-                                color: context.palette.textPrimary,
-                              ),
-                              SizedBox(height: context.hp(0.009)),
-                              Container(
-                                width: context.wp(0.09),
-                                height: 1.4,
-                                color: isSelected
-                                    ? context.palette.navyFill
-                                    : Colors.transparent,
-                              ),
-                            ],
-                          ),
+                  children: List<Widget>.generate(2, (int index) {
+                    final bool isSelected =
+                        controller.selectedTabIndex.value == index;
+                    final String label = index == 0
+                        ? AppStrings.all
+                        : AppStrings.unread;
+                    return Padding(
+                      padding: EdgeInsets.only(right: context.wp(0.09)),
+                      child: InkWell(
+                        onTap: () => controller.changeTab(index),
+                        child: Column(
+                          children: <Widget>[
+                            AppTextWidget(
+                              label,
+                              fontSize: context.sp(0.034),
+                              fontWeight: isSelected
+                                  ? FontWeight.w600
+                                  : FontWeight.w400,
+                              color: context.palette.textPrimary,
+                            ),
+                            SizedBox(height: context.hp(0.009)),
+                            Container(
+                              width: context.wp(0.09),
+                              height: 1.4,
+                              color: isSelected
+                                  ? context.palette.navyFill
+                                  : Colors.transparent,
+                            ),
+                          ],
                         ),
-                      );
-                    },
-                  ),
+                      ),
+                    );
+                  }),
                 ),
               ),
               SizedBox(height: context.hp(0.02)),
@@ -140,10 +138,7 @@ class _SectionBlock extends StatelessWidget {
   final String title;
   final List<NotificationModel> items;
 
-  const _SectionBlock({
-    required this.title,
-    required this.items,
-  });
+  const _SectionBlock({required this.title, required this.items});
 
   @override
   Widget build(BuildContext context) {

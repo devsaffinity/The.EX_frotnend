@@ -64,10 +64,7 @@ class TicketDetailController extends GetxController {
       _toast(AppStrings.eventUnavailable, error: true);
       return;
     }
-    Get.to(
-      () => const EventScheduleScreen(),
-      binding: EventScheduleBinding(),
-    );
+    Get.to(() => const EventScheduleScreen(), binding: EventScheduleBinding());
   }
 
   Future<void> onShare() => _openOptional(ticket.shareUrl);
@@ -85,7 +82,9 @@ class TicketDetailController extends GetxController {
       AppStrings.ticket,
       message,
       snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: error ? AppColors.softCoral : AppPalette.current.navyFill,
+      backgroundColor: error
+          ? AppColors.softCoral
+          : AppPalette.current.navyFill,
       colorText: AppColors.white,
       margin: const EdgeInsets.all(16),
     );

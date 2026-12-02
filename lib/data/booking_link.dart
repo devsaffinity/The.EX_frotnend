@@ -42,6 +42,35 @@ class BookingLink {
     }
   }
 
+  static final RegExp _isoDay = RegExp(r'^\d{4}-\d{2}-\d{2}$');
+  static final RegExp _arrivalParam = RegExp(
+    r'([?&]arrivalDate=)\d{4}-\d{2}-\d{2}',
+  );
+  static final RegExp _departureParam = RegExp(
+    r'([?&]departureDate=)\d{4}-\d{2}-\d{2}',
+  );
+
+  /// [url] with its `arrivalDate` and `departureDate` set to the stay's own
+  /// dates ([arrival], [departure], both `YYYY-MM-DD`), so a hotel link always
+  /// opens on the nights the event block covers. Anything else in the link (the
+  /// group code, tracking) is kept exactly as stored. A link without those two
+  /// parameters, or an unusable date, is returned unchanged.
+  static String forStay(
+    String url, {
+    required String arrival,
+    required String departure,
+  }) {
+    if (!_isoDay.hasMatch(arrival) ||
+        !_isoDay.hasMatch(departure) ||
+        !_arrivalParam.hasMatch(url) ||
+        !_departureParam.hasMatch(url)) {
+      return url;
+    }
+    return url
+        .replaceFirstMapped(_arrivalParam, (Match m) => '${m[1]}$arrival')
+        .replaceFirstMapped(_departureParam, (Match m) => '${m[1]}$departure');
+  }
+
   /// A Google Maps URL centred on [lat],[lng] — a reliable fallback for opening
   /// the location in the external Maps app when an inline map isn't available.
   static Uri mapsFor(double lat, double lng) {

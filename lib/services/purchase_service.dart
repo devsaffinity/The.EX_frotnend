@@ -373,9 +373,7 @@ class PurchaseService extends GetxService {
           .toSet();
     } catch (_) {
       // Eligibility is advisory; on failure let the store's own offer stand.
-      return packages
-          .map((Package p) => p.storeProduct.identifier)
-          .toSet();
+      return packages.map((Package p) => p.storeProduct.identifier).toSet();
     }
   }
 

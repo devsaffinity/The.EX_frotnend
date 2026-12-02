@@ -4,6 +4,8 @@ import 'package:get/get.dart';
 class NotificationSettingsBinding extends Bindings {
   @override
   void dependencies() {
-    Get.lazyPut<NotificationSettingsController>(NotificationSettingsController.new);
+    Get.lazyPut<NotificationSettingsController>(
+      NotificationSettingsController.new,
+    );
   }
 }

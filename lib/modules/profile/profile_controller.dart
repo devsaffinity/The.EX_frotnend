@@ -33,6 +33,7 @@ import 'package:gathera/services/purchase_service.dart';
 import 'package:gathera/services/session_guard_service.dart';
 import 'package:gathera/widgets/app_text_widget.dart';
 import 'package:gathera/widgets/logout_dialog_widget.dart';
+import 'package:gathera/routes/app_nav.dart';
 import 'package:gathera/routes/app_routes.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -125,7 +126,7 @@ class ProfileController extends GetxController {
   void onNavTap(int index) {
     currentNavIndex.value = index;
     if (index == 0) {
-      Get.offAllNamed(AppRoutes.home);
+      AppNav.backToHome();
     } else if (index == 1) {
       Get.offNamed(AppRoutes.eventSchedule);
     } else if (index == 2) {

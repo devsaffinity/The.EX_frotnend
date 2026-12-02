@@ -8,6 +8,7 @@ import 'package:gathera/modules/community_chat/community_chat_binding.dart';
 import 'package:gathera/modules/community_chat/community_chat_screen.dart';
 import 'package:gathera/modules/group_detail/group_detail_binding.dart';
 import 'package:gathera/modules/group_detail/group_detail_screen.dart';
+import 'package:gathera/routes/app_nav.dart';
 import 'package:gathera/routes/app_routes.dart';
 import 'package:gathera/data/firestore_service.dart';
 import 'package:gathera/data/models/app_user.dart';
@@ -162,7 +163,7 @@ class CommunityController extends GetxController {
   void onNavTap(int index) {
     currentNavIndex.value = index;
     if (index == 0) {
-      Get.offAllNamed(AppRoutes.home);
+      AppNav.backToHome();
     } else if (index == 1) {
       Get.offNamed(AppRoutes.eventSchedule);
     } else if (index == 3) {

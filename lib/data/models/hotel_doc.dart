@@ -69,6 +69,11 @@ class HotelDoc {
 
   bool get isPublished => status == 'Published';
 
+  /// The link Book Now opens: the stored link with its arrival and departure
+  /// dates set to this hotel's check-in and check-out.
+  String get bookingUrl =>
+      BookingLink.forStay(purchaseUrl, arrival: startDate, departure: endDate);
+
   /// Only version-2 records with a real nightly rate have usable pricing;
   /// legacy records without it must show an unavailable price.
   bool get hasValidPrice => nightlyPrice != null;

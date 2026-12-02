@@ -69,7 +69,9 @@ class HomeBottomNav extends StatelessWidget {
                         fontWeight: isSelected
                             ? FontWeight.w500
                             : FontWeight.w400,
-                        color: isSelected ? palette.accent : palette.navInactive,
+                        color: isSelected
+                            ? palette.accent
+                            : palette.navInactive,
                         textAlign: TextAlign.center,
                       ),
                     ],

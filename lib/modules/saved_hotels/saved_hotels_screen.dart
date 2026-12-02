@@ -32,9 +32,8 @@ class SavedHotelsScreen extends GetView<SavedHotelsController> {
                   itemBuilder: (BuildContext context, int index) {
                     return _SavedHotelCard(
                       hotel: controller.hotels[index],
-                      onTap: () => controller.openHotelDetail(
-                        controller.hotels[index],
-                      ),
+                      onTap: () =>
+                          controller.openHotelDetail(controller.hotels[index]),
                     );
                   },
                 ),
@@ -50,9 +49,7 @@ class SavedHotelsScreen extends GetView<SavedHotelsController> {
 class _SavedPageHeader extends StatelessWidget {
   final String title;
 
-  const _SavedPageHeader({
-    required this.title,
-  });
+  const _SavedPageHeader({required this.title});
 
   @override
   Widget build(BuildContext context) {
@@ -75,10 +72,7 @@ class _SavedHotelCard extends StatelessWidget {
   final SavedHotelModel hotel;
   final VoidCallback onTap;
 
-  const _SavedHotelCard({
-    required this.hotel,
-    required this.onTap,
-  });
+  const _SavedHotelCard({required this.hotel, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -123,15 +117,22 @@ class _SavedHotelCard extends StatelessWidget {
                 right: context.wp(0.04),
                 top: context.hp(0.014),
                 child: Icon(
-                  hotel.isFavorite ? Icons.favorite : Icons.favorite_border_rounded,
+                  hotel.isFavorite
+                      ? Icons.favorite
+                      : Icons.favorite_border_rounded,
                   size: context.wp(0.044),
-                  color: hotel.isFavorite ? AppColors.dustyRose : AppColors.white,
+                  color: hotel.isFavorite
+                      ? AppColors.dustyRose
+                      : AppColors.white,
                 ),
               ),
             ],
           ),
           Padding(
-            padding: context.symmetricPadding(horizontal: 0.035, vertical: 0.011),
+            padding: context.symmetricPadding(
+              horizontal: 0.035,
+              vertical: 0.011,
+            ),
             child: Column(
               children: <Widget>[
                 Row(
@@ -159,9 +160,15 @@ class _SavedHotelCard extends StatelessWidget {
                 SizedBox(height: context.hp(0.008)),
                 Row(
                   children: <Widget>[
-                    _HotelMeta(icon: Icons.location_on_rounded, label: AppStrings.nearVenue),
+                    _HotelMeta(
+                      icon: Icons.location_on_rounded,
+                      label: AppStrings.nearVenue,
+                    ),
                     SizedBox(width: context.wp(0.04)),
-                    _HotelMeta(icon: Icons.watch_later_rounded, label: AppStrings.hotelAmenityWifi),
+                    _HotelMeta(
+                      icon: Icons.watch_later_rounded,
+                      label: AppStrings.hotelAmenityWifi,
+                    ),
                     const Spacer(),
                     InkWell(
                       onTap: onTap,
@@ -185,9 +192,15 @@ class _SavedHotelCard extends StatelessWidget {
                 SizedBox(height: context.hp(0.004)),
                 Row(
                   children: <Widget>[
-                    _HotelMeta(icon: Icons.bed_outlined, label: AppStrings.hotelAmenityBreakfast),
+                    _HotelMeta(
+                      icon: Icons.bed_outlined,
+                      label: AppStrings.hotelAmenityBreakfast,
+                    ),
                     SizedBox(width: context.wp(0.04)),
-                    _HotelMeta(icon: Icons.bathtub_outlined, label: AppStrings.hotelAmenityShuttle),
+                    _HotelMeta(
+                      icon: Icons.bathtub_outlined,
+                      label: AppStrings.hotelAmenityShuttle,
+                    ),
                   ],
                 ),
               ],
@@ -203,21 +216,14 @@ class _HotelMeta extends StatelessWidget {
   final IconData icon;
   final String label;
 
-  const _HotelMeta({
-    required this.icon,
-    required this.label,
-  });
+  const _HotelMeta({required this.icon, required this.label});
 
   @override
   Widget build(BuildContext context) {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        Icon(
-          icon,
-          size: context.wp(0.033),
-          color: context.palette.navy,
-        ),
+        Icon(icon, size: context.wp(0.033), color: context.palette.navy),
         SizedBox(width: context.wp(0.008)),
         AppTextWidget(
           label,

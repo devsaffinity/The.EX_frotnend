@@ -4,9 +4,6 @@ import 'package:get/get.dart';
 
 class MyTicketsController extends GetxController {
   void openEventSchedule() {
-    Get.to(
-      () => const EventScheduleScreen(),
-      binding: EventScheduleBinding(),
-    );
+    Get.to(() => const EventScheduleScreen(), binding: EventScheduleBinding());
   }
 }
