@@ -1,9 +1,14 @@
-import 'package:gathera/modules/event_schedule/event_schedule_binding.dart';
-import 'package:gathera/modules/event_schedule/event_schedule_screen.dart';
+import 'package:gathera/modules/ticket_purchase/ticket_purchase_binding.dart';
+import 'package:gathera/modules/ticket_purchase/ticket_purchase_screen.dart';
 import 'package:get/get.dart';
 
 class MyTicketsController extends GetxController {
-  void openEventSchedule() {
-    Get.to(() => const EventScheduleScreen(), binding: EventScheduleBinding());
+  /// Tickets are bought on the provider's own site, so the app holds no
+  /// purchase records. This opens the real ticket list instead.
+  void openTickets() {
+    Get.to(
+      () => const TicketPurchaseScreen(),
+      binding: TicketPurchaseBinding(),
+    );
   }
 }

@@ -42,12 +42,6 @@ class CommunityChatScreen extends GetView<CommunityChatController> {
                               fontSize: context.sp(0.046),
                               fontWeight: FontWeight.w600,
                             ),
-                            SizedBox(height: context.hp(0.002)),
-                            AppTextWidget(
-                              AppStrings.communityOnline,
-                              fontSize: context.sp(0.027),
-                              color: context.palette.textSecondary,
-                            ),
                           ],
                         ),
                       ),

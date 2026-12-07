@@ -41,12 +41,6 @@ class CommunityPathService {
   static String get primarySubGroup =>
       isMensPath ? AppStrings.mensCircle : AppStrings.womensCircle;
 
-  static String get primarySubGroupBody =>
-      isMensPath ? AppStrings.mensCircleBody : AppStrings.womensCircleBody;
-
   static String get secondarySubGroup =>
       isMensPath ? AppStrings.mensGroup : AppStrings.womensGroup;
-
-  static String get secondarySubGroupBody =>
-      isMensPath ? AppStrings.mensGroupBody : AppStrings.womensGroupBody;
 }

@@ -40,16 +40,12 @@ class UpdateDoc {
 
   factory UpdateDoc.fromSnap(DocumentSnapshot<Map<String, dynamic>> snap) {
     final Map<String, dynamic> d = snap.data() ?? <String, dynamic>{};
-    String name = Parse.str(d, <String>['authorName']);
-    String initials = Parse.str(d, <String>['authorInitials']);
-    if (initials.isEmpty && name.isNotEmpty) {
-      initials = name
-          .trim()
-          .split(RegExp(r'\s+'))
-          .take(2)
-          .map((String w) => w[0].toUpperCase())
-          .join();
-    }
+    final String name = Parse.str(d, <String>['authorName']);
+    // Always derive the initials from the author's name: the stored field
+    // can be a leftover default ("AA" for Shanique Francis).
+    final String initials = name.trim().isEmpty
+        ? Parse.str(d, <String>['authorInitials'])
+        : Parse.initials(name);
     final Map<String, dynamic> detail = Parse.map(d, 'updatedDetails');
     return UpdateDoc(
       id: snap.id,

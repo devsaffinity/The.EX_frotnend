@@ -105,16 +105,15 @@ class GroupDetailScreen extends GetView<GroupDetailController> {
                 ),
               ),
               SizedBox(height: context.hp(0.007)),
-              AppTextWidget(
-                AppStrings.communityOnline,
-                fontSize: context.sp(0.032),
-                color: context.palette.textSecondary,
-              ),
-              SizedBox(height: context.hp(0.012)),
-              AppTextWidget(
-                AppStrings.createdBy,
-                fontSize: context.sp(0.029),
-                color: context.palette.textSecondary,
+              Obx(
+                () => AppTextWidget(
+                  AppStrings.memberCount(
+                    controller.onlineMembers.length +
+                        controller.adminMembers.length,
+                  ),
+                  fontSize: context.sp(0.032),
+                  color: context.palette.textSecondary,
+                ),
               ),
               SizedBox(height: context.hp(0.022)),
               Container(
@@ -156,19 +155,25 @@ class GroupDetailScreen extends GetView<GroupDetailController> {
                 child: Obx(
                   () => ListView(
                     children: <Widget>[
-                      _SectionTitle(title: AppStrings.adminsModerators),
-                      SizedBox(height: context.hp(0.012)),
-                      ...controller.adminMembers.map(
-                        (GroupMemberModel member) => GroupMemberTile(
-                          initials: member.initials,
-                          name: member.name,
-                          role: member.role,
-                          avatarColor: member.avatarColor,
-                          avatarTextColor: member.avatarTextColor,
+                      if (controller.adminMembers.isNotEmpty) ...<Widget>[
+                        _SectionTitle(title: AppStrings.adminsModerators),
+                        SizedBox(height: context.hp(0.012)),
+                        ...controller.adminMembers.map(
+                          (GroupMemberModel member) => GroupMemberTile(
+                            initials: member.initials,
+                            name: member.name,
+                            role: member.role,
+                            avatarColor: member.avatarColor,
+                            avatarTextColor: member.avatarTextColor,
+                          ),
+                        ),
+                        SizedBox(height: context.hp(0.01)),
+                      ],
+                      _SectionTitle(
+                        title: AppStrings.membersHeading(
+                          controller.filteredMembers.length,
                         ),
                       ),
-                      SizedBox(height: context.hp(0.01)),
-                      _SectionTitle(title: AppStrings.onlineCount),
                       SizedBox(height: context.hp(0.012)),
                       ...controller.filteredMembers.map(
                         (GroupMemberModel member) => GroupMemberTile(
@@ -177,16 +182,6 @@ class GroupDetailScreen extends GetView<GroupDetailController> {
                           role: member.role,
                           avatarColor: member.avatarColor,
                           avatarTextColor: member.avatarTextColor,
-                          isOnline: true,
-                        ),
-                      ),
-                      SizedBox(height: context.hp(0.008)),
-                      Center(
-                        child: AppTextWidget(
-                          AppStrings.viewMoreMembers,
-                          fontSize: context.sp(0.031),
-                          color: context.palette.primary,
-                          fontWeight: FontWeight.w600,
                         ),
                       ),
                       SizedBox(height: context.hp(0.02)),

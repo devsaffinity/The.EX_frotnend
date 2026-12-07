@@ -16,13 +16,13 @@ class CommunityChannelTile extends StatelessWidget {
   const CommunityChannelTile({
     super.key,
     required this.title,
-    required this.subtitle,
-    required this.time,
+    this.subtitle = '',
+    this.time = '',
     required this.icon,
     required this.iconBackground,
     required this.iconColor,
     required this.onTap,
-    this.hasUnreadDot = true,
+    this.hasUnreadDot = false,
   });
 
   @override
@@ -53,12 +53,14 @@ class CommunityChannelTile extends StatelessWidget {
                     fontSize: context.sp(0.038),
                     fontWeight: FontWeight.w600,
                   ),
-                  SizedBox(height: context.hp(0.0025)),
-                  AppTextWidget(
-                    subtitle,
-                    fontSize: context.sp(0.031),
-                    color: context.palette.textSecondary,
-                  ),
+                  if (subtitle.isNotEmpty) ...<Widget>[
+                    SizedBox(height: context.hp(0.0025)),
+                    AppTextWidget(
+                      subtitle,
+                      fontSize: context.sp(0.031),
+                      color: context.palette.textSecondary,
+                    ),
+                  ],
                 ],
               ),
             ),
@@ -66,12 +68,14 @@ class CommunityChannelTile extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: <Widget>[
-                AppTextWidget(
-                  time,
-                  fontSize: context.sp(0.03),
-                  color: context.palette.textSecondary,
-                ),
-                SizedBox(height: context.hp(0.006)),
+                if (time.isNotEmpty) ...<Widget>[
+                  AppTextWidget(
+                    time,
+                    fontSize: context.sp(0.03),
+                    color: context.palette.textSecondary,
+                  ),
+                  SizedBox(height: context.hp(0.006)),
+                ],
                 if (hasUnreadDot)
                   Container(
                     width: context.wp(0.026),

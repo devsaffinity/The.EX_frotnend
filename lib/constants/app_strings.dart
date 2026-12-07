@@ -248,7 +248,7 @@ class AppStrings {
   static const String subscriptionFailedBody =
       'Your Payment could not be confirmed.';
   static const String submit = 'Submit';
-  static const String welcomeSarah = 'Welcome Sarah';
+  static const String welcomeFallback = 'Welcome';
   static const String goodMorning = 'Good Morning';
   static const String searchHint = 'Search Events, Organizers';
   static const String upcoming = 'Upcoming';
@@ -401,29 +401,16 @@ class AppStrings {
   static const String communitySubtitle = 'Stay connected with your Community';
   static const String mensCommunity = 'Men\'s Community';
   static const String womensCommunity = 'Women\'s Community';
-  static const String membersCount = '248 Members';
   static const String establishedDate = 'Est. Jan 2025';
   static const String mainChannels = 'Main Channels';
   static const String subGroups = 'Sub Groups';
   static const String announcements = '#Announcements';
-  static const String announcementsBody = 'Welcome to Week 8!';
   static const String generalChannel = '#general';
-  static const String generalBody = 'Anyone joining today\'s call?';
   static const String resources = '#resources';
-  static const String resourcesBody = 'New reading added';
   static const String womensCircle = '#women\'s circle';
-  static const String womensCircleBody = 'Fatima: so true';
   static const String womensGroup = '#Women\'s group';
-  static const String womensGroupBody = 'See everyone Thursday';
   static const String mensCircle = '#men\'s circle';
-  static const String mensCircleBody = 'Malik: so true';
   static const String mensGroup = '#Men\'s group';
-  static const String mensGroupBody = 'See everyone Thursday';
-  static const String fitnessCrew = '#fitness crew';
-  static const String fitnessCrewBody = '7am run - who\'s in?';
-  static const String artsCrafts = '#arts & crafts';
-  static const String artsCraftsBody = 'Gallery night is Friday!';
-  static const String communityOnline = '248 members · 64 online';
   static const String messageHint = 'Message # general...';
   static const String ready = 'Ready';
   static const String yesLastWeek =
@@ -440,10 +427,11 @@ class AppStrings {
   static const String reactionSpark = '5';
   static const String reactionHands = '6';
   static const String groupDetail = 'Group Detail';
-  static const String createdBy = 'Created by Thomas Brown on 3/12/25';
   static const String searchMembers = 'Search Members';
   static const String adminsModerators = 'Admins & Moderators';
-  static const String onlineCount = 'Online - 62';
+  static String membersHeading(int count) => 'Members - $count';
+  static String memberCount(int count) =>
+      count == 1 ? '1 member' : '$count members';
   static const String communityLead = 'Community Lead';
   static const String moderator = 'Moderator';
   static const String sectionView3 = 'Section View 3';
@@ -457,7 +445,6 @@ class AppStrings {
   static const String fatimaAlAmin = 'Fatima Al-Amin';
   static const String sarahRahmanAlt = 'Sarah Rahman';
   static const String mikeHassanAlt = 'Mike Hassan';
-  static const String viewMoreMembers = 'View More (55)';
   static const String addMembers = 'Add Members';
   static const String changeName = 'Change Name';
   static const String newCommunity = 'New Community';
@@ -675,17 +662,6 @@ class AppStrings {
   static const String pushNotifications = 'Push Notifications';
   static const String pushNotificationsDescription =
       'Receive alerts directly on your device';
-  static const String legalTerms = 'Terms';
-  static const String changesToServiceTerms =
-      'Changes to the Service and/or Terms';
-  static const String legalTermsBodyOne =
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Eget ornare quam vel facilisis feugiat amet sagittis arcu, tortor. Sapien, consequat ultrices morbi orci semper sit nulla. Leo auctor ut etiam est, et aliquet ut vivamus. Odio vulputate est id tincidunt fames.';
-  static const String legalTermsBodyTwo =
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Eget ornare quam vel facilisis feugiat amet sagittis arcu, tortor. Sapien, consequat ultrices morbi orci semper sit nulla. Leo auctor ut etiam est, et aliquet ut vivamus. Odio vulputate est id tincidunt fames.';
-  static const String legalTermsBodyThree =
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Eget ornare quam vel facilisis feugiat amet sagittis arcu, tortor. Sapien, consequat ultrices morbi orci semper sit nulla. Leo auctor ut etiam est, et aliquet ut vivamus. Odio vulputate est id tincidunt fames.';
-  static const String legalTermsBodyFour =
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Eget ornare quam vel facilisis feugiat amet sagittis arcu, tortor. Sapien, consequat ultrices morbi orci semper sit nulla. Leo auctor ut etiam est, et aliquet ut vivamus. Odio vulputate est id tincidunt fames.';
   static const String editProfile = 'Edit Profile';
   static const String savedSessions = 'Saved Sessions';
   static const String noSavedSessions = 'No saved sessions yet';
@@ -788,6 +764,9 @@ class AppStrings {
       'Something went wrong loading this. Please try again.';
   static const String noHotelsAvailable = 'No hotels available yet.';
   static const String noTicketsAvailable = 'No tickets available yet.';
+  static const String noTicketsYet = 'No tickets yet';
+  static const String noTicketsYetBody =
+      'Tickets are bought on our ticket partner site. Browse the available tickets to get yours.';
   static const String soldOutLabel = 'Sold Out';
   static const String priceUnavailable = 'Price unavailable';
   static const String facilities = 'Facilities';

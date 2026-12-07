@@ -61,43 +61,37 @@ class GroupDetailController extends GetxController {
     <Color>[Color(0xFFFFE3E4), Color(0xFFE4787D)],
   ];
 
-  final List<GroupMemberModel> adminMembers = const <GroupMemberModel>[
-    GroupMemberModel(
-      initials: 'SR',
-      name: AppStrings.sarahRahman,
-      role: AppStrings.communityLead,
-      avatarColor: Color(0xFFFFEAB8),
-      avatarTextColor: Color(0xFFB7831F),
-    ),
-    GroupMemberModel(
-      initials: 'MH',
-      name: AppStrings.mikeHassan,
-      role: AppStrings.moderator,
-      avatarColor: Color(0xFFFFD9DB),
-      avatarTextColor: Color(0xFFE06C75),
-    ),
-  ];
+  /// People whose account role is above a regular attendee (admins,
+  /// moderators), taken from the same `users` documents.
+  final RxList<GroupMemberModel> adminMembers = <GroupMemberModel>[].obs;
 
   @override
   void onInit() {
     super.onInit();
     groupTitle.value = (Get.arguments as String?) ?? AppStrings.generalChannel;
     _usersSub = FirestoreService.to.users().listen((List<AppUser> users) {
-      onlineMembers.assignAll(
-        users.asMap().entries.map((MapEntry<int, AppUser> e) {
-          final List<Color> colors = _palette[e.key % _palette.length];
-          final AppUser u = e.value;
-          return GroupMemberModel(
-            initials: u.initials,
-            name: u.name.isEmpty ? AppStrings.communityMember : u.name,
-            role: u.selectedEventName.isEmpty
-                ? AppStrings.communityMember
-                : u.selectedEventName,
-            avatarColor: colors[0],
-            avatarTextColor: colors[1],
-          );
-        }).toList(),
-      );
+      final List<GroupMemberModel> admins = <GroupMemberModel>[];
+      final List<GroupMemberModel> members = <GroupMemberModel>[];
+      for (int i = 0; i < users.length; i++) {
+        final AppUser u = users[i];
+        final List<Color> colors = _palette[i % _palette.length];
+        final String role = u.role.trim().toLowerCase();
+        final bool isStaff = role.isNotEmpty && role != 'user';
+        final GroupMemberModel member = GroupMemberModel(
+          initials: u.initials,
+          name: u.name.isEmpty ? AppStrings.communityMember : u.name,
+          role: isStaff
+              ? role[0].toUpperCase() + role.substring(1)
+              : (u.selectedEventName.isEmpty
+                    ? AppStrings.communityMember
+                    : u.selectedEventName),
+          avatarColor: colors[0],
+          avatarTextColor: colors[1],
+        );
+        (isStaff ? admins : members).add(member);
+      }
+      adminMembers.assignAll(admins);
+      onlineMembers.assignAll(members);
     });
   }
 

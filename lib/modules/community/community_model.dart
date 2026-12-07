@@ -18,11 +18,11 @@ class CommunityChannelModel {
 
   const CommunityChannelModel({
     required this.title,
-    required this.subtitle,
-    required this.time,
+    this.subtitle = '',
+    this.time = '',
     required this.icon,
     required this.iconBackground,
     required this.iconColor,
-    this.hasUnreadDot = true,
+    this.hasUnreadDot = false,
   });
 }

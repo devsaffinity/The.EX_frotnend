@@ -157,8 +157,8 @@ class CommunityScreen extends GetView<CommunityController> {
                                 iconBackground: channel.iconBackground,
                                 iconColor: channel.iconColor,
                                 hasUnreadDot:
-                                    channel.hasUnreadDot &&
-                                    !controller.allRead.value,
+                                    !controller.allRead.value &&
+                                    channel.hasUnreadDot,
                                 onTap: () => controller.openChannel(channel),
                               ),
                             ),
@@ -269,21 +269,6 @@ class _CommunityHeaderCard extends StatelessWidget {
                         Row(
                           mainAxisSize: MainAxisSize.min,
                           children: <Widget>[
-                            Icon(
-                              Icons.people_alt_rounded,
-                              size: context.wp(0.034),
-                              color: context.palette.navy,
-                            ),
-                            SizedBox(width: context.wp(0.009)),
-                            AppTextWidget(
-                              AppStrings.membersCount,
-                              fontSize: context.sp(0.027),
-                              fontWeight: FontWeight.w400,
-                              color: context.palette.textPrimary,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            SizedBox(width: context.wp(0.032)),
                             Icon(
                               Icons.access_time_filled_rounded,
                               size: context.wp(0.033),

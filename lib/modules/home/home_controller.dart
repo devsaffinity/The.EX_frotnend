@@ -40,7 +40,7 @@ class HomeController extends GetxController {
 
   /// Static config (bottom nav) retained from the original mock model.
   final HomeModel homeData = HomeModel(
-    userName: AppStrings.welcomeSarah,
+    userName: AppStrings.welcomeFallback,
     greeting: AppStrings.goodMorning,
     daysLeft: 0,
     quickActions: const <HomeQuickActionModel>[],
@@ -119,7 +119,7 @@ class HomeController extends GetxController {
   String get userName {
     final String name = user.value?.name ?? '';
     if (name.trim().isEmpty) {
-      return AppStrings.welcomeSarah;
+      return AppStrings.welcomeFallback;
     }
     return 'Welcome ${name.trim().split(RegExp(r"\s+")).first}';
   }
